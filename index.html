@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v24">
+<meta name="build" content="v25">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-I7GWzfwQ7X1JKiNenBqno5CHm8nRaLiA4UF21euGxUU=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Iix5JTPn7yLhllx9S4f85EkCeVkBDXeOio7dDkd3vR0=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +25,12 @@
 <style>
 /* 서체: Apple SD Gothic Neo(산돌고딕). 인터넷에 올리는 파일이라 서체 파일은 넣지 않고 기기에 있는 서체를 써요 (맥·아이폰은 그대로, 윈도는 맑은 고딕). */
 @font-face{font-family:SDG;font-weight:400;font-style:normal;font-display:swap;src:local("Apple SD Gothic Neo Regular"),local("AppleSDGothicNeo-Regular")}
+@font-face{font-family:HN;font-weight:100;font-style:normal;font-display:swap;src:local("HelveticaNeueLTStd-UltLt"),local("Helvetica Neue LT Std 25 Ultra Light"),local("HelveticaNeue-UltraLight"),local("Helvetica Neue UltraLight")}
+@font-face{font-family:HN;font-weight:200;font-style:normal;font-display:swap;src:local("HelveticaNeueLTStd-Th"),local("Helvetica Neue LT Std 35 Thin"),local("HelveticaNeue-Thin"),local("Helvetica Neue Thin")}
+@font-face{font-family:HN;font-weight:300;font-style:normal;font-display:swap;src:local("HelveticaNeueLTStd-Lt"),local("Helvetica Neue LT Std 45 Light"),local("HelveticaNeue-Light"),local("Helvetica Neue Light")}
+@font-face{font-family:HN;font-weight:400;font-style:normal;font-display:swap;src:local("HelveticaNeueLTStd-Roman"),local("Helvetica Neue LT Std 55 Roman"),local("HelveticaNeue"),local("Helvetica Neue")}
+@font-face{font-family:HN;font-weight:500;font-style:normal;font-display:swap;src:local("HelveticaNeueLTStd-Md"),local("Helvetica Neue LT Std 65 Medium"),local("HelveticaNeue-Medium"),local("Helvetica Neue Medium")}
+@font-face{font-family:HN;font-weight:700;font-style:normal;font-display:swap;src:local("HelveticaNeueLTStd-Bd"),local("Helvetica Neue LT Std 75 Bold"),local("HelveticaNeue-Bold"),local("Helvetica Neue Bold")}
 @font-face{font-family:SDG;font-weight:300;font-style:normal;font-display:swap;src:local("Apple SD Gothic Neo Light"),local("AppleSDGothicNeo-Light")}
 @font-face{font-family:SDG;font-weight:500;font-style:normal;font-display:swap;src:local("Apple SD Gothic Neo Medium"),local("AppleSDGothicNeo-Medium")}
 @font-face{font-family:SDG;font-weight:700;font-style:normal;font-display:swap;src:local("Apple SD Gothic Neo Bold"),local("AppleSDGothicNeo-Bold")}
@@ -759,9 +765,9 @@ details summary{cursor:pointer;font-weight:600;color:var(--tx2)}
 .syncb.err{color:var(--bad);border-color:#f3c9c7;background:#fff6f5}
 .syncb.wait{color:var(--mu)}
 @media(max-width:680px){.syncb{margin-left:auto}}
-/* ===== v24 다이어리 디자인 (홈 · 달력 · 오늘) — 줄 노트: 한 줄 22.65px, 선 1px, 숫자 Helvetica Neue · 한글 Apple SD 산돌고딕 Neo · 메모와 프로젝트는 Orbit ===== */
+/* ===== v24 다이어리 디자인 (홈 · 달력 · 오늘) — 줄 노트: 한 줄 22.65px, 선 1px, 숫자 Helvetica Neue LT Std(아이폰은 같은 디자인의 Helvetica Neue) · 한글 Apple SD 산돌고딕 Neo · 메모와 프로젝트는 Orbit ===== */
 .dz,dialog.dzm{--r:22.65px;--lc:46px;--hh:154px;--ol:#66704c;--tl:#64d3ca;--tld:#3dbdb1;--tlt:#64d3ca;--tl2:#b4f4ee;--ln:#e8e8e8;--gl:#e3e3e3;--g1:#8e8e93;--g2:#c7c7ce;--g3:#96969a;--ink:#1c1c1e;
-  font-family:"Helvetica Neue",Helvetica,Arial,SDG,"Apple SD Gothic Neo",-apple-system,"Malgun Gothic",system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em}
+  font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,SDG,"Apple SD Gothic Neo",-apple-system,"Malgun Gothic",system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em}
 .dz{--c1:calc((100cqw - var(--lc) - 8px) * .4 - 8px);container-type:inline-size;max-width:720px;margin:0 auto;font-size:13px;line-height:var(--r)}
 :where(.dz,dialog.dzm) button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;white-space:normal;text-align:left;line-height:inherit;min-height:0}
 :where(.dz,dialog.dzm) button:hover:not(:disabled){background:none}
@@ -771,21 +777,22 @@ details summary{cursor:pointer;font-weight:600;color:var(--tx2)}
 .dzu{color:var(--g1);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
 .dzu.on{color:var(--tld)}
 .dz .dzu:hover:not(:disabled){color:var(--ink)}
-.dzorb{font-family:Orbit,"Helvetica Neue",SDG,"Apple SD Gothic Neo",sans-serif;letter-spacing:0}
+.dzorb{font-family:Orbit,SDG,"Apple SD Gothic Neo",sans-serif;letter-spacing:0}
 /* ---------- 맨 위 (줄 노트가 시작하기 전까지 154px) ---------- */
 .dzh{height:var(--hh);display:flex;align-items:flex-start;position:relative}
 .dzhl{flex:1 1 auto;min-width:0;padding-left:2px}
-.dzbig2{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:34px;line-height:30px;letter-spacing:-.01em;color:#000;margin-top:-2px}
+.dzbig2{font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:35px;line-height:30px;letter-spacing:-.02em;color:#000;margin-top:-2px}
 .dzbig2 span{display:block}
-.dzdate{margin:0;font-weight:300;font-size:30px;line-height:1;letter-spacing:-.02em;color:#000;margin-top:-6px;white-space:nowrap}
+.dzdate{margin:0;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:30px;line-height:1;letter-spacing:-.02em;color:#000;margin-top:-6px;white-space:nowrap}
+.dzdow{font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-weight:300;font-size:27px;letter-spacing:-.02em}
 .dznav{display:flex;align-items:center;gap:4px;margin:12px 0 0 -3px}
 .dznav button:not(.dzu){width:22px;height:24px;font-size:20px!important;line-height:22px!important;color:var(--g2)!important;text-align:center!important;font-weight:300}
 .dznav button:not(.dzu):hover:not(:disabled){color:var(--ink)!important}
 .dzrel{font-size:11px!important;color:var(--ol)!important;margin-left:6px}
 .dzback{font-size:11px!important;line-height:1.5!important;margin-left:6px}
 .dzmc{flex:0 0 auto;width:min(191px,52%);margin-right:1px}
-.dzmini{display:grid!important;grid-template-columns:repeat(7,1fr);grid-auto-rows:21.3px;width:100%;font-size:12.5px!important;line-height:21.3px!important;text-align:center!important;color:#1c1c1e;font-weight:400;cursor:pointer;margin-top:-7px!important}
-.dzmini .w{font-weight:500;color:#000;height:24px;line-height:16px}
+.dzmini{display:grid!important;grid-template-columns:repeat(7,1fr);grid-auto-rows:21.3px;width:100%;font-size:12.5px!important;line-height:21.3px!important;text-align:center!important;color:#1c1c1e;font-weight:300;cursor:pointer;margin-top:-7px!important}
+.dzmini .w{font-weight:400;color:#000;height:24px;line-height:16px}
 .dzmini .b{font-weight:700;color:#000}
 .dzplan{margin:calc(var(--r) * -2) 0 var(--r);position:relative;z-index:1}
 .dzplan .banner{border:0;border-radius:0;background:#fffef2;box-shadow:none;padding:8px 10px;margin:0;font-size:12px;gap:8px}
@@ -798,7 +805,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--tx2)}
 .c1{flex:0 0 var(--c1);width:var(--c1);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .c2{flex:1 1 auto;min-width:0;margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dzgo{display:flex!important;align-items:center;flex:1 1 auto;min-width:0;align-self:stretch;cursor:pointer}
-.dzb{font-weight:600;font-size:14px;color:#000}
+.dzb{font-weight:600;font-size:13px;color:#000}
 .dzlog{display:flex;align-items:center;gap:6px;color:var(--g3);font-size:12.5px;overflow:visible}
 .dzk{color:var(--g3)}
 .dzlog .dzu{color:#a9a9ae}
@@ -812,7 +819,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--tx2)}
 .dzbar i{display:block;height:100%;background:var(--tl)}
 .dznext{font-weight:400;color:var(--g1);font-size:11px;margin-right:6px}
 .dzspan{font-size:10.5px!important;color:#8b8b8b!important}
-.dztodo .dztt{font-weight:600;font-size:14px;color:#000}
+.dztodo .dztt{font-weight:600;font-size:13px;color:#000}
 .dztodo .dznum{color:var(--tlt);font-size:13.5px}
 .dzgo.done .dztt{font-weight:400;color:#7f7f7f}
 .dzc{position:relative;flex:0 0 auto;width:12px!important;height:12px!important;border:1px solid #d1d1d6!important;background:#fff!important;cursor:pointer;margin:0 4px 0 8px!important;box-sizing:border-box}
@@ -827,12 +834,12 @@ details summary{cursor:pointer;font-weight:600;color:var(--tx2)}
 /* 그래프: 2시간 = 줄 한 칸. 줄 노트 줄이 그대로 눈금이에요 */
 .dzchartbox{height:calc(var(--r) * 6);position:relative;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--r) - 1px),var(--ln) calc(var(--r) - 1px) var(--r))}
 .dzchart{position:absolute;left:0;top:0;display:block;overflow:visible}
-.dzchart .dzax{font-size:10.5px;fill:#959599;font-family:"Helvetica Neue",Helvetica,Arial,SDG,"Apple SD Gothic Neo",sans-serif}
+.dzchart .dzax{font-size:10.5px;fill:#959599;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,SDG,"Apple SD Gothic Neo",sans-serif}
 .dzchart rect.w{fill:var(--tl2)}
 .dzchart rect.f{fill:var(--tl)}
 .dzchart .dzbr{cursor:pointer;outline:none}
 .dzchart .dzbr:hover rect.w,.dzchart .dzbr:focus-visible rect.w{fill:#9cebe3}
-.dzrange{display:flex;gap:24px;font-size:12.5px}
+.dzrange{display:flex;gap:24px;font-size:11px}
 .dzrange button{color:var(--g1)!important}
 .dzrange button.on{color:#000!important;font-weight:700}
 .dzlg{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:11px;color:#444;padding-right:8px}
@@ -841,9 +848,9 @@ details summary{cursor:pointer;font-weight:600;color:var(--tx2)}
 .dzlg i.f{background:var(--tl)}
 /* ---------- 달력 ---------- */
 .dzh-cal{height:calc(var(--hh) - 26px);justify-content:center;align-items:flex-start}
-.dzmonth{position:relative;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:200;font-size:96px;line-height:1;letter-spacing:-.02em;color:#000;margin-top:-13px;text-align:center;min-width:120px}
+.dzmonth{position:relative;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:200;font-size:100px;line-height:1;letter-spacing:-.02em;color:#000;margin-top:-13px;text-align:center;min-width:120px}
 .dzyr{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:11px!important;font-weight:400;color:var(--g1)!important;line-height:1!important}
-.dzarr{margin-top:-13px!important;width:44px;height:96px;font-size:26px!important;line-height:96px!important;color:#d1d1d6!important;text-align:center!important;font-weight:300}
+.dzarr{margin-top:-13px!important;width:44px;height:100px;font-size:26px!important;line-height:100px!important;color:#d1d1d6!important;text-align:center!important;font-weight:300}
 .dzarr:hover:not(:disabled){color:var(--ink)!important}
 .dzh-cal .dzback{position:absolute;right:4px;top:4px}
 .dzwh{display:grid;grid-template-columns:repeat(7,1fr);height:26px;align-items:end;text-align:center;font-size:24px;font-weight:400;line-height:1;padding-bottom:4px;box-sizing:border-box;border-bottom:1px solid var(--ln);color:#000}
@@ -891,19 +898,19 @@ button.dzcd:hover:not(:disabled){background:rgba(100,211,202,.06)!important}
 .dzmt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-family:Orbit,"Helvetica Neue",SDG,"Apple SD Gothic Neo",sans-serif;font-size:11.5px;line-height:18px;color:#7a7a7b;white-space:pre-line;text-align:justify;word-break:break-all;letter-spacing:0}
 .dzlist{min-width:0}
 .dzg+.dzg{margin-top:var(--r)}
-.dzgh{display:flex;align-items:center;gap:8px;height:var(--r);box-sizing:border-box;color:#737374;font-size:13px;padding-left:1px;background:linear-gradient(var(--ln),var(--ln)) no-repeat 20px 100%/calc(100% - 20px) 1px}
+.dzgh{display:flex;align-items:center;gap:8px;height:var(--r);box-sizing:border-box;color:#737374;font-size:12px;font-weight:600;padding-left:1px;background:linear-gradient(var(--ln),var(--ln)) no-repeat 20px 100%/calc(100% - 20px) 1px}
 .dzgh i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:0 0 auto}
 .dzi1,.dzi2{display:flex;align-items:center;min-height:var(--r);box-sizing:border-box}
 .dzi2,.dzhab .dzi1{background:linear-gradient(var(--ln),var(--ln)) no-repeat 20px 100%/calc(100% - 20px) 1px}
 .dzi1 .dzc{margin:0 9px 0 1px!important}
-.dzname{flex:1 1 auto;min-width:0;font-weight:600;font-size:13.5px;color:#1c1c1e;line-height:1.3!important;padding:3px 0!important;overflow-wrap:anywhere;word-break:keep-all;cursor:pointer}
+.dzname{flex:1 1 auto;min-width:0;font-weight:600;font-size:12px;color:#1c1c1e;line-height:1.3!important;padding:3px 0!important;overflow-wrap:anywhere;word-break:keep-all;cursor:pointer}
 .dzit.done .dzname{text-decoration:line-through;text-decoration-color:#8e8e93;color:#77777c;font-weight:400}
 .dzx{flex:0 0 auto;width:24px;height:22px;display:grid!important;place-items:center;color:#aeaeb2!important;cursor:pointer;margin-right:6px}
 .dzx svg{width:12px;height:12px}
 .dzx:hover:not(:disabled){color:var(--ink)!important}
 .dzx.sp{visibility:hidden}
 .dzi2{padding-left:22px}
-.dztime{color:var(--tlt)!important;font-size:13px;font-weight:400;cursor:pointer}
+.dztime{color:var(--tlt)!important;font-family:SDG,"Apple SD Gothic Neo",sans-serif!important;font-size:12.5px;font-weight:400;cursor:pointer;letter-spacing:0}
 .dzhab .dzname{font-weight:600;flex:0 0 auto;min-width:80px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dzwk7{flex:1 1 auto;font-size:10.5px!important;color:#949494!important;margin:0 0 0 0;white-space:nowrap}
 .dzod,.dzaddr{display:flex;align-items:center;gap:10px;height:var(--r);padding-left:22px}
@@ -952,12 +959,13 @@ dialog.dzm .dzv:focus-within{border-bottom-color:var(--tl)}
 }
 @media(min-width:900px){
   .dz{--r:26px;--lc:52px;--hh:176px;font-size:14px}
-  .dzbig2{font-size:42px;line-height:36px}
+  .dzbig2{font-size:40px;line-height:34px}
   .dzdate{font-size:34px}
+  .dzdow{font-size:30.5px}
   .dzmc{width:230px}
   .dzmini{grid-auto-rows:24px;line-height:24px!important;font-size:13.5px!important}
-  .dzmonth{font-size:110px}
-  .dzarr{height:110px;line-height:110px!important}
+  .dzmonth{font-size:112px}
+  .dzarr{height:112px;line-height:112px!important}
   .dz .blk{font-size:11.5px}
   .dzchip{font-size:11.5px;height:15px;line-height:15px}
   .dzcd .dn{font-size:24px}
@@ -1412,8 +1420,8 @@ function dzHead(kind, t) {
     return `<div class="dzh dzh-cal"><button class="dzarr" data-a="cm" data-n="-1" aria-label="이전 달">‹</button><div class="dzmonth">${t.slice(0, 4) !== T0.slice(0, 4) ? `<small class="dzyr">${t.slice(0, 4)}</small>` : ''}<span>${m}</span></div><button class="dzarr" data-a="cm" data-n="1" aria-label="다음 달">›</button>${other ? '<button class="dzu dzback" data-a="cmToday">이번 달</button>' : ''}</div>`;
   }
   if (kind === 'today') {
-    const nav = `<span class="dznav"><button data-a="tdGo" data-n="-1" aria-label="하루 전">‹</button><button data-a="tdGo" data-n="1" aria-label="하루 뒤">›</button>${t !== T0 ? `<small class="dzrel">${esc(relDay(t, T0))}</small><button class="dzu dzback" data-a="tdGo" data-n="0">오늘로</button>` : ''}</span>`;
-    return `<div class="dzh dzh-today"><div class="dzhl"><h2 class="dzdate">${m}. ${d}. ${DOW[wd(t)]}요일</h2>${nav}</div><div class="dzmc">${dzMini(t)}</div></div>`;
+    // 어제·내일은 화면을 옆으로 밀어서 넘겨요 (오른쪽→왼쪽 = 내일, 왼쪽→오른쪽 = 어제)
+    return `<div class="dzh dzh-today"><div class="dzhl"><h2 class="dzdate" aria-label="${esc(kd(t))}">${m}. ${d}. <span class="dzdow">${DOW[wd(t)]}요일</span></h2></div><div class="dzmc">${dzMini(t)}</div></div>`;
   }
   return `<div class="dzh dzh-home"><div class="dzhl"><div class="dzbig2"><span>${t.slice(0, 4)}</span><span>${p2(m)}${p2(d)}</span></div></div><div class="dzmc">${dzMini(T0)}</div></div>`;
 }
@@ -1528,11 +1536,11 @@ function vCal() {
 /* ---------- 오늘 ---------- */
 function vToday() {
   const T0 = today(); if (!tdv) tdv = T0;
-  const t = tdv, isT = t === T0, its = dayItems(t), F = frameItems(t), od = isT ? overdue() : [];
+  const t = tdv, isT = t === T0, its = dayItems(t), F = frameItems(t);
   // 습관은 격자에 넣지 않아요
   const gl = F.list.filter(x => !isHabitItem(x.i));
   const blocks = gl.map(({ i, a, b }) => ({ a, b, c: colorOf(i), f: fillOf(i), label: i.title, id: i.id, cls: i.done ? 'done' : '' }));
-  const from = Math.min(F.w, ...gl.map(x => x.a)), to = Math.max(F.s, ...gl.map(x => x.b));
+  const from = Math.min(F.w, ...gl.map(x => x.a)), to = Math.max(28 * 60, ...gl.map(x => x.b));   // 맨 아래 줄 = 03시
   const note = D.notes[t] || '';
   const memo = `<button class="dzmemo" data-a="memoOpen" data-d="${t}" aria-label="메모 ${note ? '크게 보기' : '쓰기'}"><b>메모</b><span class="dzmt">${note ? esc(note) : '<span class="mu">눌러서 오늘의 메모 쓰기</span>'}</span></button>`;
   // 분류별 목록
@@ -1551,8 +1559,7 @@ function vToday() {
   const hc = D.cats.find(c => isHabitCat(c.id));
   if (hab.length) list += `<div class="dzg" style="--c:${hc ? catFill(hc) : PAL.lav[1]}"><div class="dzgh"><i></i>습관</div>${hab.join('')}</div>`;
   if (!list) list = `<p class="dzempty mu">${isT ? '오늘' : '이 날'}은 일정이 없어요. 왼쪽 시간 칸을 누르면 그 시각부터 일정을 넣어요.</p>`;
-  const top = od.length ? `<div class="dzod"><small>못 끝낸 일 <span class="dznum">${od.length}</span>개</small><button class="dzu" data-a="inbox">가져오기</button></div>` : '';
-  return `<div class="dz dz-today">${dzHead('today', t)}<div class="dzday"><div class="dzgrid">${timeGrid(from, to, blocks, { date: t, hl: true })}${memo}</div><div class="dzlist">${top}${list}<div class="dzaddr"><button class="dzu dzadd" data-a="quickNew" data-d="${t}">+ 할 일 추가</button></div></div></div></div>`;
+  return `<div class="dz dz-today">${dzHead('today', t)}<div class="dzday"><div class="dzgrid">${timeGrid(from, to, blocks, { date: t, hl: true })}${memo}</div><div class="dzlist">${list}<div class="dzaddr"><button class="dzu dzadd" data-a="quickNew" data-d="${t}">+ 할 일 추가</button></div></div></div></div>`;
 }
 
 /* ---------- 일정 넣기 팝업 (홈·오늘과 같은 서체·색) ---------- */
