@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v25">
+<meta name="build" content="v26">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Iix5JTPn7yLhllx9S4f85EkCeVkBDXeOio7dDkd3vR0=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-k4wv0IY7pt0WZeqEfCVIa9CJxqGfCBmmUR3F2OV+qTk=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -794,6 +794,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--tx2)}
 .dzmini{display:grid!important;grid-template-columns:repeat(7,1fr);grid-auto-rows:21.3px;width:100%;font-size:12.5px!important;line-height:21.3px!important;text-align:center!important;color:#1c1c1e;font-weight:300;cursor:pointer;margin-top:-7px!important}
 .dzmini .w{font-weight:400;color:#000;height:24px;line-height:16px}
 .dzmini .b{font-weight:700;color:#000}
+.dzh-today .dzmini .b,.dzminiw .b{font-weight:500}
 .dzplan{margin:calc(var(--r) * -2) 0 var(--r);position:relative;z-index:1}
 .dzplan .banner{border:0;border-radius:0;background:#fffef2;box-shadow:none;padding:8px 10px;margin:0;font-size:12px;gap:8px}
 .dzplan .banner button{font-size:12px}
@@ -848,20 +849,21 @@ details summary{cursor:pointer;font-weight:600;color:var(--tx2)}
 .dzlg i.f{background:var(--tl)}
 /* ---------- 달력 ---------- */
 .dzh-cal{height:calc(var(--hh) - 26px);justify-content:center;align-items:flex-start}
+.dzh-cal .dzmonth{margin-top:-13px}
 .dzmonth{position:relative;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:200;font-size:100px;line-height:1;letter-spacing:-.02em;color:#000;margin-top:-13px;text-align:center;min-width:120px}
 .dzyr{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:11px!important;font-weight:400;color:var(--g1)!important;line-height:1!important}
 .dzarr{margin-top:-13px!important;width:44px;height:100px;font-size:26px!important;line-height:100px!important;color:#d1d1d6!important;text-align:center!important;font-weight:300}
 .dzarr:hover:not(:disabled){color:var(--ink)!important}
 .dzh-cal .dzback{position:absolute;right:4px;top:4px}
-.dzwh{display:grid;grid-template-columns:repeat(7,1fr);height:26px;align-items:end;text-align:center;font-size:24px;font-weight:400;line-height:1;padding-bottom:4px;box-sizing:border-box;border-bottom:1px solid var(--ln);color:#000}
+.dzwh{display:grid;grid-template-columns:repeat(7,1fr);height:26px;align-items:end;text-align:center;font-size:23px;font-weight:400;line-height:1;padding-bottom:4px;box-sizing:border-box;border-bottom:1px solid var(--ln);color:#000}
 .dzwh .sun{color:var(--ol)}
 .dzwh .sat{color:var(--g2)}
 .dzwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:calc(var(--r) * 4);background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--r) - 1px),var(--ln) calc(var(--r) - 1px) var(--r))}
 .dzcd{display:flex!important;flex-direction:column;align-items:center;min-width:0;height:100%;overflow:hidden;cursor:pointer;text-align:center!important}
 button.dzcd:hover:not(:disabled){background:rgba(100,211,202,.06)!important}
-.dzcd .dn{align-self:center;min-width:0;border-radius:0;color:#000;font-size:21.5px;font-weight:400;line-height:calc(var(--r) - 1px);height:calc(var(--r) - 1px);letter-spacing:-.02em}
+.dzcd .dn{align-self:center;min-width:0;border-radius:0;color:#000;font-size:24px;font-weight:300;line-height:calc(var(--r) - 1px);height:calc(var(--r) - 1px);letter-spacing:-.02em}
 .dzcd.sun .dn{color:var(--ol)}
-.dzcd.td .dn{font-weight:700}
+.dzcd.td .dn{font-weight:400}
 .dzchips{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:2px;width:100%}
 .dzchip{display:block;width:calc(100% - 3px);height:13px;font-size:10.5px;line-height:13px;text-align:center;background:var(--f);color:#777877;white-space:nowrap;overflow:hidden;letter-spacing:-.03em;font-weight:400;mix-blend-mode:multiply}
 .dzchip.done{opacity:.5}
@@ -878,7 +880,7 @@ button.dzcd:hover:not(:disabled){background:rgba(100,211,202,.06)!important}
 .dzday{display:grid;grid-template-columns:calc(var(--c1) + 62px) minmax(0,1fr);column-gap:7px;align-items:start}
 .dzgrid{min-width:0}
 .dz .tg{border:0;border-radius:0;overflow:visible;background:none;position:relative;isolation:isolate}
-.dz .tg::before{content:"";position:absolute;z-index:-1;top:-3px;bottom:-3px;left:31px;right:9px;background-image:linear-gradient(to right,var(--gl) 1px,transparent 1px);background-size:calc((100% - 1px) / 6) 100%;background-repeat:repeat-x;pointer-events:none}
+.dz .tg::before{content:"";position:absolute;z-index:-1;top:-3px;bottom:-3px;left:31px;right:9px;box-sizing:border-box;border-right:1px solid var(--gl);background-image:linear-gradient(to right,var(--gl) 1px,transparent 1px);background-size:calc(100% / 6) 100%;background-repeat:repeat-x;background-origin:padding-box;pointer-events:none}
 .dz .tgr{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:0;border-bottom:0;height:var(--r)}
 .dz .tgr .h{font-size:12.5px;font-weight:400;line-height:var(--r);border-right:0;color:#1f1f1f;text-align:left;padding-left:5px;letter-spacing:0;background:none}
 .dz .tgr.nowr .h{font-weight:700;color:#000}
@@ -956,6 +958,15 @@ dialog.dzm .dzv:focus-within{border-bottom-color:var(--tl)}
 .dzmemof textarea{font-family:Orbit,"Helvetica Neue",SDG,"Apple SD Gothic Neo",sans-serif!important;letter-spacing:0}
 @media(max-width:680px){
   .dz{margin:0 -6px}
+  main:has(.dz-today){padding-bottom:0}
+  .dz-today{height:calc(100dvh - max(14px, env(safe-area-inset-top)) - var(--tabh, 62px));display:flex;flex-direction:column}
+  .dz-today .dzh{flex:0 0 auto}
+  .dz-today .dzday{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+  .dz-today .dzgrid{display:flex;flex-direction:column;min-height:0}
+  .dz-today .dzgscroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:3px 0;scrollbar-width:none}
+  .dz-today .dzgscroll::-webkit-scrollbar,.dz-today .dzlist::-webkit-scrollbar{display:none}
+  .dz-today .dzmemo{flex:0 0 auto;margin:14px 0 12px!important}
+  .dz-today .dzlist{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:3px 0 12px;scrollbar-width:none}
 }
 @media(min-width:900px){
   .dz{--r:26px;--lc:52px;--hh:176px;font-size:14px}
@@ -968,10 +979,36 @@ dialog.dzm .dzv:focus-within{border-bottom-color:var(--tl)}
   .dzarr{height:112px;line-height:112px!important}
   .dz .blk{font-size:11.5px}
   .dzchip{font-size:11.5px;height:15px;line-height:15px}
-  .dzcd .dn{font-size:24px}
+  .dzcd .dn{font-size:26px}
   .dzwh{font-size:26px;height:30px}
   .dzh-cal{height:calc(var(--hh) - 30px)}
 }
+/* ---------- 주간 ---------- */
+.dzh-week{--pt:22px;position:sticky;top:var(--hdrh,0px);z-index:5;margin-top:calc(-1 * var(--pt));padding-top:var(--pt);height:calc(var(--hh) + var(--pt));box-sizing:border-box;background:linear-gradient(var(--gl),var(--gl)) no-repeat 27px 100%/calc(100% - 27px) 1px,#fff}
+.dzwk11{font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:60px;line-height:1;letter-spacing:-.02em;color:#000;margin:-15px 0 0 2px}
+.dzminiw{cursor:default}
+.dzminiw button{font:inherit;color:inherit;letter-spacing:inherit;padding:0!important;margin:0;background:none;border:0;border-radius:0!important;line-height:inherit;text-align:center;cursor:pointer;min-height:0!important;min-width:0!important;height:auto}
+.dzminiw .hl{background:linear-gradient(#d9f9f6,#d9f9f6) center/100% 14px no-repeat!important}
+.dzwr{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) 16px;min-height:68px;box-sizing:border-box;padding:7px 0;align-items:center;background:linear-gradient(var(--gl),var(--gl)) no-repeat 27px 100%/calc(100% - 27px) 1px}
+.dzwd{align-self:center;display:flex!important;flex-direction:column;align-items:flex-start;padding:0 0 0 4px!important;margin:0!important;min-height:0!important;background:none!important;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,SDG,"Apple SD Gothic Neo",sans-serif!important;font-size:12.5px!important;line-height:15px!important;color:#000;letter-spacing:0;cursor:pointer;text-align:left!important}
+.dzwd b{font-weight:400;line-height:15px}
+.dzwd span{font-weight:400;line-height:15px}
+.dzwr.td .dzwd b,.dzwr.td .dzwd span{font-weight:500}
+.dzwcs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;min-width:0}
+.dzwc{min-width:0;padding-right:7px}
+.dzwi{display:grid;grid-template-columns:61px minmax(0,1fr) 18px;align-items:center;height:18px}
+.dzwt{display:block!important;width:calc(100% - 7.5px);overflow:hidden;white-space:nowrap!important;text-overflow:clip;padding:0!important;margin:0!important;min-height:0!important;background:none!important;text-align:left!important;font-family:SDG,"Apple SD Gothic Neo",sans-serif!important;font-weight:600!important;font-size:12px!important;line-height:18px!important;color:#000;letter-spacing:0;cursor:pointer}
+.dzwtm{font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:11px;font-weight:400;color:#898989;white-space:nowrap;overflow:hidden;letter-spacing:0;line-height:18px}
+.dzwr.td .dzwtm{color:var(--tl)}
+.dzwi .dzx{width:18px;height:18px;margin:0;color:#aeaeb2!important}
+.dzwi .dzx svg{width:18px;height:18px}
+.dzwi.done .dzwt{color:#b0b0b5;text-decoration:line-through}
+.dzwmore{position:absolute;right:1px;top:4px;bottom:4px;width:14px;padding:0!important;min-height:0!important;display:grid!important;place-items:center;background:var(--tl)!important;color:#fff!important;border-radius:0!important;font-family:HN,"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:12px!important;line-height:1!important;font-weight:400;text-align:center!important;cursor:pointer}
+.dzwr.dim .dzwd,.dzwr.dim .dzwt,.dzwr.dim .dzwtm{color:#d3d3d3!important}
+.dzwr.dim .dzwmore{opacity:.4}
+@media(max-width:680px){.dzh-week{--pt:max(14px, env(safe-area-inset-top))}}
+@media(min-width:900px){.dzwr{min-height:78px}}
+@media(min-width:681px){.dzwi{max-width:190px}}
 /* v21: 맨 위 Planner · 동기화됨 줄 없애기 (동기화는 문제가 있을 때만 보여요) */
 header h1{display:none}
 @media(min-width:681px){#tabs{margin-left:auto;margin-right:auto}header #syncb{position:absolute;right:22px;top:50%;transform:translateY(-50%)}}
@@ -1272,12 +1309,15 @@ let T = 'home', cm = today().slice(0, 7), sel = today(), wcenter = null, wsel = 
 let tokScope = '', mcm = today().slice(0, 7), hcm = today().slice(0, 7), pcm = today().slice(0, 7), rcm = today().slice(0, 7), bview = 'shelf', byear = '전체', rcCovers = true, bdraft = null, bres = [], phBig = false, pvId = null, hwk = null, lastCat = '', tok = null, tokExp = 0, lastDay = today(), UNDO = null, focusKey = null, pick = null;
 const dismissed = k => D.set.dismissed.includes(k);
 function render() {
-  const y = scrollY, wkPrev = (() => { const w = document.querySelector('.wkwrap'); return w ? { c: w.dataset.c, x: w.scrollLeft } : null; })();
+  const y = scrollY, keep = {};
+  document.querySelectorAll('#v [data-keep]').forEach(e => { keep[e.dataset.keep] = e.scrollTop; });
   document.querySelectorAll('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.t === T); b.setAttribute('aria-current', b.dataset.t === T ? 'page' : 'false'); });
   $('#v').innerHTML = ({ home: vHome, cal: vCal, today: vToday, week: vWeek, habit: vHabit, proj: vProj, book: vBooks, photo: vPhotos, wish: vWish, life: vLife, set: vSet })[T]();
   hydrate($('#v'));
+  document.querySelectorAll('#v [data-keep]').forEach(e => { if (e.dataset.keep in keep) e.scrollTop = keep[e.dataset.keep]; });
+  setBars();
   if (T === 'home') dzChartMount();
-  if (T === 'week') { const w = document.querySelector('.wkwrap'); if (w) { if (wkPrev && wkPrev.c === w.dataset.c) w.scrollLeft = wkPrev.x; else centerWeek(); } }
+  if (T === 'week') wkAfter();
   const mb = document.querySelector('#tabs .moreb'), mt = MORE_TABS.find(x => x[0] === T);
   if (mb) { mb.classList.toggle('on', !!mt); mb.querySelector('span').textContent = mt ? mt[1] : '더보기'; mb.querySelector('svg').outerHTML = TAB_ICON[mt ? mt[0] : 'more']; }
   scrollTo(0, y);
@@ -1416,8 +1456,8 @@ function dzMini(t) {
 function dzHead(kind, t) {
   const T0 = today(), m = +t.slice(5, 7), d = +t.slice(8, 10);
   if (kind === 'cal') {
-    const other = t.slice(0, 7) !== T0.slice(0, 7);
-    return `<div class="dzh dzh-cal"><button class="dzarr" data-a="cm" data-n="-1" aria-label="이전 달">‹</button><div class="dzmonth">${t.slice(0, 4) !== T0.slice(0, 4) ? `<small class="dzyr">${t.slice(0, 4)}</small>` : ''}<span>${m}</span></div><button class="dzarr" data-a="cm" data-n="1" aria-label="다음 달">›</button>${other ? '<button class="dzu dzback" data-a="cmToday">이번 달</button>' : ''}</div>`;
+    // 지난달 · 다음달은 화면을 옆으로 밀어서 넘겨요
+    return `<div class="dzh dzh-cal"><div class="dzmonth">${t.slice(0, 4) !== T0.slice(0, 4) ? `<small class="dzyr">${t.slice(0, 4)}</small>` : ''}<span>${m}</span></div></div>`;
   }
   if (kind === 'today') {
     // 어제·내일은 화면을 옆으로 밀어서 넘겨요 (오른쪽→왼쪽 = 내일, 왼쪽→오른쪽 = 어제)
@@ -1559,8 +1599,65 @@ function vToday() {
   const hc = D.cats.find(c => isHabitCat(c.id));
   if (hab.length) list += `<div class="dzg" style="--c:${hc ? catFill(hc) : PAL.lav[1]}"><div class="dzgh"><i></i>습관</div>${hab.join('')}</div>`;
   if (!list) list = `<p class="dzempty mu">${isT ? '오늘' : '이 날'}은 일정이 없어요. 왼쪽 시간 칸을 누르면 그 시각부터 일정을 넣어요.</p>`;
-  return `<div class="dz dz-today">${dzHead('today', t)}<div class="dzday"><div class="dzgrid">${timeGrid(from, to, blocks, { date: t, hl: true })}${memo}</div><div class="dzlist">${list}<div class="dzaddr"><button class="dzu dzadd" data-a="quickNew" data-d="${t}">+ 할 일 추가</button></div></div></div></div>`;
+  return `<div class="dz dz-today">${dzHead('today', t)}<div class="dzday"><div class="dzgrid"><div class="dzgscroll" data-keep="tg:${t}">${timeGrid(from, to, blocks, { date: t, hl: true })}</div>${memo}</div><div class="dzlist" data-keep="tl:${t}">${list}<div class="dzaddr"><button class="dzu dzadd" data-a="quickNew" data-d="${t}">+ 할 일 추가</button></div></div></div></div>`;
 }
+
+/* ---------- 주간: 위아래로 넘기는 날짜 목록 (월~일) ---------- */
+let wkFrom = null, wkTo = null, wkFocusW = null, wkPend = null, wkRaf = 0;
+const wkOpen = new Set();
+// 할 일 이름은 5글자까지 (띄어쓰기는 세지 않아요)
+const first5 = s => { let n = 0, o = ''; for (const ch of String(s || '').trim()) { if (n >= 5) break; o += ch; if (ch.trim()) n++; } return o.trim(); };
+const wkItems = d => dayItems(d).filter(i => !isHabitItem(i)).sort((a, b) => (a.time ? 0 : 1) - (b.time ? 0 : 1) || (a.time || '').localeCompare(b.time || ''));
+function wkRow(d) {
+  const T0 = today(), its = wkItems(d), open = wkOpen.has(d), more = its.length > 6;
+  // 왼쪽 칸은 오전~점심(13시 전), 오른쪽 칸은 13시부터 — 한 칸에 3개가 넘으면 옆 칸으로 넘겨요
+  const shown = open ? its : its.slice(0, 6), cap = open ? Math.ceil(shown.length / 2) : 3;
+  const am = shown.filter(i => i.time && i.time < '13:00').length, k = Math.min(cap, Math.max(shown.length - cap, am)), c1 = shown.slice(0, k), c2 = shown.slice(k);
+  const it = i => `<div class="dzwi${i.done ? ' done' : ''}"><button class="dzwt" data-a="open" data-id="${esc(i.id)}" title="${esc(i.title)}">${esc(first5(i.title))}</button><span class="dzwtm">${tspan(i)}</span><button class="dzx" data-a="dzDel" data-id="${esc(i.id)}" aria-label="${i.fixed ? '이 날만 빼기' : '삭제'}: ${esc(i.title)}">${XX}</button></div>`;
+  return `<div class="dzwr${d === T0 ? ' td' : ''}${mon(d) === wkFocusW ? '' : ' dim'}" data-d="${d}" data-w="${mon(d)}">`
+    + `<button class="dzwd" data-a="dayGo" data-d="${d}" aria-label="${esc(kd(d))} 오늘 화면 열기"><b>${+d.slice(8)}</b><span>${DOW[wd(d)]}</span></button>`
+    + `<div class="dzwcs"><div class="dzwc">${c1.map(it).join('')}</div><div class="dzwc">${c2.map(it).join('')}</div></div>`
+    + (more ? `<button class="dzwmore" data-a="wkMore" data-d="${d}" aria-expanded="${open}" aria-label="${open ? '접기' : `일정 ${its.length}개 모두 보기`}">${open ? '−' : '+'}</button>` : '') + '</div>';
+}
+function wkRows(a, b) { let h = ''; for (let d = a; d <= b; d = addD(d, 1)) h += wkRow(d); return h; }
+function dzMiniWeek(t, w) {
+  const y = +t.slice(0, 4), m = +t.slice(5, 7), off = new Date(y, m - 1, 1).getDay(), n = new Date(y, m, 0).getDate(), T0 = today(), we = addD(w, 6);
+  let c = [...'SMTWTFS'].map(x => `<span class="w">${x}</span>`).join('') + '<span></span>'.repeat(off);
+  for (let d = 1; d <= n; d++) { const s = `${t.slice(0, 7)}-${p2(d)}`; c += `<button class="${s >= w && s <= we ? 'hl' : ''}${s === T0 ? ' b' : ''}" data-a="wkJump" data-d="${s}" aria-label="${esc(kd(s))} 주 보기">${d}</button>`; }
+  return `<div class="dzmini dzminiw">${c}</div>`;
+}
+const wkHead = w => { const th = addD(w, 3); return `<div class="dzhl"><div class="dzwk11">${+th.slice(5, 7)}</div></div><div class="dzmc">${dzMiniWeek(th, w)}</div>`; };
+// 그 주로 옮겨요 (목록 범위 밖이면 그 주 앞뒤 6주로 다시 만들어요)
+function wkGo(w) { wkFocusW = w; wcenter = addD(w, 3); wkPend = w; if (!wkFrom || w < addD(wkFrom, 14) || w > addD(wkTo, -20)) { wkFrom = addD(w, -42); wkTo = addD(w, 48); } }
+function vWeek() {
+  if (!wkFocusW) wkGo(mon(wcenter || today()));
+  return `<div class="dz dz-week"><div class="dzh dzh-week">${wkHead(wkFocusW)}</div><div class="dzwlist">${wkRows(wkFrom, wkTo)}</div></div>`;
+}
+// 그 주 월요일이 위에서 두 번째 줄에 오게 (앞 주 일요일이 맨 위)
+function wkScrollTo(w) {
+  const r = document.querySelector(`.dzwr[data-d="${w}"]`), h = document.querySelector('.dzh-week'); if (!r || !h) return;
+  scrollTo(0, Math.max(0, Math.round(r.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(h).top) || 0) - h.offsetHeight - r.offsetHeight)));
+}
+function wkFit(root) {
+  const els = [...(root || document).querySelectorAll('.dzwt')].filter(e => e.scrollWidth > e.clientWidth + .5);
+  els.forEach(e => { const full = first5(e.title); let k = [...full].length; while (k > 1 && e.scrollWidth > e.clientWidth + .5) e.textContent = [...full].slice(0, --k).join('').trim(); });
+}
+function wkAfter() {
+  wkFit($('#v')); if (wkPend) { const w = wkPend; wkPend = null; requestAnimationFrame(() => { wkScrollTo(w); wkOnScroll(); }); } }
+function wkOnScroll() {
+  const list = document.querySelector('.dzwlist'), h = document.querySelector('.dzh-week'); if (!list || !h) return;
+  const hh = h.getBoundingClientRect().bottom, tb = isMobile() ? ($('#tabs')?.offsetHeight || 0) : 0;
+  const el = document.elementFromPoint(innerWidth / 2, hh + (innerHeight - hh - tb) * 0.4)?.closest?.('.dzwr');
+  if (el && el.dataset.w !== wkFocusW) {
+    wkFocusW = el.dataset.w; wcenter = addD(wkFocusW, 3);
+    list.querySelectorAll('.dzwr').forEach(r => r.classList.toggle('dim', r.dataset.w !== wkFocusW));
+    h.innerHTML = wkHead(wkFocusW);
+  }
+  // 끝에 가까워지면 6주씩 더 붙여요
+  if (scrollY < 500) { const before = document.documentElement.scrollHeight; list.insertAdjacentHTML('afterbegin', wkRows(addD(wkFrom, -42), addD(wkFrom, -1))); wkFrom = addD(wkFrom, -42); wkFit(list); scrollBy(0, document.documentElement.scrollHeight - before); }
+  else if (scrollY + innerHeight > document.documentElement.scrollHeight - 800) { list.insertAdjacentHTML('beforeend', wkRows(addD(wkTo, 1), addD(wkTo, 42))); wkTo = addD(wkTo, 42); wkFit(list); }
+}
+addEventListener('scroll', () => { if (T !== 'week' || wkRaf) return; wkRaf = requestAnimationFrame(() => { wkRaf = 0; wkOnScroll(); }); }, { passive: true });
 
 /* ---------- 일정 넣기 팝업 (홈·오늘과 같은 서체·색) ---------- */
 let qkD = '';
@@ -1593,41 +1690,6 @@ function openMemo(d) {
 }
 
 /* ================= 9. 주간: 오늘을 가운데 둔 7일 10분 칸 시간표 ================= */
-function vWeek() {
-  const t = today();
-  if (!wcenter) wcenter = t;
-  if (!wsel || Math.abs(diffD(wcenter, wsel)) > 3) wsel = wcenter;
-  const days = [-3, -2, -1, 0, 1, 2, 3].map(k => addD(wcenter, k));
-  // 날마다 시간표 블록 (기상 전·취침 뒤는 옅은 빗금)
-  const frames = days.map(frameItems);
-  frames.forEach((F, k) => { if (k > 0) { const p = frames[k - 1], cut = p.s - 1440; if (cut > 0) F.list = F.list.filter(x => !(x.a < cut && x.a < F.w)); } });
-  const from = Math.floor(Math.min(...frames.map(F => Math.min(F.w, ...F.list.map(x => x.a)))) / 60) * 60;
-  const to = Math.ceil(Math.max(...frames.map(F => Math.max(F.s, ...F.list.map(x => x.b)))) / 60) * 60;
-  const nm = days.includes(t) ? nowMin() : -1;
-  let labels = '';
-  for (let h = from / 60; h < to / 60; h++) labels += `<span class="${days.includes(t) && nm >= h * 60 && nm < h * 60 + 60 ? 'nowr' : ''}">${h % 24}</span>`;
-  const heads = days.map(d => `<button class="wkhd${d === wcenter ? ' ctr' : ''}${d === t ? ' td' : ''}${wd(d) === 0 ? ' sun' : ''}" data-a="wkDay" data-d="${d}" aria-label="${esc(kd(d))}${d === t ? ', 오늘' : ''} 화면 열기" title="이 날 화면으로 가기"><span>${DOW[wd(d)]}</span><b>${+d.slice(8)}</b></button>`).join('');
-  const alls = days.map(d => { const its = dayItems(d).filter(i => !i.time); return `<div class="wkall">${its.slice(0, 3).map(i => `<div class="ce${i.done ? ' done' : ''}" style="--c:${colorOf(i)};--f:${fillOf(i)}"><button class="cbx${i.done ? ' on' : ''}" data-a="tog" data-id="${esc(i.id)}" aria-pressed="${i.done}" aria-label="완료 표시: ${esc(i.title)}"></button><button class="cet" data-a="open" data-id="${esc(i.id)}" title="${esc(i.title)}">${esc(i.title)}</button></div>`).join('')}${its.length > 3 ? `<button class="cmore linkb" data-a="wkDay" data-d="${d}">+${its.length - 3}개</button>` : ''}</div>`; }).join('');
-  const cols = days.map((d, k) => { const F = frames[k], bl = F.list.map(({ i, a, b }) => ({ a, b, c: colorOf(i), f: fillOf(i), label: i.title, id: i.id, cls: i.done ? 'done' : '' })); if (from < F.w) bl.unshift({ a: from, b: F.w, cls: 'off' }); if (F.s < to) bl.unshift({ a: F.s, b: to, cls: 'off' }); return timeGrid(from, to, bl, { date: d, nl: true }); }).join('');
-  const range = `${+days[0].slice(5, 7)}월 ${+days[0].slice(8)}일 – ${days[6].slice(5, 7) !== days[0].slice(5, 7) ? +days[6].slice(5, 7) + '월 ' : ''}${+days[6].slice(8)}일`;
-  let h = `<div class="card wkcard"><div class="row"><h2 style="margin:0" class="grow">${range}</h2><button class="ic" data-a="wk" data-n="-7" aria-label="일주일 전">${CHEV(-1)}${CHEV(-1).replace('<svg', '<svg style="margin-left:-12px"')}</button><button class="ic" data-a="wk" data-n="-1" aria-label="하루 전">${CHEV(-1)}</button><button class="mini" data-a="wkToday">오늘</button><button class="ic" data-a="wk" data-n="1" aria-label="하루 뒤">${CHEV(1)}</button><button class="ic" data-a="wk" data-n="7" aria-label="일주일 뒤">${CHEV(1)}${CHEV(1).replace('<svg', '<svg style="margin-left:-12px"')}</button></div>`
-    + `<div class="wkwrap" data-c="${wcenter}"><div class="wkg"><span class="wkc"></span>${heads}<span class="wkc wkc2">종일</span>${alls}<div class="wkh">${labels}</div>${cols}</div></div>`
-    + `<p class="mu" style="font-size:12.5px;margin:10px 2px 0">가운데가 ${wcenter === t ? '오늘' : esc(mdw(wcenter))}이에요. 칸을 끌거나 시작 칸·끝 칸을 차례로 누르면 그 날 그 시간으로 일정을 넣어요. 날짜를 누르면 그날 화면으로 가요. 빗금은 기상 전·취침 뒤예요.</p></div>`;
-  const und = D.items.filter(i => !i.done && !i.g && !i.ad && i.date && i.date < t).sort((a, b) => a.date.localeCompare(b.date));
-  if (und.length) h += `<div class="card"><h3>못 끝낸 일 ${und.length}개 <small>날짜를 누르면 그날로 옮겨요</small></h3>${und.map(i => `<div class="it" style="--c:${colorOf(i)}"><span class="cbar"></span><button class="ib" data-a="open" data-id="${esc(i.id)}"><span class="tm">${esc(mdw(i.date))}</span><span class="t">${esc(i.title)}</span></button><span class="row" style="gap:2px">${days.filter(d => d >= t).map(d => `<button style="padding:2px 7px;font-size:12px" data-a="assign" data-id="${esc(i.id)}" data-d="${d}">${DOW[wd(d)]} ${+d.slice(8)}</button>`).join('')}</span><button class="ic del" data-a="del" data-id="${esc(i.id)}" aria-label="삭제: ${esc(i.title)}">${TRASH}</button></div>`).join('')}</div>`;
-  h += `<div class="card"><div class="row"><h3 class="grow" style="margin:0">고정 일정</h3><button data-a="newRule">＋ 고정 일정</button></div><div class="row" style="margin-top:8px">${D.rules.map(r => `<button class="lg${r.active ? '' : ' off'}" style="--c:${colorOf(r)};padding:3px 0" data-a="editRule" data-id="${esc(r.id)}"><i></i>${esc(r.title)} <small>${esc(ruleSum(r))}</small></button>`).join('') || '<small>매주 반복되는 일을 넣어 두면 자동으로 채워져요.</small>'}</div></div>`;
-  const wk0 = mon(wcenter);
-  h += `<div class="card"><h3>이번 주 메모 <small>${esc(md(wk0))} 주</small></h3><textarea data-wn="${wk0}" rows="3" placeholder="이번 주에 꼭 지킬 것, 컨디션, 다짐">${esc(D.weekNotes[wk0] || '')}</textarea></div>`;
-  return h;
-}
-function centerWeek() {
-  const w = document.querySelector('.wkwrap'); if (!w) return;
-  const c = w.querySelector('.wkhd.ctr'), lab = w.querySelector('.wkh');
-  if (!c || w.scrollWidth <= w.clientWidth) return;
-  const lw = lab ? lab.offsetWidth : 0;
-  w.scrollLeft = Math.max(0, c.offsetLeft - lw - (w.clientWidth - lw - c.offsetWidth) / 2);
-}
-
 /* ================= 9-1. 사진·표지 저장소 (IndexedDB) ================= */
 // 사진 원본과 표지·책등 이미지는 용량이 커서 localStorage 대신 브라우저 안의 IndexedDB에 따로 보관해요.
 const IDB = (() => {
@@ -2485,7 +2547,7 @@ function tick() {
   const once = (k, fn) => { if (!done.has(k)) { markFired(k); fn(); } };
   if (hm === D.set.morning) once('am:' + t, () => { const a = dayItems(t).filter(i => !i.done); if (a.length) notify(`오늘 일정 ${a.length}개`, a.slice(0, 6).map(i => `${i.time || '·'} ${i.title}`).join('\n'), () => { T = 'today'; render(); }); });
   if (hm === D.set.evening) once('pm:' + t, () => { const a = dayItems(addD(t, 1)); if (a.length) notify(`내일 일정 ${a.length}개`, a.slice(0, 6).map(i => `${i.time || '·'} ${i.title}`).join('\n'), () => { sel = addD(t, 1); T = 'cal'; render(); }); });
-  if (wd(t) === +D.set.planDay && hm === D.set.planTime) once('plan:' + t, () => notify('다음 주 계획 세울 시간이에요', '못 끝낸 일을 옮기고, 7일을 미리 채워 두세요.', () => { wcenter = addD(mon(t), 10); wsel = addD(mon(t), 7); T = 'week'; render(); }));
+  if (wd(t) === +D.set.planDay && hm === D.set.planTime) once('plan:' + t, () => notify('다음 주 계획 세울 시간이에요', '못 끝낸 일을 옮기고, 7일을 미리 채워 두세요.', () => { wkGo(addD(mon(t), 7)); wsel = addD(mon(t), 7); T = 'week'; render(); scrollTo(0, 0); }));
 }
 function liveTick() { // 1초마다 숫자만 바꿔요 (화면 전체를 다시 그리지 않아요)
   const c = document.querySelector('[data-live=clock]'); if (c) c.textContent = nowHM();
@@ -2987,7 +3049,7 @@ async function xl() {
 
 /* ================= 18. 이벤트 연결 ================= */
 const A = {
-  tab: d => { T = d.t; if (T === 'proj') curP = null; if (T === 'today') tdv = null; render(); scrollTo(0, 0); },
+  tab: d => { T = d.t; if (T === 'proj') curP = null; if (T === 'today') tdv = null; if (T === 'cal') { cm = today().slice(0, 7); sel = today(); } if (T === 'week') { wkFocusW = null; wcenter = null; } render(); scrollTo(0, 0); },
   tdGo: d => { const T0 = today(); tdv = +d.n === 0 ? T0 : addD(tdv || T0, +d.n); render(); },
   sel: d => { sel = d.d; render(); },
   cm: d => { const [y, m] = cm.split('-').map(Number); cm = iso(new Date(y, m - 1 + +d.n, 1)).slice(0, 7); render(); },
@@ -3011,9 +3073,11 @@ const A = {
   inbox: openInbox,
   habit: d => toggleHabit(d.id, d.d || today()),
   dismiss: d => { D.set.dismissed = [...D.set.dismissed.slice(-80), d.k]; save(); },
-  openWeek: d => { wcenter = addD(d.w, 3); wsel = d.w; T = 'week'; render(); scrollTo(0, 0); },
-  wk: d => { wcenter = addD(wcenter || today(), +d.n); wsel = wcenter; render(); },
-  wkToday: () => { wcenter = today(); wsel = wcenter; render(); },
+  openWeek: d => { wkGo(mon(d.w)); wsel = d.w; T = 'week'; render(); scrollTo(0, 0); },
+  wkMore: d => { if (wkOpen.has(d.d)) wkOpen.delete(d.d); else wkOpen.add(d.d); render(); },
+  wkJump: d => { wkGo(mon(d.d)); render(); },
+  wk: d => { wkGo(addD(wkFocusW || mon(today()), +d.n)); render(); },
+  wkToday: () => { wkGo(mon(today())); render(); },
   wkDay: d => { tdv = d.d; T = 'today'; render(); scrollTo(0, 0); },
   afDur: (d, b) => { const f = b.closest('.addf'), st = f.querySelector('.af-s'), en = f.querySelector('.af-e'); if (!st.value) setTP(st, afStart(f.dataset.date)); setTP(en, addMin(st.value, +d.m)); },
   afAdd: (d, b) => afSubmit(b.closest('.addf')),
@@ -3201,7 +3265,8 @@ document.addEventListener('dragend', () => { dragId = null; document.querySelect
 
 if (MIGRATED) { persist(); setTimeout(() => toast(`지난 버전(${MIGRATED}) 데이터를 그대로 옮겼어요`), 300); }
 matchMedia('(max-width:680px)').addEventListener('change', () => render());
-let rzT; addEventListener('resize', () => { if (T === 'week') centerWeek(); clearTimeout(rzT); rzT = setTimeout(() => { if (T === 'home') dzChartMount(); }, 150); });
+function setBars() { const r = document.documentElement.style, tb = $('#tabs'), hd = document.querySelector('header'); r.setProperty('--tabh', (tb && isMobile() ? tb.offsetHeight : 0) + 'px'); r.setProperty('--hdrh', (hd && getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0) + 'px'); }
+let rzT; addEventListener('resize', () => { setBars(); clearTimeout(rzT); rzT = setTimeout(() => { if (T === 'home') dzChartMount(); }, 150); });
 $('#pv').onclose = () => { pendingRender = false; render(); };
 render();
 if (SY.on) { preloadGSI(); syncUI('login', '눌러서 구글에 연결하면 동기화돼요'); }
