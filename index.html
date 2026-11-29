@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v28">
+<meta name="build" content="v29">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-P+9F1Opbn6yVH/P1R0kuSv6EOB28Wn4tfAu5AfN225U=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-yDo/UOlGX3YCvphFWjqSkHYUsaALom1cJh5/mMTE5zM=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1468,10 +1468,10 @@ function dzHead(kind, t) {
 /* ---------- 홈 ---------- */
 function vHome() {
   const t = today(), now = nowMin(), dy = D.days[t] || {}, ow = openWork(), ss = workOf(t), f = openFocus();
-  const tb = (v, a) => `<button class="dzt" ${a}>${esc(v)}</button>`, ph = v => `<span class="dzt mu">${esc(v)}</span>`;
-  // 기상 · 취침 / 출근 · 퇴근: 밑줄 = 아직 안 누른 것. 누르면 밑줄이 없어지고 시각이 들어가요. 들어간 시각을 누르면 고쳐요.
-  const wake = dy.wake ? `<span class="dzk">기상</span>${tb(dy.wake, `data-a="dayEdit" data-d="${t}" data-f="wake" aria-label="기상 시각 고치기"`)}` : `<button class="dzu" data-a="wakeNow">기상</button>${ph(wakeOf(t))}`;
-  const sleep = dy.sleep ? `<span class="dzk">취침</span>${tb(dy.sleep, `data-a="dayEdit" data-d="${t}" data-f="sleep" aria-label="취침 시각 고치기"`)}` : `<button class="dzu" data-a="sleepNow">취침</button>${ph(sleepOf(t))}`;
+  const tb = (v, a) => `<button class="dzt" ${a}>${esc(v)}</button>`, ph = v => `<span class="dzt mu">${esc(v)}</span>`, tp = (v, a) => `<button class="dzt mu" ${a}>${esc(v)}</button>`;
+  // 기상 · 취침 / 출근 · 퇴근: 밑줄 = 아직 안 누른 것. 누르면 밑줄이 없어지고 시각이 들어가요. 옆의 시각을 누르면 팝업에서 고쳐요.
+  const wake = dy.wake ? `<span class="dzk">기상</span>${tb(dy.wake, `data-a="dayEdit" data-d="${t}" data-f="wake" aria-label="기상 시각 고치기"`)}` : `<button class="dzu" data-a="wakeNow">기상</button>${tp(wakeOf(t), `data-a="dayEdit" data-d="${t}" data-f="wake" aria-label="기상 시각 넣기"`)}`;
+  const sleep = dy.sleep ? `<span class="dzk">취침</span>${tb(dy.sleep, `data-a="dayEdit" data-d="${t}" data-f="sleep" aria-label="취침 시각 고치기"`)}` : `<button class="dzu" data-a="sleepNow">취침</button>${tp(sleepOf(t), `data-a="dayEdit" data-d="${t}" data-f="sleep" aria-label="취침 시각 넣기"`)}`;
   const s0 = ss[0], lastOut = [...ss].reverse().find(s => s.out);
   const cin = (ow ? '<span class="dzk">출근</span>' : `<button class="${s0 ? 'dzk' : 'dzu'}" data-a="checkIn"${s0 ? ' title="다시 출근"' : ''}>출근</button>`) + (ow || s0 ? tb((ow || s0).in, `data-a="wsEdit" data-id="${esc((ow || s0).id)}" data-f="in" aria-label="출근 시각 고치기"`) : ph('--:--'));
   const cout = ow ? `<button class="dzu" data-a="checkOut">퇴근</button>${ph('--:--')}` : `<span class="dzk">퇴근</span>${lastOut ? tb(lastOut.out, `data-a="wsEdit" data-id="${esc(lastOut.id)}" data-f="out" aria-label="퇴근 시각 고치기"`) : ph('--:--')}`;
@@ -3085,7 +3085,7 @@ const A = {
   dayGo: d => { tdv = d.d; T = 'today'; render(); scrollTo(0, 0); },
   goGoal: () => { const id = D.bigGoal.projectId; if (!D.bigGoal.text && !id) return openGoal(); curP = id && projOf(id) ? id : null; if (!curP) pf = '진행 중'; T = 'proj'; render(); scrollTo(0, 0); },
   goProj: () => { curP = null; pf = '진행 중'; T = 'proj'; render(); scrollTo(0, 0); },
-  dayEdit: d => openTimeEdit(d.f === 'wake' ? '기상 시각' : '취침 시각', D.days[d.d]?.[d.f] || '', v => { const x = D.days[d.d] || (D.days[d.d] = {}); if (v) x[d.f] = v; else delete x[d.f]; save(); }),
+  dayEdit: d => { const cur = D.days[d.d]?.[d.f] || ''; openTimeEdit(d.f === 'wake' ? '기상 시각' : '취침 시각', cur || (d.f === 'wake' ? wakeOf : sleepOf)(d.d), v => { const x = D.days[d.d] || (D.days[d.d] = {}); if (v) x[d.f] = v; else delete x[d.f]; save(); }, !!cur); },
   wsEdit: d => { const w = by(D.work, d.id); if (!w) return; openTimeEdit(d.f === 'in' ? '출근 시각' : '퇴근 시각', w[d.f], v => { if (!v && d.f === 'in') D.work = D.work.filter(x => x !== w); else w[d.f] = v; save(); }); },
   timeClear: () => $('#m').close('clear'),
   sessEdit: d => openSess(d.d),
@@ -3133,7 +3133,6 @@ const A = {
   more: openMore,
   moreGo: d => { $('#m').close(); T = d.t; if (T === 'proj') curP = null; render(); scrollTo(0, 0); },
   mediaExp: () => mediaExport().catch(e => toast('내보내지 못했어요: ' + e.message, 'bad')),
-  dayEdit: () => { T = 'today'; render(); scrollTo(0, 0); },
   wakeTog: d => { const x = D.days[d.d] || (D.days[d.d] = {}); if (x.wake) delete x.wake; else x.wake = d.d === today() && nowMin() >= 240 && nowMin() < 840 ? nowHM() : wakeOf(d.d); save(); },
   sleepTog: d => { const x = D.days[d.d] || (D.days[d.d] = {}), n = nowMin(), late = (d.d === today() && n >= 1200) || (d.d === addD(today(), -1) && n < 300); if (x.sleep) delete x.sleep; else x.sleep = late ? nowHM() : sleepOf(d.d); save(); },
   wakeNow: () => { const n = nowMin(); if (n < 180 || n >= 960) return toast('기상은 새벽 3시~오후 4시 사이에 기록돼요. 다른 시각은 오늘 탭에서 고쳐 주세요', 'bad'); const t = today(); (D.days[t] ||= {}).wake = nowHM(); save(); toast(`기상 ${nowHM()} 기록했어요. 좋은 하루!`); },
