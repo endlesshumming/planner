@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v27">
+<meta name="build" content="v28">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-k4wv0IY7pt0WZeqEfCVIa9CJxqGfCBmmUR3F2OV+qTk=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-P+9F1Opbn6yVH/P1R0kuSv6EOB28Wn4tfAu5AfN225U=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -793,9 +793,8 @@ details summary{cursor:pointer;font-weight:600;color:var(--tx2)}
 .dzmc{flex:0 0 auto;width:min(191px,52%);margin-right:1px}
 .dzmini{display:grid!important;grid-template-columns:repeat(7,1fr);grid-auto-rows:21.3px;width:100%;font-size:12.5px!important;line-height:21.3px!important;text-align:center!important;color:#1c1c1e;font-weight:300;cursor:pointer;margin-top:-7px!important}
 .dzmini .w{font-weight:400;color:#000;height:24px;line-height:16px}
-.dzmini .b{font-weight:700;color:#000}
-.dzh-today .dzmini .b,.dzminiw .b{font-weight:500}
-.dzplan{margin:calc(var(--r) * -2) 0 var(--r);position:relative;z-index:1}
+.dzmini .b{font-weight:500;color:#000}
+.dzplan{margin:0 0 var(--r);position:relative;z-index:1}
 .dzplan .banner{border:0;border-radius:0;background:#fffef2;box-shadow:none;padding:8px 10px;margin:0;font-size:12px;gap:8px}
 .dzplan .banner button{font-size:12px}
 /* ---------- 줄 노트 (홈): 왼쪽 끝부터 오른쪽 끝까지 이어진 줄 ---------- */
@@ -1446,7 +1445,7 @@ const DZBL = '<div class="dzr dzbl" aria-hidden="true"></div>';   // 빈 줄 (�
 function dzShow(m) { m.classList.add('dzm'); m.addEventListener('close', () => m.classList.remove('dzm'), { once: true }); m.returnValue = ''; if (!m.open) m.showModal(); }
 async function dzAsk(t, b, btns) { const a = $('#ask'); a.classList.add('dzm'); const r = await ask(t, b, btns); a.classList.remove('dzm'); return r; }
 
-// 맨 위: 2026 · 큰 숫자 · 작은 달력
+// 맨 위: 큰 달 숫자 · 작은 달력
 function dzMini(t) {
   const y = +t.slice(0, 4), m = +t.slice(5, 7), off = new Date(y, m - 1, 1).getDay(), n = new Date(y, m, 0).getDate();
   let c = [...'SMTWTFS'].map(x => `<span class="w">${x}</span>`).join('') + '<span></span>'.repeat(off);
@@ -1463,7 +1462,7 @@ function dzHead(kind, t) {
     // 어제·내일은 화면을 옆으로 밀어서 넘겨요 (오른쪽→왼쪽 = 내일, 왼쪽→오른쪽 = 어제)
     return `<div class="dzh dzh-today"><div class="dzhl"><h2 class="dzdate" aria-label="${esc(kd(t))}">${m}. ${d}. <span class="dzdow">${DOW[wd(t)]}요일</span></h2></div><div class="dzmc">${dzMini(t)}</div></div>`;
   }
-  return `<div class="dzh dzh-home"><div class="dzhl"><div class="dzbig2"><span>${t.slice(0, 4)}</span><span>${p2(m)}${p2(d)}</span></div></div><div class="dzmc">${dzMini(T0)}</div></div>`;
+  return `<div class="dzh dzh-home"><div class="dzhl"><div class="dzwk11" aria-label="${t.slice(0, 4)}년 ${m}월 ${d}일">${m}</div></div><div class="dzmc">${dzMini(T0)}</div></div>`;
 }
 
 /* ---------- 홈 ---------- */
