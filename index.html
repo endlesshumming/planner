@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v29">
+<meta name="build" content="v30">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-yDo/UOlGX3YCvphFWjqSkHYUsaALom1cJh5/mMTE5zM=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-m22561mrZGAP2ppFca5f60YT9dbmcBbBsH1EE/gRPzw=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -995,19 +995,17 @@ dialog.dzm .dzv:focus-within{border-bottom-color:var(--tl)}
 .dzwr.td .dzwd b,.dzwr.td .dzwd span{font-weight:500}
 .dzwcs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;min-width:0}
 .dzwc{min-width:0;padding-right:7px}
-.dzwi{display:grid;grid-template-columns:61px minmax(0,1fr) 18px;align-items:center;height:18px}
+.dzwi{display:grid;grid-template-columns:61px minmax(0,1fr);align-items:center;height:18px}
 .dzwt{display:block!important;width:calc(100% - 7.5px);overflow:hidden;white-space:nowrap!important;text-overflow:clip;padding:0!important;margin:0!important;min-height:0!important;background:none!important;text-align:left!important;font-family:SDG,"Apple SD Gothic Neo",sans-serif!important;font-weight:600!important;font-size:12px!important;line-height:18px!important;color:#000;letter-spacing:0;cursor:pointer}
 .dzwtm{font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:11px;font-weight:400;color:#898989;white-space:nowrap;overflow:hidden;letter-spacing:0;line-height:18px}
 .dzwr.td .dzwtm{color:var(--tl)}
-.dzwi .dzx{width:18px;height:18px;margin:0;color:#aeaeb2!important}
-.dzwi .dzx svg{width:18px;height:18px}
 .dzwi.done .dzwt{color:#b0b0b5;text-decoration:line-through}
-.dzwmore{position:absolute;right:1px;top:4px;bottom:4px;width:14px;padding:0!important;min-height:0!important;display:grid!important;place-items:center;background:var(--tl)!important;color:#fff!important;border-radius:0!important;font-family:HN,"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:12px!important;line-height:1!important;font-weight:400;text-align:center!important;cursor:pointer}
+.dzwmore{position:absolute;right:1px;top:4px;bottom:4px;width:14px;padding:0!important;min-height:0!important;display:grid!important;place-items:center;background:#d0d0d0!important;color:#fff!important;border-radius:0!important;font-family:HN,"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:12px!important;line-height:1!important;font-weight:400;text-align:center!important;cursor:pointer}
 .dzwr.dim .dzwd,.dzwr.dim .dzwt,.dzwr.dim .dzwtm{color:#d3d3d3!important}
-.dzwr.dim .dzwmore{opacity:.4}
+.dzwr.td:not(.dim) .dzwmore{background:var(--tl)!important}
 @media(max-width:680px){.dzh-week{--pt:max(14px, env(safe-area-inset-top))}}
 @media(min-width:900px){.dzwr{min-height:78px}}
-@media(min-width:681px){.dzwi{max-width:190px}}
+@media(min-width:681px){.dzwi{max-width:300px;grid-template-columns:minmax(0,1fr) 88px}}
 /* v21: 맨 위 Planner · 동기화됨 줄 없애기 (동기화는 문제가 있을 때만 보여요) */
 header h1{display:none}
 @media(min-width:681px){#tabs{margin-left:auto;margin-right:auto}header #syncb{position:absolute;right:22px;top:50%;transform:translateY(-50%)}}
@@ -1317,6 +1315,7 @@ function render() {
   setBars();
   if (T === 'home') dzChartMount();
   if (T === 'week') wkAfter();
+  if (T === 'cal') calFit($('#v'));
   const mb = document.querySelector('#tabs .moreb'), mt = MORE_TABS.find(x => x[0] === T);
   if (mb) { mb.classList.toggle('on', !!mt); mb.querySelector('span').textContent = mt ? mt[1] : '더보기'; mb.querySelector('svg').outerHTML = TAB_ICON[mt ? mt[0] : 'more']; }
   scrollTo(0, y);
@@ -1436,6 +1435,12 @@ const isHabitCat = id => !!id && (catOf(id)?.name || '') === '습관';
 const isHabitItem = i => isHabitCat(i.cat);
 const p2 = n => String(n).padStart(2, '0');
 const first3 = s => { let n = 0, o = ''; for (const ch of String(s || '').trim()) { if (n >= 3) break; o += ch; if (ch.trim()) n++; } return o; };
+// 휴대폰에서만 글자 수를 줄여요. 컴퓨터에서는 다 보이고, 칸을 넘칠 때만 dzFit이 글자 단위로 잘라요
+const lim3 = s => isMobile() ? first3(s) : String(s || '').trim();
+function dzFit(root, sel, full) {
+  const over = e => e.scrollWidth > e.clientWidth + .5;
+  [...(root || document).querySelectorAll(sel)].filter(over).forEach(e => { const f = [...full(e.dataset.full ?? e.title)]; let k = f.length; while (k > 1 && over(e)) e.textContent = f.slice(0, --k).join('').trim(); });
+}
 const tspan = i => i.time ? esc(i.time) + (i.end ? ' - ' + esc(i.end) : '') : '';
 // 손으로 그은 듯한 체크 (네모를 살짝 넘어가요)
 const CHK = '<svg class="ckm" viewBox="0 0 20 22" aria-hidden="true"><path d="M3.4 12.6c1.6 1.3 2.7 3 3.5 5.3C9.5 11.3 12.9 6.4 17.6 2.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1559,7 +1564,7 @@ function vCal() {
       if (!s) { weeks += '<span class="dzcd"></span>'; continue; }
       const its = dayItems(s).filter(i => !isHabitItem(i) && (!i.fixed || by(D.rules, i.rule)?.onCal)).sort((a, b) => (a.time ? 0 : 1) - (b.time ? 0 : 1) || (a.time || '').localeCompare(b.time || ''));
       weeks += `<button class="dzcd${k === 0 ? ' sun' : ''}${s === T0 ? ' td' : ''}" data-a="dayGo" data-d="${s}" aria-label="${esc(kd(s))}${its.length ? ', ' + esc(its.map(i => i.title).join(', ')) : ''}"><span class="dn">${+s.slice(8)}</span><span class="dzchips">`
-        + its.slice(0, 3).map(i => `<span class="dzchip${i.done ? ' done' : ''}" style="--f:${fillOf(i)}">${esc(first3(i.title))}</span>`).join('')
+        + its.slice(0, 3).map(i => `<span class="dzchip${i.done ? ' done' : ''}" style="--f:${fillOf(i)}" data-full="${esc(i.title)}">${esc(lim3(i.title))}</span>`).join('')
         + (its.length > 3 ? `<span class="dzmore">+${its.length - 3}개</span>` : '') + '</span></button>';
     }
     weeks += '</div>';
@@ -1606,13 +1611,14 @@ let wkFrom = null, wkTo = null, wkFocusW = null, wkPend = null, wkRaf = 0;
 const wkOpen = new Set();
 // 할 일 이름은 5글자까지 (띄어쓰기는 세지 않아요)
 const first5 = s => { let n = 0, o = ''; for (const ch of String(s || '').trim()) { if (n >= 5) break; o += ch; if (ch.trim()) n++; } return o.trim(); };
+const lim5 = s => isMobile() ? first5(s) : String(s || '').trim();
 const wkItems = d => dayItems(d).filter(i => !isHabitItem(i)).sort((a, b) => (a.time ? 0 : 1) - (b.time ? 0 : 1) || (a.time || '').localeCompare(b.time || ''));
 function wkRow(d) {
   const T0 = today(), its = wkItems(d), open = wkOpen.has(d), more = its.length > 6;
   // 왼쪽 칸은 오전~점심(13시 전), 오른쪽 칸은 13시부터 — 한 칸에 3개가 넘으면 옆 칸으로 넘겨요
   const shown = open ? its : its.slice(0, 6), cap = open ? Math.ceil(shown.length / 2) : 3;
   const am = shown.filter(i => i.time && i.time < '13:00').length, k = Math.min(cap, Math.max(shown.length - cap, am)), c1 = shown.slice(0, k), c2 = shown.slice(k);
-  const it = i => `<div class="dzwi${i.done ? ' done' : ''}"><button class="dzwt" data-a="open" data-id="${esc(i.id)}" title="${esc(i.title)}">${esc(first5(i.title))}</button><span class="dzwtm">${tspan(i)}</span><button class="dzx" data-a="dzDel" data-id="${esc(i.id)}" aria-label="${i.fixed ? '이 날만 빼기' : '삭제'}: ${esc(i.title)}">${XX}</button></div>`;
+  const it = i => `<div class="dzwi${i.done ? ' done' : ''}"><button class="dzwt" data-a="open" data-id="${esc(i.id)}" title="${esc(i.title)}">${esc(lim5(i.title))}</button><span class="dzwtm">${tspan(i)}</span></div>`;
   return `<div class="dzwr${d === T0 ? ' td' : ''}${mon(d) === wkFocusW ? '' : ' dim'}" data-d="${d}" data-w="${mon(d)}">`
     + `<button class="dzwd" data-a="dayGo" data-d="${d}" aria-label="${esc(kd(d))} 오늘 화면 열기"><b>${+d.slice(8)}</b><span>${DOW[wd(d)]}</span></button>`
     + `<div class="dzwcs"><div class="dzwc">${c1.map(it).join('')}</div><div class="dzwc">${c2.map(it).join('')}</div></div>`
@@ -1637,10 +1643,8 @@ function wkScrollTo(w) {
   const r = document.querySelector(`.dzwr[data-d="${w}"]`), h = document.querySelector('.dzh-week'); if (!r || !h) return;
   scrollTo(0, Math.max(0, Math.round(r.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(h).top) || 0) - h.offsetHeight - r.offsetHeight)));
 }
-function wkFit(root) {
-  const els = [...(root || document).querySelectorAll('.dzwt')].filter(e => e.scrollWidth > e.clientWidth + .5);
-  els.forEach(e => { const full = first5(e.title); let k = [...full].length; while (k > 1 && e.scrollWidth > e.clientWidth + .5) e.textContent = [...full].slice(0, --k).join('').trim(); });
-}
+const wkFit = root => dzFit(root, '.dzwt', lim5);
+const calFit = root => dzFit(root, '.dzchip', lim3);
 function wkAfter() {
   wkFit($('#v')); if (wkPend) { const w = wkPend; wkPend = null; requestAnimationFrame(() => { wkScrollTo(w); wkOnScroll(); }); } }
 function wkOnScroll() {
@@ -3264,7 +3268,9 @@ document.addEventListener('dragend', () => { dragId = null; document.querySelect
 if (MIGRATED) { persist(); setTimeout(() => toast(`지난 버전(${MIGRATED}) 데이터를 그대로 옮겼어요`), 300); }
 matchMedia('(max-width:680px)').addEventListener('change', () => render());
 function setBars() { const r = document.documentElement.style, tb = $('#tabs'), hd = document.querySelector('header'); r.setProperty('--tabh', (tb && isMobile() ? tb.offsetHeight : 0) + 'px'); r.setProperty('--hdrh', (hd && getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0) + 'px'); }
-let rzT; addEventListener('resize', () => { setBars(); clearTimeout(rzT); rzT = setTimeout(() => { if (T === 'home') dzChartMount(); }, 150); });
+let rzT, rzW = innerWidth; addEventListener('resize', () => { setBars(); clearTimeout(rzT); rzT = setTimeout(() => { if (T === 'home') dzChartMount(); if (innerWidth !== rzW) { rzW = innerWidth; if (T === 'cal' || T === 'week') render(); } }, 150); });
+// 글꼴이 늦게 들어오면 한 번 더 맞춰요
+document.fonts?.ready?.then(() => { if (T === 'cal' || T === 'week') render(); });
 $('#pv').onclose = () => { pendingRender = false; render(); };
 render();
 if (SY.on) { preloadGSI(); syncUI('login', '눌러서 구글에 연결하면 동기화돼요'); }
