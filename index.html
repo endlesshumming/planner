@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v31">
+<meta name="build" content="v32">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-m22561mrZGAP2ppFca5f60YT9dbmcBbBsH1EE/gRPzw=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-uQ2CLGAwEI9o3bIXYxyxKfOkc0tbcqlbI9ZpNhx8uYg=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbit&display=swap">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -23,6 +22,15 @@
 <meta name="apple-mobile-web-app-title" content="플래너">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
+/* 로딩 표지 (임시 디자인 — 나중에 직접 만든 표지로 바꿔요) */
+#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#fff;transition:opacity .4s ease,visibility .4s}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+#splash .cv{position:relative;width:min(60vw,240px);aspect-ratio:5/7;background:#d0f2ef;border-radius:3px 10px 10px 3px;overflow:hidden;box-shadow:inset 10px 0 0 rgba(0,0,0,.03),inset 11px 0 0 rgba(255,255,255,.55),0 18px 38px rgba(0,0,0,.09),0 2px 6px rgba(0,0,0,.06);animation:cvIn .5s ease-out both}
+#splash .cvy{position:absolute;left:14%;top:8%;font-family:HN,"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:200;font-size:min(15vw,60px);line-height:1;letter-spacing:-.02em;color:#000}
+#splash .cvt{position:absolute;left:14.5%;bottom:8.5%;font-family:HN,"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-size:10.5px;letter-spacing:.38em;color:#1c1c1e}
+#splash .cvb{position:absolute;top:0;bottom:0;right:15%;width:5px;background:#64d3ca}
+@keyframes cvIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#splash .cv{animation:none}#splash{transition:none}}
 /* 서체: Apple SD Gothic Neo(산돌고딕). 인터넷에 올리는 파일이라 서체 파일은 넣지 않고 기기에 있는 서체를 써요 (맥·아이폰은 그대로, 윈도는 맑은 고딕). */
 @font-face{font-family:SDG;font-weight:400;font-style:normal;font-display:swap;src:local("Apple SD Gothic Neo Regular"),local("AppleSDGothicNeo-Regular")}
 @font-face{font-family:HN;font-weight:100;font-style:normal;font-display:swap;src:local("HelveticaNeueLTStd-UltLt"),local("Helvetica Neue LT Std 25 Ultra Light"),local("HelveticaNeue-UltraLight"),local("Helvetica Neue UltraLight")}
@@ -988,7 +996,7 @@ dialog.dzm .dzv:focus-within{border-bottom-color:var(--tl)}
 .dzminiw{cursor:default}
 .dzminiw button{font:inherit;color:inherit;letter-spacing:inherit;padding:0!important;margin:0;background:none;border:0;border-radius:0!important;line-height:inherit;text-align:center;cursor:pointer;min-height:0!important;min-width:0!important;height:auto}
 .dzminiw .hl{background:linear-gradient(#d9f9f6,#d9f9f6) center/100% 14px no-repeat!important}
-.dzwr{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) 16px;min-height:68px;box-sizing:border-box;padding:7px 0;align-items:center;background:linear-gradient(var(--gl),var(--gl)) no-repeat 27px 100%/calc(100% - 27px) 1px}
+.dzwr{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);min-height:68px;box-sizing:border-box;padding:7px 0;align-items:center;background:linear-gradient(var(--gl),var(--gl)) no-repeat 27px 100%/calc(100% - 27px) 1px}
 .dzwd{align-self:center;display:flex!important;flex-direction:column;align-items:flex-start;padding:0 0 0 4px!important;margin:0!important;min-height:0!important;background:none!important;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,SDG,"Apple SD Gothic Neo",sans-serif!important;font-size:12.5px!important;line-height:15px!important;color:#000;letter-spacing:0;cursor:pointer;text-align:left!important}
 .dzwd b{font-weight:400;line-height:15px}
 .dzwd span{font-weight:400;line-height:15px}
@@ -1007,6 +1015,75 @@ dialog.dzm .dzv:focus-within{border-bottom-color:var(--tl)}
 @media(max-width:680px){.dzh-home .dzwk11{font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:200!important;font-size:100px;line-height:1;letter-spacing:-.02em;margin:-21px 0 0 -9px}}
 @media(min-width:900px){.dzwr{min-height:78px}}
 @media(min-width:681px){.dzwi{max-width:300px;grid-template-columns:minmax(0,1fr) 88px}}
+/* ---------- 주간 세 줄 · 스티커 (v32) ---------- */
+.dzwlist{position:relative;z-index:0;container-type:inline-size;overflow-x:clip}
+.dzwtx{display:block!important;height:54px;padding:0 10px 0 8px!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;min-height:0!important;text-align:left!important;cursor:text;color:#000}
+.dzwtx>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-family:Orbit,"Helvetica Neue",SDG,"Apple SD Gothic Neo",sans-serif;font-size:12px;line-height:18px;letter-spacing:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;color:inherit}
+.dzwtx .ph{font-style:normal;color:#c7c7cc}
+.dzwr.dim .dzwtx{color:#d3d3d3}
+.dzstkb{position:absolute;left:4px;bottom:12px;font-size:12px!important;color:#8e8e93!important}
+.dzwdf textarea{min-height:0!important;height:calc(32px * 3 + 1px)}
+/* 스티커 */
+.stkl{position:absolute;inset:0;pointer-events:none}
+.stk{position:absolute;pointer-events:auto;transform:translate(-50%,-50%) rotate(var(--rot,0deg));touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.stk img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;user-select:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.16))}
+.stk.sel{touch-action:none;outline:1.5px dashed #64d3ca;outline-offset:5px;cursor:move}
+.stkh{display:none;position:absolute;right:-18px;bottom:-18px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #64d3ca,0 2px 6px rgba(0,0,0,.18);touch-action:none;cursor:nwse-resize}
+.stkh::before{content:"";position:absolute;inset:6.5px;border:1.5px solid #64d3ca;border-right-color:transparent;border-radius:50%}
+.stkh::after{content:"";position:absolute;inset:-10px}
+.stk.sel .stkh{display:block}
+#stkbar{position:fixed;left:50%;bottom:calc(var(--tabh,0px) + 14px);transform:translate(-50%,12px);z-index:60;display:flex;gap:1px;padding:4px;background:rgba(28,28,30,.93);border-radius:12px;opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#stkbar.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#stkbar button{border:0;background:none;color:#fff;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:12px;padding:7px 8px;border-radius:8px;white-space:nowrap;min-height:0;letter-spacing:0}
+#stkbar button:active,#stkbar button:hover{background:rgba(255,255,255,.14)}
+#stkbar .dg{color:#ff9a8f}
+#stkbar .ok{color:#64d3ca;font-weight:600}
+/* 스티커 고르기 창 */
+.stkq .dzqh{align-items:center}
+.stknew{margin-left:auto;font-size:12.5px!important}
+.stktabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:2px}
+.stktabs::-webkit-scrollbar{display:none}
+.stktabs button{flex:none;border:0;border-radius:14px;padding:5px 11px;background:#f2f2f4;font-size:12.5px;color:#6b6b70;min-height:0}
+.stktabs button.on{background:var(--c);color:#000;font-weight:600;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+.stksheet{background:var(--c);border-radius:10px;padding:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-height:50vh;overflow-y:auto;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.05)}
+.stkcell{position:relative;aspect-ratio:1;border:0!important;background:none!important;padding:5px!important;display:grid!important;place-items:center;border-radius:8px!important;min-height:0;cursor:pointer;transition:transform .1s}
+.stkcell img{max-width:100%;max-height:100%;object-fit:contain;-webkit-user-drag:none;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 1px 2px rgba(0,0,0,.18))}
+.stkcell:active{transform:scale(.93)}
+.stksheet.edit .stkcell{animation:stkwig .28s ease-in-out infinite alternate}
+@keyframes stkwig{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.stkcell i{position:absolute;top:-3px;right:-3px;width:20px;height:20px;border-radius:50%;background:#1c1c1e;color:#fff;font-style:normal;font-size:13px;line-height:20px;text-align:center}
+.stkno{grid-column:1/-1;color:#8e8e93;font-size:12.5px;text-align:center;margin:18px 0}
+.stkfoot{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
+.stkfoot .dzu{font-size:12.5px}
+.stkhint{font-size:12px}
+.stkempty{text-align:center;padding:16px 6px 4px;color:#6b6b70;font-size:13px;line-height:1.65}
+.stkempty .pri{margin-top:14px}
+.stklab{display:block;font-size:12.5px;color:#8e8e93}
+.stklab input{display:block;width:100%;margin-top:6px}
+.stkcols{display:flex!important;flex-wrap:wrap;gap:9px!important;margin-top:16px;overflow:visible!important}
+.stkcols label{position:relative;width:26px;height:26px;cursor:pointer}
+.stkcols input{position:absolute;opacity:0;inset:0;margin:0}
+.stkcols span{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.stkcols input:checked+span{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #64d3ca}
+.stkcols input:focus-visible+span{outline:2px solid #64d3ca;outline-offset:3px}
+/* ---------- 일기 ---------- */
+.dzminid .has{position:relative}
+.dzminid .has::after{content:"";position:absolute;left:50%;bottom:-1px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#64d3ca}
+.dytools{display:flex;align-items:center;gap:12px;height:36px;margin:-4px 0 4px}
+.dybg{display:flex;gap:2px;flex:none}
+.dybg button{border:0!important;background:none!important;padding:4px 5px!important;min-height:0;border-radius:0!important;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:12.5px;color:#b8b8be;letter-spacing:0}
+.dybg button.on{color:#000;font-weight:600}
+.dycols{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:5px 3px}
+.dycols::-webkit-scrollbar{display:none}
+.dycols button{flex:none;width:17px;height:17px;border-radius:50%!important;padding:0!important;min-height:0;border:0!important;background:var(--c)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer}
+.dycols button.on{box-shadow:0 0 0 2px #fff,0 0 0 3.2px #64d3ca}
+.dystkb{flex:none;font-size:12.5px!important}
+.dypaper{position:relative;z-index:0;container-type:inline-size;overflow-x:clip;background-color:var(--pf);min-height:max(360px,calc(100dvh - 300px));margin:0 -2px}
+.dy-line{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--pl) 27px 28px)}
+.dy-grid{background-image:linear-gradient(to bottom,var(--pl) 1px,transparent 1px),linear-gradient(to right,var(--pl) 1px,transparent 1px);background-size:14px 14px}
+.dytext{display:block;width:100%;min-height:inherit;box-sizing:border-box;border:0!important;border-radius:0!important;background:transparent!important;resize:none!important;outline:none;overflow:hidden;padding:28px 18px 56px!important;margin:0;font-family:Orbit,"Helvetica Neue",SDG,"Apple SD Gothic Neo",sans-serif!important;font-size:16px!important;line-height:28px!important;color:#2c2c2e;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}
+.dytext::placeholder{color:#b8b8be}
+@media(min-width:681px){.dypaper{min-height:70vh}}
 /* v21: 맨 위 Planner · 동기화됨 줄 없애기 (동기화는 문제가 있을 때만 보여요) */
 header h1{display:none}
 @media(min-width:681px){#tabs{margin-left:auto;margin-right:auto}header #syncb{position:absolute;right:22px;top:50%;transform:translateY(-50%)}}
@@ -1019,10 +1096,12 @@ header h1{display:none}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="cv"><div class="cvy" id="splashY">2026</div><div class="cvt">DIARY</div><span class="cvb"></span></div></div>
+<script>document.getElementById('splashY').textContent=new Date().getFullYear();(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Orbit&display=swap';document.head.appendChild(l);})();</script>
 <header>
   <h1>Planner</h1>
   <nav id="tabs" aria-label="화면 바꾸기">
-    <button class="mt" data-a="tab" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg><span>홈</span></button><button class="mt" data-a="tab" data-t="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>달력</span></button><button class="mt" data-a="tab" data-t="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></svg><span>오늘</span></button><button class="mt" data-a="tab" data-t="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M9.2 9.5v11M14.8 9.5v11"/></svg><span>주간</span></button><button class="mt" data-a="tab" data-t="habit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.3"/></svg><span>습관</span></button><button class="" data-a="tab" data-t="proj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span>프로젝트</span></button><button class="" data-a="tab" data-t="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h3.5v15H5zM8.5 4.5H12v15H8.5zM13.2 5.3l3.3-.9 3.6 13.9-3.3.9z"/><path d="M3.5 19.5h17"/></svg><span>독서기록</span></button><button class="" data-a="tab" data-t="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4"/></svg><span>사진</span></button><button class="" data-a="tab" data-t="wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2l2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 16l-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z"/></svg><span>위시리스트</span></button><button class="" data-a="tab" data-t="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4M5.5 4.5h11.5l-2.2 4 2.2 4H5.5"/></svg><span>인생 목표</span></button><button class="gearb" data-a="tab" data-t="set" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>설정</span></button><button class="moreb" data-a="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>더보기</span></button>
+    <button class="mt" data-a="tab" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg><span>홈</span></button><button class="mt" data-a="tab" data-t="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>달력</span></button><button class="mt" data-a="tab" data-t="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></svg><span>오늘</span></button><button class="mt" data-a="tab" data-t="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M9.2 9.5v11M14.8 9.5v11"/></svg><span>주간</span></button><button class="mt" data-a="tab" data-t="diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 3.5v17M11.5 8.5h4.5M11.5 12h4.5"/></svg><span>일기</span></button><button class="" data-a="tab" data-t="habit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.3"/></svg><span>습관</span></button><button class="" data-a="tab" data-t="proj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span>프로젝트</span></button><button class="" data-a="tab" data-t="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h3.5v15H5zM8.5 4.5H12v15H8.5zM13.2 5.3l3.3-.9 3.6 13.9-3.3.9z"/><path d="M3.5 19.5h17"/></svg><span>독서기록</span></button><button class="" data-a="tab" data-t="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4"/></svg><span>사진</span></button><button class="" data-a="tab" data-t="wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2l2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 16l-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z"/></svg><span>위시리스트</span></button><button class="" data-a="tab" data-t="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4M5.5 4.5h11.5l-2.2 4 2.2 4H5.5"/></svg><span>인생 목표</span></button><button class="gearb" data-a="tab" data-t="set" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>설정</span></button><button class="moreb" data-a="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>더보기</span></button>
   </nav>
   <button id="syncb" class="syncb login" data-a="driveSync" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.7 4.7 0 0 0 7 18.5z"/></svg><span></span></button>
 </header>
@@ -1079,16 +1158,19 @@ const REF_KINDS = ['사이트', '이미지', '작가·작품', '책', '영상', 
 const TRASH = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const MEMO = '<svg viewBox="0 0 24 24" width="13" height="13" aria-label="메모 있음"><path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 
-const TAB_ICON = {home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg>', cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>', today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></svg>', week: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M9.2 9.5v11M14.8 9.5v11"/></svg>', habit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.3"/></svg>', proj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>', book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h3.5v15H5zM8.5 4.5H12v15H8.5zM13.2 5.3l3.3-.9 3.6 13.9-3.3.9z"/><path d="M3.5 19.5h17"/></svg>', photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4"/></svg>', wish: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2l2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 16l-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z"/></svg>', life: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4M5.5 4.5h11.5l-2.2 4 2.2 4H5.5"/></svg>', set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>', more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>'};
-const MORE_TABS = [['proj', '프로젝트'], ['book', '독서기록'], ['photo', '사진'], ['wish', '위시리스트'], ['life', '인생 목표'], ['set', '설정']];
+const TAB_ICON = {diary: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 3.5v17M11.5 8.5h4.5M11.5 12h4.5"/></svg>', home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg>', cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>', today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></svg>', week: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M9.2 9.5v11M14.8 9.5v11"/></svg>', habit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.3"/></svg>', proj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>', book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h3.5v15H5zM8.5 4.5H12v15H8.5zM13.2 5.3l3.3-.9 3.6 13.9-3.3.9z"/><path d="M3.5 19.5h17"/></svg>', photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4"/></svg>', wish: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2l2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 16l-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z"/></svg>', life: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4M5.5 4.5h11.5l-2.2 4 2.2 4H5.5"/></svg>', set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>', more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>'};
+const MORE_TABS = [['habit', '습관'], ['proj', '프로젝트'], ['book', '독서기록'], ['photo', '사진'], ['wish', '위시리스트'], ['life', '인생 목표'], ['set', '설정']];
 
 /* ================= 2. 저장과 데이터 이전 ================= */
 const KEY = 'planner.v6';
-const DEF_SET = { cid: '', defRemind: '30', morning: '08:00', evening: '21:00', planDay: 0, planTime: '20:00', weeklyGid: '', lastBackup: 0, dismissed: [], hiddenCats: [], wake: '07:30', sleep: '00:30', wakeWE: '09:00', sleepWE: '01:00', showFixed: true, kakaoKey: '', booksKey: '', calAuto: false };
+const DEF_SET = { cid: '', defRemind: '30', morning: '08:00', evening: '21:00', planDay: 0, planTime: '20:00', weeklyGid: '', lastBackup: 0, dismissed: [], hiddenCats: [], wake: '07:30', sleep: '00:30', wakeWE: '09:00', sleepWE: '01:00', showFixed: true, kakaoKey: '', booksKey: '', calAuto: false, dyBg: 'line', dyCol: 'white' };
 let MIGRATED = '';
 function normalize(d) {
-  for (const k of ['life', 'projects', 'items', 'cats', 'habits', 'gDel', 'rules', 'work', 'focus', 'books', 'photos']) if (!Array.isArray(d[k])) d[k] = [];
-  for (const k of ['habitLog', 'notes', 'weekNotes', 'legacy', 'ruleLog', 'days', 'photoNotes', 'bookRetro']) if (!d[k] || typeof d[k] !== 'object') d[k] = {};
+  for (const k of ['life', 'projects', 'items', 'cats', 'habits', 'gDel', 'rules', 'work', 'focus', 'books', 'photos', 'stickerSets', 'stickers']) if (!Array.isArray(d[k])) d[k] = [];
+  for (const k of ['habitLog', 'notes', 'weekNotes', 'legacy', 'ruleLog', 'days', 'photoNotes', 'bookRetro', 'diary', 'wdiary']) if (!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = {};
+  for (const x of d.stickerSets) { x.name ??= '스티커'; x.col ??= 'lemon'; if (!Array.isArray(x.items)) x.items = []; }
+  d.stickers = d.stickers.filter(x => x && x.id && x.k && /^[dw]:\d{4}-\d{2}-\d{2}$/.test(x.on || ''));
+  for (const x of d.stickers) { for (const [k, v] of [['x', .5], ['y', .3], ['w', .25], ['r', 0], ['z', 0]]) if (!Number.isFinite(x[k])) x[k] = v; }
   if (!Array.isArray(d.wish)) d.wish = [];
   d.wish = Array.from({ length: 100 }, (_, i) => ({ t: String(d.wish[i]?.t ?? ''), s: [0, 1, 2].includes(d.wish[i]?.s) ? d.wish[i].s : 0 }));
   for (const b of d.books) { if (b.end && /^\d{4}-\d{2}-\d{2}$/.test(b.end) && b.status !== '다 읽음') b.status = '다 읽음'; if (b.spine === 'real') b.spine = 'auto'; if (/image\.aladin\.co\.kr/.test(b.spineUrl || '')) { b.spineUrl = ''; b.spineAR = 0; b.spineTry = 0; b.spineTryN = 0; } if (!b.spineV7) { if (!b.spine || b.spine === 'color' || b.spine === 'cover') b.spine = 'auto'; b.spineV7 = true; } b.genre ??= ''; b.fav = !!b.fav; b.title = String(b.title ?? ''); b.quotes ??= []; b.memo ??= ''; b.spine ||= 'color'; b.status ||= '읽는 중'; b.start ??= ''; b.end ??= ''; b.cover ??= ''; b.author ??= ''; b.publisher ??= ''; }
@@ -1310,13 +1392,14 @@ function render() {
   const y = scrollY, keep = {};
   document.querySelectorAll('#v [data-keep]').forEach(e => { keep[e.dataset.keep] = e.scrollTop; });
   document.querySelectorAll('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.t === T); b.setAttribute('aria-current', b.dataset.t === T ? 'page' : 'false'); });
-  $('#v').innerHTML = ({ home: vHome, cal: vCal, today: vToday, week: vWeek, habit: vHabit, proj: vProj, book: vBooks, photo: vPhotos, wish: vWish, life: vLife, set: vSet })[T]();
+  $('#v').innerHTML = ({ home: vHome, cal: vCal, today: vToday, week: vWeek, diary: vDiary, habit: vHabit, proj: vProj, book: vBooks, photo: vPhotos, wish: vWish, life: vLife, set: vSet })[T]();
   hydrate($('#v'));
   document.querySelectorAll('#v [data-keep]').forEach(e => { if (e.dataset.keep in keep) e.scrollTop = keep[e.dataset.keep]; });
   setBars();
   if (T === 'home') dzChartMount();
   if (T === 'week') wkAfter();
   if (T === 'cal') calFit($('#v'));
+  if (T === 'diary') dyFit();
   const mb = document.querySelector('#tabs .moreb'), mt = MORE_TABS.find(x => x[0] === T);
   if (mb) { mb.classList.toggle('on', !!mt); mb.querySelector('span').textContent = mt ? mt[1] : '더보기'; mb.querySelector('svg').outerHTML = TAB_ICON[mt ? mt[0] : 'more']; }
   scrollTo(0, y);
@@ -1614,16 +1697,13 @@ const wkOpen = new Set();
 const first5 = s => { let n = 0, o = ''; for (const ch of String(s || '').trim()) { if (n >= 5) break; o += ch; if (ch.trim()) n++; } return o.trim(); };
 const lim5 = s => isMobile() ? first5(s) : String(s || '').trim();
 const wkItems = d => dayItems(d).filter(i => !isHabitItem(i)).sort((a, b) => (a.time ? 0 : 1) - (b.time ? 0 : 1) || (a.time || '').localeCompare(b.time || ''));
+// 하루 = 세 줄 일기 (일정은 '오늘'에서). 글을 누르면 팝업에서 쓰고, 스티커는 그날 줄에 붙어요
 function wkRow(d) {
-  const T0 = today(), its = wkItems(d), open = wkOpen.has(d), more = its.length > 6;
-  // 왼쪽 칸은 오전~점심(13시 전), 오른쪽 칸은 13시부터 — 한 칸에 3개가 넘으면 옆 칸으로 넘겨요
-  const shown = open ? its : its.slice(0, 6), cap = open ? Math.ceil(shown.length / 2) : 3;
-  const am = shown.filter(i => i.time && i.time < '13:00').length, k = Math.min(cap, Math.max(shown.length - cap, am)), c1 = shown.slice(0, k), c2 = shown.slice(k);
-  const it = i => `<div class="dzwi${i.done ? ' done' : ''}"><button class="dzwt" data-a="open" data-id="${esc(i.id)}" title="${esc(i.title)}">${esc(lim5(i.title))}</button><span class="dzwtm">${tspan(i)}</span></div>`;
-  return `<div class="dzwr${d === T0 ? ' td' : ''}${mon(d) === wkFocusW ? '' : ' dim'}" data-d="${d}" data-w="${mon(d)}">`
+  const T0 = today(), tx = D.wdiary[d] || '';
+  return `<div class="dzwr${d === T0 ? ' td' : ''}${mon(d) === wkFocusW ? '' : ' dim'}" data-d="${d}" data-w="${mon(d)}" data-stk="w:${d}">`
     + `<button class="dzwd" data-a="dayGo" data-d="${d}" aria-label="${esc(kd(d))} 오늘 화면 열기"><b>${+d.slice(8)}</b><span>${DOW[wd(d)]}</span></button>`
-    + `<div class="dzwcs"><div class="dzwc">${c1.map(it).join('')}</div><div class="dzwc">${c2.map(it).join('')}</div></div>`
-    + (more ? `<button class="dzwmore" data-a="wkMore" data-d="${d}" aria-expanded="${open}" aria-label="${open ? '접기' : `일정 ${its.length}개 모두 보기`}">${open ? '−' : '+'}</button>` : '') + '</div>';
+    + `<button class="dzwtx${tx ? '' : ' empty'}" data-a="wdOpen" data-d="${d}" aria-label="${esc(kd(d))} 세 줄 일기 ${tx ? '고치기' : '쓰기'}"><span>${tx ? esc(tx) : d === T0 ? '<i class="ph">오늘의 세 줄</i>' : ''}</span></button>`
+    + stkLayer('w:' + d, true) + '</div>';
 }
 function wkRows(a, b) { let h = ''; for (let d = a; d <= b; d = addD(d, 1)) h += wkRow(d); return h; }
 function dzMiniWeek(t, w) {
@@ -1632,7 +1712,7 @@ function dzMiniWeek(t, w) {
   for (let d = 1; d <= n; d++) { const s = `${t.slice(0, 7)}-${p2(d)}`; c += `<button class="${s >= w && s <= we ? 'hl' : ''}${s === T0 ? ' b' : ''}" data-a="wkJump" data-d="${s}" aria-label="${esc(kd(s))} 주 보기">${d}</button>`; }
   return `<div class="dzmini dzminiw">${c}</div>`;
 }
-const wkHead = w => { const th = addD(w, 3); return `<div class="dzhl"><div class="dzwk11">${+th.slice(5, 7)}</div></div><div class="dzmc">${dzMiniWeek(th, w)}</div>`; };
+const wkHead = w => { const th = addD(w, 3); return `<div class="dzhl"><div class="dzwk11">${+th.slice(5, 7)}</div><button class="dzu dzstkb" data-a="stkWk">스티커</button></div><div class="dzmc">${dzMiniWeek(th, w)}</div>`; };
 // 그 주로 옮겨요 (목록 범위 밖이면 그 주 앞뒤 6주로 다시 만들어요)
 function wkGo(w) { wkFocusW = w; wcenter = addD(w, 3); wkPend = w; if (!wkFrom || w < addD(wkFrom, 14) || w > addD(wkTo, -20)) { wkFrom = addD(w, -42); wkTo = addD(w, 48); } }
 function vWeek() {
@@ -1693,6 +1773,200 @@ function openMemo(d) {
   dzShow(m);
 }
 
+
+/* ================= 일기 · 스티커 · 주간 세 줄 (v32) ================= */
+// 일기: 날마다 한 장. 종이는 무지 · 줄 · 모눈, 색은 흰색과 파스텔 14가지
+const DY_BG = [['plain', '무지'], ['line', '줄'], ['grid', '모눈']];
+const DY_COLS = ['white', ...Object.keys(PAL)];
+const dyFill = c => PAL[c] ? PAL[c][1] : '#ffffff';
+const hexA = (h, a) => { const n = parseInt(String(h).slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+const dyLine = c => PAL[c] ? hexA(PAL[c][2], .42) : '#e6e6e6';
+const dyColName = c => PAL[c] ? PAL[c][0] : '흰색';
+let dyv = null;   // 일기에서 보고 있는 날 (없으면 오늘)
+const dyOf = d => ({ t: '', bg: D.set.dyBg, col: D.set.dyCol, ...(D.diary[d] || {}) });
+const dyEntry = d => D.diary[d] || (D.diary[d] = { t: '', bg: D.set.dyBg, col: D.set.dyCol });
+
+// 작은 달력: 고른 날에 민트 띠, 일기를 쓴 날은 아래 점
+function dzMiniPick(t) {
+  const y = +t.slice(0, 4), m = +t.slice(5, 7), off = new Date(y, m - 1, 1).getDay(), n = new Date(y, m, 0).getDate(), T0 = today();
+  let c = [...'SMTWTFS'].map(x => `<span class="w">${x}</span>`).join('') + '<span></span>'.repeat(off);
+  for (let d = 1; d <= n; d++) {
+    const s = `${t.slice(0, 7)}-${p2(d)}`, has = (D.diary[s]?.t || '').trim() || D.stickers.some(x => x.on === 'd:' + s);
+    c += `<button class="${s === t ? 'hl' : ''}${s === T0 ? ' b' : ''}${has ? ' has' : ''}" data-a="dyJump" data-d="${s}" aria-label="${esc(kd(s))} 일기">${d}</button>`;
+  }
+  return `<div class="dzmini dzminiw dzminid">${c}</div>`;
+}
+function vDiary() {
+  const t = dyv || today(), e = dyOf(t), m = +t.slice(5, 7), d = +t.slice(8, 10);
+  return `<div class="dz dz-diary"><div class="dzh dzh-today dzh-diary"><div class="dzhl"><h2 class="dzdate" aria-label="${esc(kd(t))}">${m}. ${d}. <span class="dzdow">${DOW[wd(t)]}요일</span></h2></div><div class="dzmc">${dzMiniPick(t)}</div></div>`
+    + `<div class="dytools"><div class="dybg" role="group" aria-label="종이">${DY_BG.map(([k, l]) => `<button class="${e.bg === k ? 'on' : ''}" data-a="dySet" data-d="${t}" data-bg="${k}" aria-pressed="${e.bg === k}">${l}</button>`).join('')}</div>`
+    + `<div class="dycols" role="group" aria-label="종이 색">${DY_COLS.map(c => `<button class="${e.col === c ? 'on' : ''}" style="--c:${dyFill(c)}" data-a="dySet" data-d="${t}" data-col="${c}" aria-label="${dyColName(c)}" aria-pressed="${e.col === c}"></button>`).join('')}</div>`
+    + `<button class="dzu dystkb" data-a="stkPick" data-on="d:${t}">스티커</button></div>`
+    + `<div class="dypaper dy-${e.bg}" style="--pf:${dyFill(e.col)};--pl:${dyLine(e.col)}" data-stk="d:${t}"><textarea class="dytext" data-dy="${t}" placeholder="오늘 있었던 일, 기분, 고마운 것…" aria-label="${esc(kd(t))} 일기">${esc(e.t)}</textarea>${stkLayer('d:' + t)}</div></div>`;
+}
+// 글 길이와 스티커 위치에 맞춰 종이 높이를 늘려요
+function dyFit() {
+  const p = document.querySelector('.dypaper'), ta = p && p.querySelector('.dytext'); if (!ta) return;
+  const y = scrollY; ta.style.height = 'auto'; let h = ta.scrollHeight; const cw = p.clientWidth;
+  p.querySelectorAll('.stk').forEach(el => { const s = by(D.stickers, el.dataset.stkId); if (s) h = Math.max(h, s.y * cw + el.offsetHeight / 2 + 48); });
+  ta.style.height = Math.ceil(h) + 'px'; if (scrollY !== y) scrollTo(0, y);
+}
+
+/* ---------- 주간 세 줄 ---------- */
+function openWd(d) {
+  const m = $('#m');
+  m.innerHTML = `<form method="dialog" class="dzq dzmemof dzwdf"><div class="dzqh"><span class="dzqd">${esc(kd(d))}</span><b>세 줄 일기</b></div><textarea data-wd="${d}" rows="3" placeholder="오늘을 세 줄로" aria-label="세 줄 일기">${esc(D.wdiary[d] || '')}</textarea><div class="dzqf"><button type="button" class="dzu" data-a="wdStk" data-d="${d}">스티커 붙이기</button><span class="grow"></span><button value="ok" class="dzsave">닫기</button></div></form>`;
+  m.onclose = () => { persist(); render(); };
+  dzShow(m);
+}
+
+/* ---------- 스티커 ----------
+   세트 = 종이 한 장에 모인 스티커 묶음. 이미지는 기기(IndexedDB)와 구글 드라이브에 'k:<id>'로 둬요.
+   붙인 스티커: on('d:날짜' 일기 / 'w:날짜' 주간 줄), x·y(가운데, 칸 너비 기준 비율), w(너비 비율), r(각도), z(앞뒤 순서) */
+let stkSel = null, stkG = null, stkOn = null, stkCur = null, stkEditing = false, stkBarOn = false;
+const stkGrp = on => on.startsWith('w:') ? 'w' : on;
+const stkGroup = on => { const g = stkGrp(on); return D.stickers.filter(s => stkGrp(s.on) === g).sort((a, b) => a.z - b.z); };
+const stkItem = id => { for (const s of D.stickerSets) { const it = (s.items || []).find(x => x.id === id); if (it) return it; } return null; };
+function stkHTML(s, rk) {
+  const it = stkItem(s.k), ar = it && it.w && it.h ? `${it.w} / ${it.h}` : '1 / 1';
+  return `<div class="stk${stkSel === s.id ? ' sel' : ''}" data-stk-id="${esc(s.id)}" style="left:${s.x * 100}%;top:calc(${s.y} * 100cqw);width:${s.w * 100}%;aspect-ratio:${ar};--rot:${s.r}deg;z-index:${rk.get(s.id) + 1}">${imgTag('idb:k:' + s.k, '', '스티커')}<span class="stkh" aria-hidden="true"></span></div>`;
+}
+function stkLayer(on, lazy) {
+  const list = D.stickers.filter(s => s.on === on); if (!list.length && lazy) return '';
+  const rk = new Map(stkGroup(on).map((s, k) => [s.id, k]));
+  return `<div class="stkl">${list.map(s => stkHTML(s, rk)).join('')}</div>`;
+}
+function stkStyle(el, s) { el.style.left = s.x * 100 + '%'; el.style.top = `calc(${s.y} * 100cqw)`; el.style.width = s.w * 100 + '%'; el.style.setProperty("--rot", s.r + "deg"); }
+function stkBox(el) { return el.closest('[data-stk]'); }
+function stkSelect(id, bar) {
+  stkSel = id; stkBarOn = !!(id && bar);
+  document.querySelectorAll('.stk.sel').forEach(e => { if (e.dataset.stkId !== id) e.classList.remove('sel'); });
+  if (id) document.querySelector(`.stk[data-stk-id="${CSS.escape(id)}"]`)?.classList.add('sel');
+  let b = $('#stkbar');
+  if (!b) {
+    b = document.createElement('div'); b.id = 'stkbar'; b.setAttribute('role', 'toolbar'); b.setAttribute('aria-label', '스티커 순서');
+    b.innerHTML = [['top', '맨 앞으로'], ['up', '앞으로'], ['down', '뒤로'], ['bottom', '맨 뒤로']].map(([z, l]) => `<button data-a="stkZ" data-z="${z}">${l}</button>`).join('') + `<button class="dg" data-a="stkDel">떼기</button><button class="ok" data-a="stkDone">완료</button>`;
+    document.body.append(b);
+  }
+  b.classList.toggle('on', stkBarOn);
+}
+function stkRestack(on) {
+  const list = stkGroup(on);
+  list.forEach((s, k) => { s.z = k; const el = document.querySelector(`.stk[data-stk-id="${CSS.escape(s.id)}"]`); if (el) el.style.zIndex = k + 1; });
+}
+function stkPlace(on, kid) {
+  const it = stkItem(kid), box = document.querySelector(`[data-stk="${CSS.escape(on)}"]`); if (!it) return;
+  const cw = box ? box.clientWidth : 360, ar = it.w / it.h || 1, base = on.startsWith('w:') ? 62 : 104;
+  const w = Math.min(.9, (ar >= 1 ? base : base * ar) / cw);
+  let y;
+  if (box && on.startsWith('w:')) y = box.offsetHeight / 2 / cw;
+  else if (box) { const r = box.getBoundingClientRect(), top = Math.max(r.top, 0), bot = Math.min(r.bottom, innerHeight - (isMobile() ? ($('#tabs')?.offsetHeight || 0) : 0)); y = ((top + bot) / 2 - r.top) / cw; }
+  else y = .4;
+  const j = (D.stickers.filter(s => s.on === on).length % 5) * .03;
+  const s = { id: uid(), k: kid, on, x: (on.startsWith('w:') ? .62 : .5) + j, y: y + j * .6, w, r: Math.round((Math.random() - .5) * 10), z: stkGroup(on).reduce((a, b) => Math.max(a, b.z + 1), 0), createdAt: Date.now() };
+  D.stickers.push(s); stkSel = s.id; persist(); render();
+}
+// 손짓: 한 번 누르면 고르기, 고른 스티커는 끌어서 옮기고, 모서리 손잡이(또는 두 손가락)로 크기·각도, 꾹 누르면 앞뒤 순서
+document.addEventListener('pointerdown', e => {
+  const t = e.target, el = t.closest && t.closest('.stk');
+  if (!el) { if (stkSel && !(t.closest && t.closest('#stkbar'))) stkSelect(null); return; }
+  const s = by(D.stickers, el.dataset.stkId), box = stkBox(el); if (!s || !box) return;
+  const sel = stkSel === s.id, cw = box.clientWidth, r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  if (stkG && stkG.id === s.id && stkG.mode !== 'rot' && e.pointerType === 'touch' && sel) {
+    // 두 번째 손가락: 크기·각도
+    stkG.pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); clearTimeout(stkG.lp);
+    if (stkG.pts.size === 2) { const [a, b] = [...stkG.pts.values()]; Object.assign(stkG, { mode: 'pinch', d0: Math.hypot(b.x - a.x, b.y - a.y) || 1, a0: Math.atan2(b.y - a.y, b.x - a.x), sw: s.w, sr: s.r }); }
+    try { el.setPointerCapture(e.pointerId); } catch { }
+    e.preventDefault(); return;
+  }
+  clearTimeout(stkG && stkG.lp);
+  const g = stkG = { id: s.id, s, el, box, cw, cx, cy, x0: e.clientX, y0: e.clientY, sx: s.x, sy: s.y, sw: s.w, sr: s.r, moved: false, changed: false, pts: new Map([[e.pointerId, { x: e.clientX, y: e.clientY }]]), lp: 0, long: false };
+  if (t.closest('.stkh') && sel) {
+    g.mode = 'rot'; g.d0 = Math.hypot(e.clientX - cx, e.clientY - cy) || 1; g.a0 = Math.atan2(e.clientY - cy, e.clientX - cx);
+    try { el.setPointerCapture(e.pointerId); } catch { }
+    e.preventDefault(); return;
+  }
+  if (sel || e.pointerType === 'mouse') {
+    g.mode = 'move'; if (!sel) stkSelect(s.id, stkBarOn && stkSel === s.id);
+    try { el.setPointerCapture(e.pointerId); } catch { }
+    if (e.pointerType === 'mouse') e.preventDefault();
+  } else g.mode = 'tap';   // 고르지 않은 스티커는 손가락으로 밀면 화면이 스크롤돼요
+  g.lp = setTimeout(() => { if (stkG === g && !g.moved) { g.long = true; stkSelect(s.id, true); } }, 480);
+}, { passive: false });
+document.addEventListener('pointermove', e => {
+  const g = stkG; if (!g || !g.pts.has(e.pointerId)) return;
+  g.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  const dx = e.clientX - g.x0, dy = e.clientY - g.y0, far = Math.hypot(dx, dy) > (e.pointerType === 'mouse' ? 3 : 8);
+  if (g.mode === 'tap') { if (far) { clearTimeout(g.lp); stkG = null; } return; }
+  if (far && !g.moved) { g.moved = true; clearTimeout(g.lp); }
+  const s = g.s, cl = v => Math.max(.05, Math.min(1.4, v));
+  if (g.mode === 'move' && g.moved) { s.x = Math.max(-.1, Math.min(1.1, g.sx + dx / g.cw)); s.y = Math.max(-.2, g.sy + dy / g.cw); }
+  else if (g.mode === 'rot') { const v = Math.hypot(e.clientX - g.cx, e.clientY - g.cy); s.w = cl(g.sw * v / g.d0); s.r = Math.round((g.sr + (Math.atan2(e.clientY - g.cy, e.clientX - g.cx) - g.a0) * 180 / Math.PI) * 10) / 10; }
+  else if (g.mode === 'pinch' && g.pts.size >= 2) { const [a, b] = [...g.pts.values()]; s.w = cl(g.sw * Math.hypot(b.x - a.x, b.y - a.y) / g.d0); s.r = Math.round((g.sr + (Math.atan2(b.y - a.y, b.x - a.x) - g.a0) * 180 / Math.PI) * 10) / 10; }
+  else return;
+  g.changed = true; stkStyle(g.el, s); e.preventDefault();
+}, { passive: false });
+function stkEnd(e) {
+  const g = stkG; if (!g || !g.pts.has(e.pointerId)) return;
+  g.pts.delete(e.pointerId);
+  if (g.mode === 'pinch' && g.pts.size) { const [p] = [...g.pts.values()]; Object.assign(g, { mode: 'move', x0: p.x, y0: p.y, sx: g.s.x, sy: g.s.y, moved: true }); return; }
+  clearTimeout(g.lp); stkG = null;
+  if (e.type === 'pointercancel' && g.mode === 'tap') return;
+  if (g.mode === 'tap' && !g.long) stkSelect(g.s.id, false);
+  if (g.changed) { persist(); if (g.box.classList.contains('dypaper')) dyFit(); }
+}
+document.addEventListener('pointerup', stkEnd);
+document.addEventListener('pointercancel', stkEnd);
+document.addEventListener('contextmenu', e => { const el = e.target.closest && e.target.closest('.stk'); if (el) { e.preventDefault(); stkSelect(el.dataset.stkId, true); } });
+document.addEventListener('keydown', e => {
+  if (!stkSel || typing() || document.querySelector('dialog[open]')) return;
+  if (e.key === 'Escape') stkSelect(null);
+  else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); A.stkDel(); }
+});
+
+/* 스티커 고르기 창: 세트(종이 한 장)를 골라 스티커를 누르면 붙어요 */
+function openStk(on) {
+  if (on !== undefined) stkOn = on;
+  const m = $('#m'), sets = D.stickerSets, cur = by(sets, stkCur) || sets[0];
+  stkCur = cur ? cur.id : null;
+  const cell = it => `<button type="button" class="stkcell" data-a="${stkEditing ? 'stkItemDel' : stkOn ? 'stkPut' : 'stkNone'}" data-id="${esc(it.id)}" aria-label="${stkEditing ? '세트에서 빼기' : '붙이기'}">${imgTag('idb:k:' + it.id, '', '')}${stkEditing ? '<i aria-hidden="true">×</i>' : ''}</button>`;
+  m.innerHTML = `<form method="dialog" class="dzq stkq"><div class="dzqh"><b>스티커</b><button type="button" class="dzu stknew" data-a="stkNew">+ 새 세트</button></div>`
+    + (cur ? `<div class="stktabs" role="tablist">${sets.map(s => `<button type="button" role="tab" aria-selected="${s === cur}" class="${s === cur ? 'on' : ''}" style="--c:${dyFill(s.col)}" data-a="stkTab" data-id="${esc(s.id)}">${esc(s.name)}</button>`).join('')}</div>`
+      + `<div class="stksheet${stkEditing ? ' edit' : ''}" style="--c:${dyFill(cur.col)}">${cur.items.length ? cur.items.map(cell).join('') : '<p class="stkno">아직 스티커가 없어요. 아래 \'이미지 넣기\'로 채워요.</p>'}</div>`
+      + `<div class="stkfoot"><button type="button" class="dzu" data-a="stkAdd">이미지 넣기</button><button type="button" class="dzu" data-a="stkSetEdit">이름·색</button>${cur.items.length ? `<button type="button" class="dzu" data-a="stkEditT">${stkEditing ? '다 뺐어요' : '스티커 빼기'}</button>` : ''}</div>`
+      : `<div class="stkempty"><p>갖고 있는 이미지로 나만의 스티커 세트를 만들어요.<br>배경이 투명한 PNG면 진짜 스티커처럼 붙어요.</p><button type="button" class="pri" data-a="stkNew">이미지로 세트 만들기</button></div>`)
+    + `<div class="dzqf"><span class="mu stkhint">${stkOn && cur ? '스티커를 누르면 붙어요' : ''}</span><span class="grow"></span><button value="no" class="dzsave">닫기</button></div></form>`;
+  m.onclose = () => { stkEditing = false; };
+  dzShow(m); hydrate(m);
+}
+function stkFiles(cb) { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true; inp.onchange = () => cb([...inp.files]); inp.click(); }
+async function stkImport(set, files) {
+  files = files.filter(f => f && (f.type.startsWith('image/') || /\.(heic|heif|jpe?g|png|webp|gif)$/i.test(f.name)));
+  let n = 0;
+  for (const f of files) {
+    const url = URL.createObjectURL(f);
+    try {
+      const im = await loadImg(url), k = Math.min(1, 640 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      const jpg = /jpe?g|heic|heif/i.test(f.type || f.name), blob = await new Promise(ok => c.toBlob(ok, jpg ? 'image/jpeg' : 'image/png', .9));
+      if (!blob) continue;
+      const id = uid(); await IDB.put('k:' + id, blob); set.items.push({ id, w: c.width, h: c.height }); n++;
+    } catch { } finally { URL.revokeObjectURL(url); }
+  }
+  return n;
+}
+function stkSetForm(set) {
+  const m = $('#m');
+  m.innerHTML = `<form method="dialog" class="dzq stkq"><div class="dzqh"><b>세트 이름 · 종이 색</b></div><label class="stklab">이름<input name="n" value="${esc(set.name)}" maxlength="30" autocomplete="off"></label>`
+    + `<div class="dycols stkcols" role="radiogroup" aria-label="종이 색">${DY_COLS.map(c => `<label style="--c:${dyFill(c)}" title="${dyColName(c)}"><input type="radio" name="c" value="${c}"${set.col === c ? ' checked' : ''} aria-label="${dyColName(c)}"><span></span></label>`).join('')}</div>`
+    + `<div class="dzqf"><button type="button" class="dzu dg" data-a="stkSetDel" data-id="${esc(set.id)}">세트 지우기</button><span class="grow"></span><button value="no" class="dzu">취소</button><button value="ok" class="dzsave">저장</button></div></form>`;
+  m.onclose = () => {
+    if (m.returnValue === 'ok') { const f = m.querySelector('form'), fd = new FormData(f); set.name = String(fd.get('n') || '').trim() || set.name; set.col = String(fd.get('c') || set.col); persist(); }
+    if (m.returnValue !== 'gone') setTimeout(() => openStk(), 0);
+  };
+  dzShow(m);
+}
 /* ================= 9. 주간: 오늘을 가운데 둔 7일 10분 칸 시간표 ================= */
 /* ================= 9-1. 사진·표지 저장소 (IndexedDB) ================= */
 // 사진 원본과 표지·책등 이미지는 용량이 커서 localStorage 대신 브라우저 안의 IndexedDB에 따로 보관해요.
@@ -2241,7 +2515,7 @@ function vSet() {
 </ol><small>연결은 브라우저를 열 때마다 한 번씩 다시 눌러야 해요(구글 보안 정책상 1시간짜리 로그인).</small></details></div>
 <div class="card"><h3>휴대폰 캘린더로 보내기 (.ics)</h3><p class="mu">구글 연동 없이도 앞으로 90일 일정과 고정 일정을 파일로 내려받아 휴대폰·노트북 캘린더 앱에 넣을 수 있어요. 한 번 넣은 뒤 바뀐 일정은 자동으로 따라가지 않아요.</p><button data-a="ics">.ics 파일 내려받기</button></div>
 <div class="card"><h3>분류 · 색</h3><p class="mu">색은 파스텔 14가지 중에서 골라요. 구글 캘린더로 보낼 때는 가장 비슷한 구글 색으로 바뀌어요. 오른쪽 '구글'을 끄면 그 분류의 일정은 구글 캘린더로 보내지 않고, 이미 보낸 것도 지워요.</p>${D.cats.map(c => `<div class="set-row"><span class="sw" style="background:${catFill(c)};box-shadow:inset 0 0 0 2px ${catDot(c)}"></span><input data-cat="${esc(c.id)}" data-f="name" value="${esc(c.name)}" aria-label="분류 이름" style="width:11em"><select data-cat="${esc(c.id)}" data-f="col" aria-label="색">${colorOpts(c.col)}</select><label class="ck" title="구글 캘린더로 보내기"><input type="checkbox" data-cat="${esc(c.id)}" data-f="gcal"${c.noCal ? '' : ' checked'}>구글</label><button class="ic del" data-a="catDel" data-id="${esc(c.id)}" aria-label="분류 삭제: ${esc(c.name)}">${TRASH}</button></div>`).join('')}<button data-a="catAdd">＋ 분류</button></div>
-<div class="card"><h3>습관</h3><p class="mu">습관은 '습관' 탭의 월간 트래커에서 넣고 동그라미로 체크해요.</p><button class="pri" data-a="tab" data-t="habit">습관 탭으로 가기</button></div>
+<div class="card"><h3>습관</h3><p class="mu">습관은 더보기 › '습관'의 월간 트래커에서 넣고 동그라미로 체크해요.</p><button class="pri" data-a="tab" data-t="habit">습관 탭으로 가기</button></div>
 <div class="card"><h3>백업</h3><p class="mu">기록은 이 브라우저에만 저장돼요. 다른 기기로 옮기거나 지켜 두려면 가끔 내보내 주세요. 마지막 백업: ${S.lastBackup ? new Date(S.lastBackup).toLocaleDateString('ko-KR') : '없음'}</p><div class="set-row"><button data-a="exp">JSON 내보내기</button><label class="filebtn">JSON 가져오기<input type="file" accept=".json,application/json" data-imp="1"></label><button data-a="xl">엑셀로 내보내기</button></div></div>
 <div class="card"><h3>책 검색</h3><p class="mu">책 찾기는 카카오 → 구글 북스 → 열린 도서관(Open Library) 순서로 시도하고, 책등 이미지는 예스24에서 받아요. 구글 북스는 키 없이 쓰면 전 세계 사용자가 하루 한도를 함께 써서 자주 막히니, 아래 키 중 하나를 넣어 두면 안정적이에요. 한국 책은 카카오가 가장 잘 찾아요.</p>
 <label>카카오 REST API 키 (추천)<input data-s="kakaoKey" value="${esc(S.kakaoKey)}" placeholder="developers.kakao.com → 내 애플리케이션 → 앱 키 → REST API 키" autocomplete="off"></label>
@@ -2494,12 +2768,12 @@ document.addEventListener('pointerup', () => {
 });
 // 아이폰: 버튼이 아닌 칸은 click이 안 오거나 늦게 올 수 있어서, 터치를 직접 보고 알아봐요
 let tTap = null, tTapAt = 0, swp = null;
-document.addEventListener('touchstart', e => { const z = e.touches.length === 1 && e.target.closest && e.target.closest('.dz-cal, .dz-today'); swp = z ? { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now(), cal: z.classList.contains('dz-cal') } : null; }, { passive: true });
+document.addEventListener('touchstart', e => { const z = e.touches.length === 1 && e.target.closest && !e.target.closest('.stk, #stkbar, textarea:focus') && e.target.closest('.dz-cal, .dz-today, .dz-diary'); swp = z ? { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now(), cal: z.classList.contains('dz-cal'), dy: z.classList.contains('dz-diary') } : null; }, { passive: true });
 document.addEventListener('touchend', e => {
   const k = swp; swp = null; if (!k || Date.now() - k.at > 700 || document.querySelector('dialog[open]')) return;
   const t = e.changedTouches[0], dx = t.clientX - k.x, dy = t.clientY - k.y;
   if (Math.abs(dx) < 60 || Math.abs(dy) > 40) return;
-  if (k.cal) A.cm({ n: dx < 0 ? 1 : -1 }); else A.tdGo({ n: dx < 0 ? 1 : -1 });
+  if (k.cal) A.cm({ n: dx < 0 ? 1 : -1 }); else if (k.dy) A.dyGo({ n: dx < 0 ? 1 : -1 }); else A.tdGo({ n: dx < 0 ? 1 : -1 });
 }, { passive: true });
 document.addEventListener('touchstart', e => {
   const c = e.touches.length === 1 && e.target.closest && e.target.closest('.tg:not(.ro) .cell');
@@ -2925,7 +3199,7 @@ async function driveSync(manual = false) {
   finally { syncing = false; if (syncAgain) { syncAgain = false; scheduleSync(600); } }
 }
 // 사진·표지: 기록에 쓰인 것만 올리고, 작은 사진·표지는 바로 받고, 원본 사진은 크게 볼 때 받아요.
-const mediaRefs = () => { const s = new Set(); for (const p of D.photos) { s.add('o:' + p.id); s.add('t:' + p.id); } for (const b of D.books) for (const v of [b.cover, b.spineImg]) if (String(v || '').startsWith('idb:')) s.add(v.slice(4)); return s; };
+const mediaRefs = () => { const s = new Set(); for (const p of D.photos) { s.add('o:' + p.id); s.add('t:' + p.id); } for (const x of D.stickerSets) for (const it of x.items) s.add('k:' + it.id); for (const b of D.books) for (const v of [b.cover, b.spineImg]) if (String(v || '').startsWith('idb:')) s.add(v.slice(4)); return s; };
 async function listRemoteMedia() {
   const out = new Map(); let pt = '';
   do {
@@ -3053,7 +3327,7 @@ async function xl() {
 
 /* ================= 18. 이벤트 연결 ================= */
 const A = {
-  tab: d => { T = d.t; if (T === 'proj') curP = null; if (T === 'today') tdv = null; if (T === 'cal') { cm = today().slice(0, 7); sel = today(); } if (T === 'week') { wkFocusW = null; wcenter = null; } render(); scrollTo(0, 0); },
+  tab: d => { T = d.t; if (T === 'proj') curP = null; if (T === 'today') tdv = null; if (T === 'cal') { cm = today().slice(0, 7); sel = today(); } if (T === 'week') { wkFocusW = null; wcenter = null; } if (T === 'diary') dyv = null; stkSelect(null); render(); scrollTo(0, 0); },
   tdGo: d => { const T0 = today(); tdv = +d.n === 0 ? T0 : addD(tdv || T0, +d.n); render(); },
   sel: d => { sel = d.d; render(); },
   cm: d => { const [y, m] = cm.split('-').map(Number); cm = iso(new Date(y, m - 1 + +d.n, 1)).slice(0, 7); render(); },
@@ -3069,6 +3343,7 @@ const A = {
     if (UNDO.kind === 'item') { const x = UNDO.x, q = D.gDel.indexOf(x.gid); if (q >= 0) D.gDel.splice(q, 1); else if (x.gid) { x.gid = ''; x.syncedAt = 0; if (x.ad) { x.ad = 0; delete x.go; delete x.gro; } } D.items.splice(Math.min(UNDO.k, D.items.length), 0, x); autoSync(x); }
     if (UNDO.kind === 'skip') { const lg = ruleLogOf(UNDO.rule, UNDO.d); delete lg.skip; cleanLog(UNDO.rule, UNDO.d); }
     if (UNDO.kind === 'ref') { const p = projOf(UNDO.pid); if (p) p.refs.splice(UNDO.k, 0, UNDO.r); }
+    if (UNDO.kind === 'stk') D.stickers.splice(Math.min(UNDO.k, D.stickers.length), 0, UNDO.x);
     UNDO = null; save(); toast('되돌렸어요');
   },
   fwd: d => { const x = by(D.items, d.id), t = today(); moveTo(x, x.date && x.date >= t ? addD(x.date, 1) : t); save(); autoSync(x); toast(`'${x.title}'을 ${mdw(x.date)}로 넘겼어요`); },
@@ -3080,6 +3355,58 @@ const A = {
   openWeek: d => { wkGo(mon(d.w)); wsel = d.w; T = 'week'; render(); scrollTo(0, 0); },
   wkMore: d => { if (wkOpen.has(d.d)) wkOpen.delete(d.d); else wkOpen.add(d.d); render(); },
   wkJump: d => { wkGo(mon(d.d)); render(); },
+  // 일기 · 주간 세 줄 · 스티커 (v32)
+  dySet: d => { const e = dyEntry(d.d); if (d.bg) e.bg = D.set.dyBg = d.bg; if (d.col) e.col = D.set.dyCol = d.col; save(); },
+  dyJump: d => { dyv = d.d; stkSel = null; render(); },
+  dyGo: d => { const T0 = today(); dyv = +d.n === 0 ? T0 : addD(dyv || T0, +d.n); stkSel = null; render(); },
+  wdOpen: d => openWd(d.d),
+  wdStk: d => { const m = $('#m'); m.onclose = () => { persist(); render(); setTimeout(() => openStk('w:' + d.d), 0); }; m.close(); },
+  stkWk: () => {
+    const h = document.querySelector('.dzh-week'), hb = h ? h.getBoundingClientRect().bottom : 0, tb = isMobile() ? ($('#tabs')?.offsetHeight || 0) : 0;
+    const r = document.elementFromPoint(innerWidth / 2, hb + (innerHeight - hb - tb) * .4)?.closest?.('.dzwr') || document.querySelector('.dzwr.td');
+    openStk(r ? 'w:' + r.dataset.d : null);
+  },
+  stkPick: d => openStk(d.on),
+  stkPut: d => { const on = stkOn; $('#m').close(); if (on) stkPlace(on, d.id); },
+  stkNone: () => toast('일기나 주간 화면의 \'스티커\'에서 열면 바로 붙일 수 있어요'),
+  stkTab: d => { stkCur = d.id; stkEditing = false; openStk(); },
+  stkNew: () => stkFiles(async files => {
+    if (!files.length) return;
+    const set = { id: uid(), name: `스티커 ${D.stickerSets.length + 1}`, col: DY_COLS[1 + D.stickerSets.length % (DY_COLS.length - 1)], items: [], createdAt: Date.now() };
+    const n = await stkImport(set, files); if (!n) { toast('이미지를 열지 못했어요', 'bad'); return; }
+    D.stickerSets.push(set); stkCur = set.id; stkEditing = false; persist(); toast(`스티커 ${n}개로 세트를 만들었어요`); openStk();
+  }),
+  stkAdd: () => { const set = by(D.stickerSets, stkCur); if (!set) return; stkFiles(async files => { const n = await stkImport(set, files); if (n) { persist(); toast(`스티커 ${n}개를 넣었어요`); } openStk(); }); },
+  stkEditT: () => { stkEditing = !stkEditing; openStk(); },
+  stkItemDel: async d => {
+    const set = by(D.stickerSets, stkCur); if (!set) return;
+    const used = D.stickers.filter(s => s.k === d.id).length;
+    if (used && await ask('스티커 빼기', `이 스티커를 세트에서 빼면 붙여 둔 ${used}개도 함께 떨어져요.`, [['ok', '빼기', 'dg'], ['', '취소']]) !== 'ok') return;
+    set.items = set.items.filter(x => x.id !== d.id); D.stickers = D.stickers.filter(s => s.k !== d.id); forget('k:' + d.id);
+    persist(); if (used) render(); openStk();
+  },
+  stkSetEdit: () => { const set = by(D.stickerSets, stkCur); if (!set) return; $('#m').onclose = null; stkSetForm(set); },
+  stkSetDel: async d => {
+    const set = by(D.stickerSets, d.id); if (!set) return;
+    const ids = new Set(set.items.map(x => x.id)), used = D.stickers.filter(s => ids.has(s.k)).length;
+    if (await ask(`'${set.name}' 지우기`, `스티커 ${set.items.length}개${used ? `와 붙여 둔 ${used}개` : ''}를 모두 지워요. 되돌릴 수 없어요.`, [['ok', '지우기', 'dg'], ['', '취소']]) !== 'ok') return;
+    D.stickerSets = D.stickerSets.filter(x => x !== set); D.stickers = D.stickers.filter(s => !ids.has(s.k)); ids.forEach(k => forget('k:' + k));
+    stkCur = null; persist(); render(); const m = $('#m'); m.onclose = null; m.close('gone'); setTimeout(() => openStk(), 0);
+  },
+  stkZ: d => {
+    const s = by(D.stickers, stkSel); if (!s) return;
+    const list = stkGroup(s.on), i = list.indexOf(s);
+    if (d.z === 'top') list.push(...list.splice(i, 1)); else if (d.z === 'bottom') list.unshift(...list.splice(i, 1));
+    else if (d.z === 'up' && i < list.length - 1) [list[i], list[i + 1]] = [list[i + 1], list[i]]; else if (d.z === 'down' && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
+    list.forEach((x, k) => { x.z = k; }); stkRestack(s.on); persist();
+  },
+  stkDel: () => {
+    const s = by(D.stickers, stkSel); if (!s) return;
+    const k = D.stickers.indexOf(s); D.stickers.splice(k, 1);
+    document.querySelector(`.stk[data-stk-id="${CSS.escape(s.id)}"]`)?.remove(); stkSelect(null);
+    UNDO = { kind: 'stk', x: s, k }; persist(); toast('스티커를 뗐어요', '', '되돌리기');
+  },
+  stkDone: () => stkSelect(null),
   wk: d => { wkGo(addD(wkFocusW || mon(today()), +d.n)); render(); },
   wkToday: () => { wkGo(mon(today())); render(); },
   wkDay: d => { tdv = d.d; T = 'today'; render(); scrollTo(0, 0); },
@@ -3202,11 +3529,11 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Enter' && t.id === 'bq' && !e.isComposing) { e.preventDefault(); A.bookFind(); }
 });
 document.addEventListener('keydown', e => {
-  if (T !== 'today' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+  if ((T !== 'today' && T !== 'diary') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
   const t = e.target;
   if (t && t.closest && t.closest('input,textarea,select,[contenteditable="true"],dialog,.wkwrap')) return;
   if (document.querySelector('dialog[open]')) return;
-  e.preventDefault(); A.tdGo({ n: e.key === 'ArrowLeft' ? -1 : 1 });
+  e.preventDefault(); (T === 'diary' ? A.dyGo : A.tdGo)({ n: e.key === 'ArrowLeft' ? -1 : 1 });
 });
 document.addEventListener('click', e => { const p = e.target.closest && e.target.closest('.tdpk'); if (p && p.showPicker) { try { p.showPicker(); } catch (_) {} } });
 document.addEventListener('change', e => {
@@ -3225,6 +3552,8 @@ document.addEventListener('input', e => {
   if (t.dataset.pnote) { D.photoNotes[t.dataset.pnote] = t.value; clearTimeout(noteT); noteT = setTimeout(persist, 400); }
   if (t.dataset.bkmemo) { const b = by(D.books, t.dataset.bkmemo); if (b) { b.memo = t.value; clearTimeout(noteT); noteT = setTimeout(persist, 400); } }
   if (t.dataset.phmemo) { const p = by(D.photos, t.dataset.phmemo); if (p) { p.memo = t.value; const bb = document.querySelector('#pv .bubble'); if (bb) { bb.textContent = t.value; bb.hidden = !t.value.trim(); } clearTimeout(noteT); noteT = setTimeout(persist, 400); } }
+  if (t.dataset.dy) { dyEntry(t.dataset.dy).t = t.value; dyFit(); clearTimeout(noteT); noteT = setTimeout(persist, 400); }
+  if (t.dataset.wd) { if (t.value.trim()) D.wdiary[t.dataset.wd] = t.value; else delete D.wdiary[t.dataset.wd]; clearTimeout(noteT); noteT = setTimeout(persist, 400); }
   if (t.dataset.note || t.dataset.wn) {
     if (t.dataset.note) D.notes[t.dataset.note] = t.value; else D.weekNotes[t.dataset.wn] = t.value;
     clearTimeout(noteT); noteT = setTimeout(persist, 400);
@@ -3274,6 +3603,8 @@ let rzT, rzW = innerWidth; addEventListener('resize', () => { setBars(); clearTi
 document.fonts?.ready?.then(() => { if (T === 'cal' || T === 'week') render(); });
 $('#pv').onclose = () => { pendingRender = false; render(); };
 render();
+// 첫 화면이 그려지면 표지를 걷어요 (너무 빨리 열려도 표지가 잠깐은 보이게)
+(() => { const sp = $('#splash'); if (!sp) return; setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 450); }, Math.max(0, 650 - performance.now())); })();
 if (SY.on) { preloadGSI(); syncUI('login', '눌러서 구글에 연결하면 동기화돼요'); }
 setInterval(tick, 30e3);
 setInterval(liveTick, 1000);
