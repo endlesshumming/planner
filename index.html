@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v32">
+<meta name="build" content="v33">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-uQ2CLGAwEI9o3bIXYxyxKfOkc0tbcqlbI9ZpNhx8uYg=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-5JV13TuO96AjxTSSABwO2vNxfATj2/TVrCz3cFp6bUE=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -975,21 +975,6 @@ dialog.dzm .dzv:focus-within{border-bottom-color:var(--tl)}
   .dz-today .dzmemo{flex:0 0 auto;margin:14px 0 12px!important}
   .dz-today .dzlist{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:3px 0 12px;scrollbar-width:none}
 }
-@media(min-width:900px){
-  .dz{--r:26px;--lc:52px;--hh:176px;font-size:14px}
-  .dzbig2{font-size:40px;line-height:34px}
-  .dzdate{font-size:34px}
-  .dzdow{font-size:30.5px}
-  .dzmc{width:230px}
-  .dzmini{grid-auto-rows:24px;line-height:24px!important;font-size:13.5px!important}
-  .dzmonth{font-size:112px}
-  .dzarr{height:112px;line-height:112px!important}
-  .dz .blk{font-size:11.5px}
-  .dzchip{font-size:11.5px;height:15px;line-height:15px}
-  .dzcd .dn{font-size:26px}
-  .dzwh{font-size:26px;height:30px}
-  .dzh-cal{height:calc(var(--hh) - 30px)}
-}
 /* ---------- 주간 ---------- */
 .dzh-week{--pt:22px;position:sticky;top:var(--hdrh,0px);z-index:5;margin-top:calc(-1 * var(--pt));padding-top:var(--pt);height:calc(var(--hh) + var(--pt));box-sizing:border-box;background:linear-gradient(var(--gl),var(--gl)) no-repeat 27px 100%/calc(100% - 27px) 1px,#fff}
 .dzwk11{font-family:"Helvetica Neue","HelveticaNeue-Light","Helvetica Neue Light",HN,Helvetica,Arial,sans-serif!important;font-weight:300!important;font-style:normal;font-size:60px;line-height:1;letter-spacing:-.02em;color:#000;margin:-15px 0 0 2px}
@@ -1013,7 +998,6 @@ dialog.dzm .dzv:focus-within{border-bottom-color:var(--tl)}
 .dzwr.td:not(.dim) .dzwmore{background:var(--tl)!important}
 @media(max-width:680px){.dzh-week{--pt:max(14px, env(safe-area-inset-top))}}
 @media(max-width:680px){.dzh-home .dzwk11{font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:200!important;font-size:100px;line-height:1;letter-spacing:-.02em;margin:-21px 0 0 -9px}}
-@media(min-width:900px){.dzwr{min-height:78px}}
 @media(min-width:681px){.dzwi{max-width:300px;grid-template-columns:minmax(0,1fr) 88px}}
 /* ---------- 주간 세 줄 · 스티커 (v32) ---------- */
 .dzwlist{position:relative;z-index:0;container-type:inline-size;overflow-x:clip}
@@ -1093,6 +1077,72 @@ header h1{display:none}
   #syncb{position:fixed;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:8;box-shadow:0 4px 14px rgba(0,0,0,.1)}
   main{padding-top:max(14px,env(safe-area-inset-top))}
 }
+/* ===== v33 컴퓨터 화면(900px 이상): 회색 바탕 위 하얀 종이 한 장, 오른쪽에 포스트잇 · 작은 달력 · 아이콘 ===== */
+#side{display:none}
+@media(min-width:900px){
+  body{background:#eaeaea}
+  header{position:static;height:0;min-height:0;padding:0;border:0;background:none}
+  main{max-width:none;margin:15px 234px 15px 11px;padding:14px 22px 40px;background:#fff;min-height:calc(100vh - 30px);box-shadow:0 2px 8px rgba(0,0,0,.13),0 0 1px rgba(0,0,0,.05)}
+  #v>:first-child:not(.dz){margin-top:8px}
+  .dzh-week{--pt:14px}
+  /* 오른쪽 */
+  #side{display:block;position:fixed;top:0;right:0;bottom:0;width:234px;z-index:6;pointer-events:none}
+  #side>*{pointer-events:auto}
+  .pit{position:absolute;width:192px;margin:0;border:0;border-radius:0;text-align:left;box-shadow:1px 2px 4px rgba(0,0,0,.11);font-family:SDG,"Apple SD Gothic Neo",sans-serif;color:#1c1c1e;letter-spacing:0;white-space:normal}
+  .pit1{left:-25px;top:24px;height:37px;padding:7px 6px 0;background:#eafffc;transform:rotate(-.9deg);display:grid;grid-template-columns:54px 79px auto;grid-template-rows:14px 12px;row-gap:2px;align-items:center;cursor:pointer;font-weight:400}
+  .pit1:hover{background:#e2fbf8}
+  .pk{font-size:12.5px;font-weight:600;line-height:14px}
+  .pg{font-family:Orbit,"Helvetica Neue",SDG,sans-serif;font-size:11.5px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pd{font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;font-weight:400;line-height:14px;padding-left:4px;white-space:nowrap}
+  .pu{grid-column:2;font-size:9.5px;line-height:12px;color:#86d9d2;white-space:nowrap}
+  .pp{grid-column:3;font-family:HN,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:9.5px;line-height:12px;color:#86d9d2;padding-left:5px}
+  .pit2{left:-8px;top:71px;height:123px;padding:6px 8px 0;background:#f0ffea;transform:rotate(1.2deg)}
+  .pit2 .pt{display:block;border:0;background:none;padding:0;font-size:13px;font-weight:600;line-height:16px;color:#1c1c1e;cursor:pointer}
+  .pit2 ul{list-style:none;margin:26px 0 0;padding:0}
+  .pit2 li{height:21px}
+  .pit2 li button{display:flex;align-items:baseline;gap:0;width:100%;border:0;background:none;padding:0;font-family:Orbit,"Helvetica Neue",SDG,sans-serif;font-size:11.5px;font-weight:400;line-height:21px;color:#1c1c1e;text-align:left;cursor:pointer;min-height:0}
+  .pit2 li button:hover span{text-decoration:underline}
+  .pit2 li i{flex:none;width:13px;padding-left:1px;font-style:normal;font-family:HN,"Helvetica Neue",Helvetica,Arial,sans-serif}
+  .pit2 li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .pit2 .pn{font-size:11.5px;line-height:21px;color:#8e8e93}
+  .pit2 .pmore{position:absolute;right:8px;bottom:5px;border:0;background:none;padding:0;font-size:10px;color:#8e8e93;min-height:0}
+  .sdm{position:absolute;left:0;right:0;text-align:center}
+  .sdm1{top:226px}
+  .sdm2{top:443px}
+  .sdmt{font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:21px;line-height:24px;letter-spacing:-.02em;color:#000;margin-bottom:20px}
+  .sdm .dzmini{margin:0 auto;width:191px;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:300;color:#1c1c1e;background:none;border:0;padding:0;text-align:center;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:21.3px;line-height:21.3px;cursor:pointer}
+  .sdm .dzmini .w{font-weight:400;color:#000;height:25px}
+  .sdm .dzmini .b{font-weight:500;color:#000}
+  @media(max-height:780px){.sdm2{display:none}}
+  @media(max-height:560px){.sdm1{display:none}}
+  /* 아이콘: 오른쪽 아래에 고정 */
+  #tabs{position:fixed;right:18px;bottom:18px;width:198px;display:grid!important;grid-template-columns:repeat(5,1fr);gap:0;margin:0!important;z-index:7;background:none}
+  #tabs button{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;height:40px;min-width:0;padding:0!important;margin:0;background:none!important;border:0;border-radius:0;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:9px!important;line-height:11px;font-weight:400;color:#a9a9ad;letter-spacing:-.03em;white-space:nowrap}
+  #tabs button svg{display:block!important;width:16px;height:16px;color:#98989c;flex:none}
+  #tabs button:hover{color:#636366;background:none}
+  #tabs button.on{color:#505052;font-weight:700}
+  #tabs button.on svg{color:#3a3a3c}
+  #tabs [data-t=home],#tabs .moreb{display:none!important}
+  #tabs [data-t=cal]{order:1}#tabs [data-t=today]{order:2}#tabs [data-t=week]{order:3}#tabs [data-t=habit]{order:4}#tabs [data-t=proj]{order:5}
+  #tabs [data-t=book]{order:6}#tabs [data-t=diary]{order:7}#tabs [data-t=wish]{order:8}#tabs [data-t=photo]{order:9}#tabs [data-t=life]{order:10}
+  /* 설정은 오른쪽 위 작은 톱니 */
+  #tabs .gearb{position:fixed;top:30px;right:20px;width:22px;height:22px!important;gap:0;z-index:8}
+  #tabs .gearb span{display:none}
+  #tabs .gearb svg{width:17px;height:17px}
+  header #syncb{position:fixed;top:auto;right:18px;bottom:112px;transform:none;z-index:8;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+  /* 달력: 종이 한 장을 다 써요 (진행 중인 프로젝트는 포스트잇으로) */
+  .dz-cal{max-width:none;margin:-14px -22px 0 -19px}
+  .dz-cal .dzproj{display:none}
+  .dz-cal .dzmonth{font-size:88px;margin-top:8px}
+  .dz-cal .dzwh{font-size:24px;border-bottom:0;background:linear-gradient(var(--ln),var(--ln)) no-repeat 15px 100%/calc(100% - 15px) 1px}
+  .dz-cal .dzwk{background-position:15px 0;background-size:calc(100% - 15px) 100%;background-repeat:no-repeat}
+  .dz-cal .dzcd .dn{font-size:23px}
+  .dz-cal .dzchips{gap:2.5px;margin-top:1px}
+  .dz-cal .dzchip{width:79%}
+  .dz-cal .dzmore{align-self:flex-end;margin-right:10.5%;padding-left:0}
+  .dz-cal .dzcd.td .dn{position:relative;z-index:0}
+  .dz-cal .dzcd.td .dn::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:51px;height:15px;transform:translate(-50%,-42%);background:#f5f8a8;filter:blur(1.2px);opacity:.9}
+}
 </style>
 </head>
 <body>
@@ -1106,6 +1156,7 @@ header h1{display:none}
   <button id="syncb" class="syncb login" data-a="driveSync" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.7 4.7 0 0 0 7 18.5z"/></svg><span></span></button>
 </header>
 <main id="v"></main>
+<aside id="side" aria-label="큰 목표 · 진행 중인 프로젝트"></aside>
 <dialog id="m"></dialog><dialog id="ask"></dialog><dialog id="pv" aria-label="사진 크게 보기"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -1400,6 +1451,7 @@ function render() {
   if (T === 'week') wkAfter();
   if (T === 'cal') calFit($('#v'));
   if (T === 'diary') dyFit();
+  { const sd = $('#side'); if (sd) sd.innerHTML = webL() ? vSide() : ''; }
   const mb = document.querySelector('#tabs .moreb'), mt = MORE_TABS.find(x => x[0] === T);
   if (mb) { mb.classList.toggle('on', !!mt); mb.querySelector('span').textContent = mt ? mt[1] : '더보기'; mb.querySelector('svg').outerHTML = TAB_ICON[mt ? mt[0] : 'more']; }
   scrollTo(0, y);
@@ -1966,6 +2018,26 @@ function stkSetForm(set) {
     if (m.returnValue !== 'gone') setTimeout(() => openStk(), 0);
   };
   dzShow(m);
+}
+
+/* ---------- 컴퓨터 화면: 회색 바탕 + 하얀 종이 + 오른쪽 포스트잇·작은 달력·아이콘 (v33) ---------- */
+const webL = () => matchMedia('(min-width:900px)').matches;
+// 그 달 작은 달력 (진짜 오늘만 굵게). 누르면 그 달 달력으로
+function dzMiniYM(ym) {
+  const y = +ym.slice(0, 4), m = +ym.slice(5, 7), off = new Date(y, m - 1, 1).getDay(), n = new Date(y, m, 0).getDate(), T0 = today();
+  let c = [...'SMTWTFS'].map(x => `<span class="w">${x}</span>`).join('') + '<span></span>'.repeat(off);
+  for (let d = 1; d <= n; d++) c += `<span${`${ym}-${p2(d)}` === T0 ? ' class="b"' : ''}>${d}</span>`;
+  return `<button class="dzmini" data-a="goCal" data-m="${ym}" aria-label="${y}년 ${m}월 달력 보기">${c}</button>`;
+}
+const ymAdd = (ym, k) => { const [y, m] = ym.split('-').map(Number); return iso(new Date(y, m - 1 + k, 1)).slice(0, 7); };
+function vSide() {
+  const bg = D.bigGoal, bp = bg.projectId && projOf(bg.projectId);
+  const ym = T === 'cal' ? cm : today().slice(0, 7), ms = ym + '-01', me = ym + '-31';
+  const ps = D.projects.filter(p => p.status === '진행 중' && (!p.due || p.due >= ms) && (!p.start || p.start <= me));
+  const p1 = `<button class="pit pit1" data-a="tab" data-t="home" aria-label="큰 목표: ${esc(bg.text || '없음')} — 홈 열기"><b class="pk">큰 목표</b><span class="pg">${esc(bg.text || '큰 목표를 적어 보세요')}</span><span class="pd">${bg.due ? esc(dday(bg.due)) : ''}</span><small class="pu">${bg.due ? esc(bg.due) + ' 까지' : ''}</small><small class="pp">${bp ? pct(projProgress(bp) || 0) : ''}</small></button>`;
+  const p2 = `<div class="pit pit2"><button class="pt" data-a="goProj">진행 중인 프로젝트</button><ul>${ps.slice(0, 3).map(p => `<li><button data-a="proj" data-id="${esc(p.id)}"><i>*</i><span>${esc(p.title)}</span></button></li>`).join('') || '<li class="pn">진행 중인 프로젝트가 없어요</li>'}</ul>${ps.length > 3 ? `<button class="pmore" data-a="goProj">+${ps.length - 3}개</button>` : ''}</div>`;
+  const mini = (k, x) => `<div class="sdm sdm${k}"><div class="sdmt">${+x.slice(5, 7)}</div>${dzMiniYM(x)}</div>`;
+  return p1 + p2 + (T === 'cal' ? mini(1, ymAdd(cm, -1)) + mini(2, ymAdd(cm, 1)) : '');
 }
 /* ================= 9. 주간: 오늘을 가운데 둔 7일 10분 칸 시간표 ================= */
 /* ================= 9-1. 사진·표지 저장소 (IndexedDB) ================= */
@@ -3597,6 +3669,7 @@ document.addEventListener('dragend', () => { dragId = null; document.querySelect
 
 if (MIGRATED) { persist(); setTimeout(() => toast(`지난 버전(${MIGRATED}) 데이터를 그대로 옮겼어요`), 300); }
 matchMedia('(max-width:680px)').addEventListener('change', () => render());
+matchMedia('(min-width:900px)').addEventListener('change', () => render());
 function setBars() { const r = document.documentElement.style, tb = $('#tabs'), hd = document.querySelector('header'); r.setProperty('--tabh', (tb && isMobile() ? tb.offsetHeight : 0) + 'px'); r.setProperty('--hdrh', (hd && getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0) + 'px'); }
 let rzT, rzW = innerWidth; addEventListener('resize', () => { setBars(); clearTimeout(rzT); rzT = setTimeout(() => { if (T === 'home') dzChartMount(); if (innerWidth !== rzW) { rzW = innerWidth; if (T === 'cal' || T === 'week') render(); } }, 150); });
 // 글꼴이 늦게 들어오면 한 번 더 맞춰요
