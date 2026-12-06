@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v33">
+<meta name="build" content="v34">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-5JV13TuO96AjxTSSABwO2vNxfATj2/TVrCz3cFp6bUE=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-GcgQQpNf6M1Z7JPjtsOQyMJPaO1BZ5fMkTgKts9SBhc=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1078,6 +1078,7 @@ header h1{display:none}
   main{padding-top:max(14px,env(safe-area-inset-top))}
 }
 /* ===== v33 컴퓨터 화면(900px 이상): 회색 바탕 위 하얀 종이 한 장, 오른쪽에 포스트잇 · 작은 달력 · 아이콘 ===== */
+@font-face{font-family:HNA;font-weight:200;font-style:normal;font-display:swap;src:local("HelveticaNeue-Thin"),local("Helvetica Neue Thin"),local("HelveticaNeueLTStd-Th"),local("Helvetica Neue LT Std 35 Thin")}
 #side{display:none}
 @media(min-width:900px){
   body{background:#eaeaea}
@@ -1088,37 +1089,44 @@ header h1{display:none}
   /* 오른쪽 */
   #side{display:block;position:fixed;top:0;right:0;bottom:0;width:234px;z-index:6;pointer-events:none}
   #side>*{pointer-events:auto}
-  .pit{position:absolute;width:192px;margin:0;border:0;border-radius:0;text-align:left;box-shadow:1px 2px 4px rgba(0,0,0,.11);font-family:SDG,"Apple SD Gothic Neo",sans-serif;color:#1c1c1e;letter-spacing:0;white-space:normal}
-  .pit1{left:-25px;top:24px;height:37px;padding:7px 6px 0;background:#eafffc;transform:rotate(-.9deg);display:grid;grid-template-columns:54px 79px auto;grid-template-rows:14px 12px;row-gap:2px;align-items:center;cursor:pointer;font-weight:400}
-  .pit1:hover{background:#e2fbf8}
-  .pk{font-size:12.5px;font-weight:600;line-height:14px}
-  .pg{font-family:Orbit,"Helvetica Neue",SDG,sans-serif;font-size:11.5px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pd{font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;font-weight:400;line-height:14px;padding-left:4px;white-space:nowrap}
-  .pu{grid-column:2;font-size:9.5px;line-height:12px;color:#86d9d2;white-space:nowrap}
-  .pp{grid-column:3;font-family:HN,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:9.5px;line-height:12px;color:#86d9d2;padding-left:5px}
-  .pit2{left:-8px;top:71px;height:123px;padding:6px 8px 0;background:#f0ffea;transform:rotate(1.2deg)}
-  .pit2 .pt{display:block;border:0;background:none;padding:0;font-size:13px;font-weight:600;line-height:16px;color:#1c1c1e;cursor:pointer}
-  .pit2 ul{list-style:none;margin:26px 0 0;padding:0}
-  .pit2 li{height:21px}
-  .pit2 li button{display:flex;align-items:baseline;gap:0;width:100%;border:0;background:none;padding:0;font-family:Orbit,"Helvetica Neue",SDG,sans-serif;font-size:11.5px;font-weight:400;line-height:21px;color:#1c1c1e;text-align:left;cursor:pointer;min-height:0}
-  .pit2 li button:hover span{text-decoration:underline}
-  .pit2 li i{flex:none;width:13px;padding-left:1px;font-style:normal;font-family:HN,"Helvetica Neue",Helvetica,Arial,sans-serif}
-  .pit2 li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .pit2 .pn{font-size:11.5px;line-height:21px;color:#8e8e93}
-  .pit2 .pmore{position:absolute;right:8px;bottom:5px;border:0;background:none;padding:0;font-size:10px;color:#8e8e93;min-height:0}
-  .sdm{position:absolute;left:0;right:0;text-align:center}
-  .sdm1{top:226px}
-  .sdm2{top:443px}
-  .sdmt{font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:21px;line-height:24px;letter-spacing:-.02em;color:#000;margin-bottom:20px}
-  .sdm .dzmini{margin:0 auto;width:191px;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:300;color:#1c1c1e;background:none;border:0;padding:0;text-align:center;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:21.3px;line-height:21.3px;cursor:pointer}
-  .sdm .dzmini .w{font-weight:400;color:#000;height:25px}
+  /* 포스트잇: 글자는 기준선(baseline) 위치로 놓아요 */
+  .pit{position:absolute;width:192px;margin:0;padding:0;border:0;border-radius:0;text-align:left;box-shadow:1px 2px 4px rgba(0,0,0,.12);color:#1c1c1e;letter-spacing:0;white-space:nowrap;min-height:0}
+  .pit *{letter-spacing:0}
+  .pit1{left:-25px;top:24.7px;height:37px;background:#eafffc;transform:rotate(-.91deg);display:block;cursor:pointer;font-weight:400}
+  .pit1:hover{background:#e3fcf8}
+  .pit1>*{position:absolute;line-height:1;text-box:trim-both cap alphabetic;white-space:nowrap}
+  .pk{left:5.6px;bottom:20.2px;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:13px;font-weight:600;color:#000}
+  .pg{left:59.5px;bottom:20.2px;font-family:Orbit,SDG,"Apple SD Gothic Neo",sans-serif;font-size:13px;font-weight:400;color:#222224}
+  .pd{left:138.5px;bottom:21px;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:400;color:#222224}
+  .pu,.pp{bottom:7.3px;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,SDG,"Apple SD Gothic Neo",sans-serif;font-size:9.5px;font-weight:400;color:#64d3ca}
+  .pu{left:59.6px}
+  .pp{left:139.5px}
+  .pit2{left:-8px;top:71.7px;height:122px;background:#f0ffea;transform:rotate(1.24deg)}
+  .pit2 .pt{position:absolute;left:6.5px;bottom:103.2px;display:block;border:0;background:none;padding:0;margin:0;min-height:0;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:13px;font-weight:600;line-height:1;color:#000;text-box:trim-both cap alphabetic;cursor:pointer}
+  .pit2 ul{list-style:none;margin:0;padding:0}
+  .pit2 li{position:absolute;left:8.3px}
+  .pit2 li button,.pit2 .pn{display:block;border:0;background:none;padding:0;margin:0;min-height:0;font-family:Orbit,SDG,"Apple SD Gothic Neo",sans-serif;font-size:13px;font-weight:400;line-height:1;color:#222224;text-align:left;cursor:pointer;text-box:trim-both cap alphabetic;white-space:nowrap}
+  .pit2 .pn{color:#8e8e93;cursor:default}
+  .pit2 li button:hover span{text-decoration:underline;text-underline-offset:3px}
+  .pit2 li i{display:inline-block;width:13px;font-style:normal;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:12px;color:#222224}
+  .pit2 .pmore{position:absolute;right:8px;bottom:6px;border:0;background:none;padding:0;min-height:0;font-size:10px;line-height:1;color:#8e8e93;text-box:trim-both cap alphabetic}
+  /* 작은 달력: 제목 기준선이 .sdm 맨 위 */
+  .sdm{position:absolute;left:0;right:0;height:0;text-align:center}
+  .sdm1{top:275px}
+  .sdm2{top:491px}
+  .sdmt{position:absolute;left:0;right:0;bottom:100%;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:22px;line-height:1;letter-spacing:-.02em;color:#000;text-box:trim-both cap alphabetic}
+  .sdm .dzmini{position:absolute;left:50%;top:0;width:191px;margin:0 0 0 -95.5px;padding:0;border:0;background:none;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:35px 25px;grid-auto-rows:21.4px;align-items:end;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:300;line-height:1;color:#1c1c1e;text-align:center;cursor:pointer;min-height:0}
+  .sdm .dzmini{margin-top:0!important;line-height:1!important}
+  .sdm .dzmini>span{text-box:trim-both cap alphabetic;line-height:1;height:auto}
+  .sdm .dzmini .w{font-weight:400;color:#000;height:auto;line-height:1}
   .sdm .dzmini .b{font-weight:500;color:#000}
   @media(max-height:780px){.sdm2{display:none}}
   @media(max-height:560px){.sdm1{display:none}}
-  /* 아이콘: 오른쪽 아래에 고정 */
+  /* 아이콘: 오른쪽 아래에 고정 (아이콘 위 끝 = 줄 맨 위, 이름 기준선 = 아이콘 위 끝 + 29px) */
   #tabs{position:fixed;right:18px;bottom:18px;width:198px;display:grid!important;grid-template-columns:repeat(5,1fr);gap:0;margin:0!important;z-index:7;background:none}
-  #tabs button{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;height:40px;min-width:0;padding:0!important;margin:0;background:none!important;border:0;border-radius:0;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:9px!important;line-height:11px;font-weight:400;color:#a9a9ad;letter-spacing:-.03em;white-space:nowrap}
-  #tabs button svg{display:block!important;width:16px;height:16px;color:#98989c;flex:none}
+  #tabs button{position:relative;display:block!important;height:40px;min-width:0;padding:0!important;margin:0;background:none!important;border:0;border-radius:0;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:8px!important;line-height:1;font-weight:400;color:#a9a9ad;letter-spacing:-.02em;white-space:nowrap}
+  #tabs button svg{display:block!important;position:absolute;left:50%;top:-2px;width:20px;height:20px;margin-left:-10px;color:#98989c}
+  #tabs button span{position:absolute;left:-8px;right:-8px;bottom:12.3px;text-align:center;text-box:trim-both cap alphabetic;line-height:1}
   #tabs button:hover{color:#636366;background:none}
   #tabs button.on{color:#505052;font-weight:700}
   #tabs button.on svg{color:#3a3a3c}
@@ -1130,18 +1138,21 @@ header h1{display:none}
   #tabs .gearb span{display:none}
   #tabs .gearb svg{width:17px;height:17px}
   header #syncb{position:fixed;top:auto;right:18px;bottom:112px;transform:none;z-index:8;box-shadow:0 4px 14px rgba(0,0,0,.1)}
-  /* 달력: 종이 한 장을 다 써요 (진행 중인 프로젝트는 포스트잇으로) */
-  .dz-cal{max-width:none;margin:-14px -22px 0 -19px}
+  /* 달력: 종이 한 장을 다 써요. 숫자·요일은 기준선 위치로 놓아요 (종이 위 기준) */
+  .dz-cal{--r:22.7px;--ln2:#e3e3e3;max-width:none;margin:-14px -22px 0 -19px}
   .dz-cal .dzproj{display:none}
-  .dz-cal .dzmonth{font-size:88px;margin-top:8px}
-  .dz-cal .dzwh{font-size:24px;border-bottom:0;background:linear-gradient(var(--ln),var(--ln)) no-repeat 15px 100%/calc(100% - 15px) 1px}
-  .dz-cal .dzwk{background-position:15px 0;background-size:calc(100% - 15px) 100%;background-repeat:no-repeat}
-  .dz-cal .dzcd .dn{font-size:23px}
-  .dz-cal .dzchips{gap:2.5px;margin-top:1px}
-  .dz-cal .dzchip{width:79%}
-  .dz-cal .dzmore{align-self:flex-end;margin-right:10.5%;padding-left:0}
-  .dz-cal .dzcd.td .dn{position:relative;z-index:0}
-  .dz-cal .dzcd.td .dn::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:51px;height:15px;transform:translate(-50%,-42%);background:#f5f8a8;filter:blur(1.2px);opacity:.9}
+  .dz-cal .dzh-cal{display:block;position:relative;height:151px}
+  .dz-cal .dzmonth{position:absolute;left:0;right:0;bottom:66px;margin:0;min-width:0;font-family:HNA,"Helvetica Neue",HN,Helvetica,Arial,sans-serif;font-weight:200;font-size:90px;line-height:1;letter-spacing:-.02em;text-align:center;text-box:trim-both cap alphabetic}
+  .dz-cal .dzwh{height:26px;padding:0 4px 6px 0;box-sizing:border-box;align-items:end;border-bottom:0;margin-bottom:calc(var(--r) - 1px);font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:23px;font-weight:400;line-height:1;background:linear-gradient(var(--ln2),var(--ln2)) no-repeat 15px 100%/calc(100% - 15px) 1px}
+  .dz-cal .dzwh>span{text-box:trim-both cap alphabetic;line-height:1}
+  .dz-cal .dzwk{height:calc(var(--r) * 4);padding-right:4px;box-sizing:border-box;background:repeating-linear-gradient(to bottom,var(--ln2) 0 1px,transparent 1px var(--r)) no-repeat 15px 0/calc(100% - 34px) 100%}
+  .dz-cal .dzcd{position:relative;display:block!important;height:100%;overflow:visible}
+  .dz-cal .dzcd .dn{position:absolute;left:0;right:0;top:auto;bottom:calc(var(--r) * 4 - 18px);height:auto;margin:0;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:24px;font-weight:300;line-height:1;text-align:center;text-box:trim-both cap alphabetic}
+  .dz-cal .dzcd.td .dn{font-weight:400;z-index:0}
+  .dz-cal .dzcd.td .dn::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:51px;height:15px;transform:translate(-50%,-50%);background:#f5f8a8;filter:blur(1.2px);opacity:.9}
+  .dz-cal .dzchips{position:absolute;left:0;right:0;top:calc(var(--r) - .5px);margin:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .dz-cal .dzchip{width:79%;height:14px;line-height:14px;font-size:10.5px}
+  .dz-cal .dzmore{align-self:flex-end;margin:4.5px 10.5% 0 0;padding:0;font-size:10.5px;line-height:1;color:#767676;text-box:trim-both cap alphabetic}
 }
 </style>
 </head>
@@ -1451,7 +1462,7 @@ function render() {
   if (T === 'week') wkAfter();
   if (T === 'cal') calFit($('#v'));
   if (T === 'diary') dyFit();
-  { const sd = $('#side'); if (sd) sd.innerHTML = webL() ? vSide() : ''; }
+  { const sd = $('#side'); if (sd) { sd.innerHTML = webL() ? vSide() : ''; sideFit(sd); } }
   const mb = document.querySelector('#tabs .moreb'), mt = MORE_TABS.find(x => x[0] === T);
   if (mb) { mb.classList.toggle('on', !!mt); mb.querySelector('span').textContent = mt ? mt[1] : '더보기'; mb.querySelector('svg').outerHTML = TAB_ICON[mt ? mt[0] : 'more']; }
   scrollTo(0, y);
@@ -2034,10 +2045,18 @@ function vSide() {
   const bg = D.bigGoal, bp = bg.projectId && projOf(bg.projectId);
   const ym = T === 'cal' ? cm : today().slice(0, 7), ms = ym + '-01', me = ym + '-31';
   const ps = D.projects.filter(p => p.status === '진행 중' && (!p.due || p.due >= ms) && (!p.start || p.start <= me));
-  const p1 = `<button class="pit pit1" data-a="tab" data-t="home" aria-label="큰 목표: ${esc(bg.text || '없음')} — 홈 열기"><b class="pk">큰 목표</b><span class="pg">${esc(bg.text || '큰 목표를 적어 보세요')}</span><span class="pd">${bg.due ? esc(dday(bg.due)) : ''}</span><small class="pu">${bg.due ? esc(bg.due) + ' 까지' : ''}</small><small class="pp">${bp ? pct(projProgress(bp) || 0) : ''}</small></button>`;
-  const p2 = `<div class="pit pit2"><button class="pt" data-a="goProj">진행 중인 프로젝트</button><ul>${ps.slice(0, 3).map(p => `<li><button data-a="proj" data-id="${esc(p.id)}"><i>*</i><span>${esc(p.title)}</span></button></li>`).join('') || '<li class="pn">진행 중인 프로젝트가 없어요</li>'}</ul>${ps.length > 3 ? `<button class="pmore" data-a="goProj">+${ps.length - 3}개</button>` : ''}</div>`;
+  const p1 = `<button class="pit pit1" data-a="tab" data-t="home" aria-label="큰 목표: ${esc(bg.text || '없음')} — 홈 열기"><b class="pk">큰 목표</b><span class="pg" data-fitw="76">${esc(bg.text || '큰 목표를 적어 보세요')}</span><span class="pd">${bg.due ? esc(dday(bg.due)) : ''}</span><small class="pu">${bg.due ? esc(bg.due) + ' 까지' : ''}</small><small class="pp">${bp ? pct(projProgress(bp) || 0) : ''}</small></button>`;
+  const li = (k, h) => `<li style="bottom:${(60.8 - 21 * k).toFixed(1)}px">${h}</li>`;
+  const p2 = `<div class="pit pit2"><button class="pt" data-a="goProj">진행 중인 프로젝트</button><ul>${ps.slice(0, 3).map((p, k) => li(k, `<button data-a="proj" data-id="${esc(p.id)}"><i>*</i><span data-fitw="160">${esc(p.title)}</span></button>`)).join('') || li(0, '<span class="pn">진행 중인 프로젝트가 없어요</span>')}</ul>${ps.length > 3 ? `<button class="pmore" data-a="goProj">+${ps.length - 3}개</button>` : ''}</div>`;
   const mini = (k, x) => `<div class="sdm sdm${k}"><div class="sdmt">${+x.slice(5, 7)}</div>${dzMiniYM(x)}</div>`;
   return p1 + p2 + (T === 'cal' ? mini(1, ymAdd(cm, -1)) + mini(2, ymAdd(cm, 1)) : '');
+}
+// 포스트잇 글자가 칸을 넘치면 글자 단위로 줄이고 '…'
+function sideFit(root) {
+  root.querySelectorAll('[data-fitw]').forEach(e => {
+    const lim = +e.dataset.fitw, full = [...e.textContent]; let k = full.length;
+    while (k > 1 && e.offsetWidth > lim) e.textContent = full.slice(0, --k).join('').trim() + '…';
+  });
 }
 /* ================= 9. 주간: 오늘을 가운데 둔 7일 10분 칸 시간표 ================= */
 /* ================= 9-1. 사진·표지 저장소 (IndexedDB) ================= */
