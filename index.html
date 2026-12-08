@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v34">
+<meta name="build" content="v35">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-GcgQQpNf6M1Z7JPjtsOQyMJPaO1BZ5fMkTgKts9SBhc=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-vIGWXnTLC8wFOCxC9G48a3SWjj1tmJgDjpR+VkFIoao=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1077,13 +1077,15 @@ header h1{display:none}
   #syncb{position:fixed;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:8;box-shadow:0 4px 14px rgba(0,0,0,.1)}
   main{padding-top:max(14px,env(safe-area-inset-top))}
 }
+/* v35: 창 크기에 맞춰 body 전체를 zoom — 높이는 --vh(확대 전 단위) 사용 */
+@media(min-width:900px){.dypaper{min-height:calc(var(--vh,100vh) * .7)}}
 /* ===== v33 컴퓨터 화면(900px 이상): 회색 바탕 위 하얀 종이 한 장, 오른쪽에 포스트잇 · 작은 달력 · 아이콘 ===== */
 @font-face{font-family:HNA;font-weight:200;font-style:normal;font-display:swap;src:local("HelveticaNeue-Thin"),local("Helvetica Neue Thin"),local("HelveticaNeueLTStd-Th"),local("Helvetica Neue LT Std 35 Thin")}
 #side{display:none}
 @media(min-width:900px){
   body{background:#eaeaea}
   header{position:static;height:0;min-height:0;padding:0;border:0;background:none}
-  main{max-width:none;margin:15px 234px 15px 11px;padding:14px 22px 40px;background:#fff;min-height:calc(100vh - 30px);box-shadow:0 2px 8px rgba(0,0,0,.13),0 0 1px rgba(0,0,0,.05)}
+  main{max-width:none;margin:15px 234px 15px 11px;padding:14px 22px 20px;background:#fff;min-height:calc(var(--vh,100vh) - 30px);box-shadow:0 2px 8px rgba(0,0,0,.13),0 0 1px rgba(0,0,0,.05)}
   #v>:first-child:not(.dz){margin-top:8px}
   .dzh-week{--pt:14px}
   /* 오른쪽 */
@@ -1785,7 +1787,7 @@ function vWeek() {
 // 그 주 월요일이 위에서 두 번째 줄에 오게 (앞 주 일요일이 맨 위)
 function wkScrollTo(w) {
   const r = document.querySelector(`.dzwr[data-d="${w}"]`), h = document.querySelector('.dzh-week'); if (!r || !h) return;
-  scrollTo(0, Math.max(0, Math.round(r.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(h).top) || 0) - h.offsetHeight - r.offsetHeight)));
+  scrollTo(0, Math.max(0, Math.round(r.getBoundingClientRect().top + scrollY - ((parseFloat(getComputedStyle(h).top) || 0) + h.offsetHeight + r.offsetHeight) * (WZ || 1))));
 }
 const wkFit = root => dzFit(root, '.dzwt', lim5);
 const calFit = root => dzFit(root, '.dzchip', lim3);
@@ -3688,9 +3690,18 @@ document.addEventListener('dragend', () => { dragId = null; document.querySelect
 
 if (MIGRATED) { persist(); setTimeout(() => toast(`지난 버전(${MIGRATED}) 데이터를 그대로 옮겼어요`), 300); }
 matchMedia('(max-width:680px)').addEventListener('change', () => render());
-matchMedia('(min-width:900px)').addEventListener('change', () => render());
+// v35: 컴퓨터 화면은 1280×800 시안을 기준으로 창에 맞춰 통째로 키우거나 줄여요 (글자·줄 간격·회색 여백 비율 유지)
+var WZ = 1;
+function webZoom() {
+  const s = webL() ? Math.min(innerWidth / 1280, innerHeight / 800) : 1, z = Math.round(s * 1000) / 1000;
+  document.documentElement.style.setProperty('--vh', (innerHeight / z) + 'px');
+  if (z === WZ) return false;
+  WZ = z; document.body.style.zoom = z === 1 ? '' : String(z); return true;
+}
+if (webZoom()) render();
+matchMedia('(min-width:900px)').addEventListener('change', () => { webZoom(); render(); });
 function setBars() { const r = document.documentElement.style, tb = $('#tabs'), hd = document.querySelector('header'); r.setProperty('--tabh', (tb && isMobile() ? tb.offsetHeight : 0) + 'px'); r.setProperty('--hdrh', (hd && getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0) + 'px'); }
-let rzT, rzW = innerWidth; addEventListener('resize', () => { setBars(); clearTimeout(rzT); rzT = setTimeout(() => { if (T === 'home') dzChartMount(); if (innerWidth !== rzW) { rzW = innerWidth; if (T === 'cal' || T === 'week') render(); } }, 150); });
+let rzT, rzW = innerWidth; addEventListener('resize', () => { if (webZoom()) { setBars(); clearTimeout(rzT); rzT = setTimeout(() => render(), 60); return; } setBars(); clearTimeout(rzT); rzT = setTimeout(() => { if (T === 'home') dzChartMount(); if (innerWidth !== rzW) { rzW = innerWidth; if (T === 'cal' || T === 'week') render(); } }, 150); });
 // 글꼴이 늦게 들어오면 한 번 더 맞춰요
 document.fonts?.ready?.then(() => { if (T === 'cal' || T === 'week') render(); });
 $('#pv').onclose = () => { pendingRender = false; render(); };
