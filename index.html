@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v38">
+<meta name="build" content="v39">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-4ZZIMwySG+ql6DGyk7U9CxXlGulI2xlmtcyIiae+Pg0=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-phtDmrT/zN3oPv+W8gxbEqEJISnyRWLX3y0h5csOTd0=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -873,7 +873,7 @@ button.dzcd:hover:not(:disabled){background:rgba(100,211,202,.06)!important}
 .dzcd.td .dn{font-weight:400}
 .dzchips{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:2px;width:100%}
 .dzchip{display:block;width:calc(100% - 3px);height:13px;font-size:10.5px;line-height:13px;text-align:center;background:var(--f);color:#777877;white-space:nowrap;overflow:hidden;letter-spacing:-.03em;font-weight:400;mix-blend-mode:multiply}
-.dzchip.done{opacity:.5}
+.dzchip.done{opacity:1}
 .dzcal .dzmore{display:block;font-size:10px;line-height:12px;color:#767676;white-space:nowrap;padding-left:8px}
 .dzproj{}
 .dzpr{display:grid;grid-template-columns:148px 11px minmax(0,1fr);height:var(--r);box-sizing:border-box;border-bottom:1px solid var(--ln);align-items:center;padding-left:16px}
@@ -1125,7 +1125,7 @@ header h1{display:none}
   @media(max-height:780px){.sdm2{display:none}}
   @media(max-height:560px){.sdm1{display:none}}
   /* 아이콘: 오른쪽 아래에 고정 (아이콘 위 끝 = 줄 맨 위, 이름 기준선 = 아이콘 위 끝 + 29px) */
-  #tabs{position:fixed;right:18px;bottom:18px;width:198px;display:grid!important;grid-template-columns:repeat(5,1fr);gap:0;margin:0!important;z-index:7;background:none}
+  #tabs{position:fixed;right:18px;bottom:6.7px;width:198px;display:grid!important;grid-template-columns:repeat(5,1fr);gap:0;margin:0!important;z-index:7;background:none}
   #tabs button{position:relative;display:block!important;height:40px;min-width:0;padding:0!important;margin:0;background:none!important;border:0;border-radius:0;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:8px!important;line-height:1;font-weight:400;color:#a9a9ad;letter-spacing:-.02em;white-space:nowrap}
   #tabs button svg{display:block!important;position:absolute;left:50%;top:-2px;width:20px;height:20px;margin-left:-10px;color:#98989c}
   #tabs button span{position:absolute;left:-8px;right:-8px;bottom:12.3px;text-align:center;text-box:trim-both cap alphabetic;line-height:1}
@@ -1155,6 +1155,16 @@ header h1{display:none}
   .dz-cal .dzchips{position:absolute;left:0;right:0;top:calc(var(--r) - .5px);margin:0;display:flex;flex-direction:column;align-items:center;gap:2px}
   .dz-cal .dzchip{width:79%;height:14px;line-height:14px;font-size:10.5px}
   .dz-cal .dzmore{align-self:flex-end;margin:4.5px 10.5% 0 0;padding:0;font-size:10.5px;line-height:1;color:#767676;text-box:trim-both cap alphabetic}
+}
+/* v39: 달력 — 일정 상자는 두 줄에 세 개씩(높이 .6줄, 간격 .09줄), 날짜·+N개는 각 줄 가운데 */
+@media(min-width:900px){
+  .dz-cal .dzcd .dn{top:calc(var(--r) / 2);bottom:auto;transform:translateY(-50%)}
+  .dz-cal .dzcd .dnn{position:relative;display:inline-block}
+  .dz-cal .dzcd.td .dn::before{content:none}
+  .dz-cal .dzcd.td .dnn::after{content:"";position:absolute;left:calc(100% + .5px);top:-.5px;width:7px;height:7px;border-radius:50%;background:#F86868}
+  .dz-cal .dzchips{top:calc(var(--r) + 1px);gap:calc(var(--r) * .09)}
+  .dz-cal .dzchip{height:calc(var(--r) * .6);line-height:calc(var(--r) * .6);padding:0 5.7px;box-sizing:border-box;mix-blend-mode:normal;opacity:1}
+  .dz-cal .dzmore{position:absolute;right:10.5%;top:calc(var(--r) * (var(--L, 4) - 2) + var(--r) / 2 - 1px);transform:translateY(-50%);margin:0}
 }
 </style>
 </head>
@@ -1713,7 +1723,7 @@ function vCal() {
       const s = cells[w + k];
       if (!s) { weeks += '<span class="dzcd"></span>'; continue; }
       const its = dayItems(s).filter(i => !isHabitItem(i) && (!i.fixed || by(D.rules, i.rule)?.onCal)).sort((a, b) => (a.time ? 0 : 1) - (b.time ? 0 : 1) || (a.time || '').localeCompare(b.time || ''));
-      weeks += `<button class="dzcd${k === 0 ? ' sun' : ''}${s === T0 ? ' td' : ''}" data-a="dayGo" data-d="${s}" aria-label="${esc(kd(s))}${its.length ? ', ' + esc(its.map(i => i.title).join(', ')) : ''}"><span class="dn">${+s.slice(8)}</span><span class="dzchips">`
+      weeks += `<button class="dzcd${k === 0 ? ' sun' : ''}${s === T0 ? ' td' : ''}" data-a="dayGo" data-d="${s}" aria-label="${esc(kd(s))}${its.length ? ', ' + esc(its.map(i => i.title).join(', ')) : ''}"><span class="dn"><span class="dnn">${+s.slice(8)}</span></span><span class="dzchips">`
         + its.slice(0, webL() ? 40 : 3).map(i => `<span class="dzchip${i.done ? ' done' : ''}" style="--f:${fillOf(i)}" data-full="${esc(i.title)}">${esc(lim3(i.title))}</span>`).join('')
         + (webL() ? '<span class="dzmore" style="display:none"></span>' : its.length > 3 ? `<span class="dzmore">+${its.length - 3}개</span>` : '') + '</span></button>';
     }
@@ -1801,7 +1811,7 @@ function calLines(root) {
   let top = 0; for (let e = wks[0]; e; e = e.offsetParent) top += e.offsetTop;
   const av = vh - 42 - top, L = Math.max(4, Math.round(av / (wks.length * r0))), r = Math.min(r0, av / (wks.length * L));
   c.style.setProperty('--L', L); if (r < r0) c.style.setProperty('--r', r.toFixed(2) + 'px');
-  const cap = Math.max(3, Math.floor(((L - 1) * r - 10) / 16));
+  const cap = Math.max(3, Math.floor((L - 2 + .09) / .69));
   c.querySelectorAll('.dzcd').forEach(d => {
     const ch = d.querySelectorAll('.dzchip'), mo = d.querySelector('.dzmore'); if (!mo) return;
     ch.forEach((x, k) => { x.style.display = k < cap ? '' : 'none'; });
