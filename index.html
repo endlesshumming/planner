@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v36">
+<meta name="build" content="v37">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-FyYDMxXMRARhHr9s1HcoXe5glM/jEFbSwK4cX3wowvA=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-4ZZIMwySG+ql6DGyk7U9CxXlGulI2xlmtcyIiae+Pg0=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1795,11 +1795,12 @@ const wkFit = root => dzFit(root, '.dzwt', lim5);
 function calLines(root) {
   const c = root && root.querySelector('.dz-cal'); if (!c || !webL()) return;
   const wks = c.querySelectorAll('.dzwk'); if (!wks.length) return;
-  const r = parseFloat(getComputedStyle(c).getPropertyValue('--r')) || 22.7;
+  c.style.removeProperty('--r'); c.style.removeProperty('--L');
+  const r0 = parseFloat(getComputedStyle(c).getPropertyValue('--r')) || 22.7;
   const vh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh')) || innerHeight;
   let top = 0; for (let e = wks[0]; e; e = e.offsetParent) top += e.offsetTop;
-  const L = Math.max(4, Math.floor((vh - 42 - top) / (wks.length * r)));
-  c.style.setProperty('--L', L);
+  const av = vh - 42 - top, L = Math.max(4, Math.round(av / (wks.length * r0))), r = Math.min(r0, av / (wks.length * L));
+  c.style.setProperty('--L', L); if (r < r0) c.style.setProperty('--r', r.toFixed(2) + 'px');
   const cap = Math.max(3, Math.floor(((L - 1) * r - 10) / 16));
   c.querySelectorAll('.dzcd').forEach(d => {
     const ch = d.querySelectorAll('.dzchip'), mo = d.querySelector('.dzmore'); if (!mo) return;
