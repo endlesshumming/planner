@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v39">
+<meta name="build" content="v40">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-phtDmrT/zN3oPv+W8gxbEqEJISnyRWLX3y0h5csOTd0=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-/GvD/CiyZS1QvmIdnfg4iBwu8SXPHAR+pN3jZa70Mm0=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1133,8 +1133,8 @@ header h1{display:none}
   #tabs button.on{color:#505052;font-weight:700}
   #tabs button.on svg{color:#3a3a3c}
   #tabs [data-t=home],#tabs .moreb{display:none!important}
-  #tabs [data-t=cal]{order:1}#tabs [data-t=today]{order:2}#tabs [data-t=week]{order:3}#tabs [data-t=habit]{order:4}#tabs [data-t=proj]{order:5}
-  #tabs [data-t=book]{order:6}#tabs [data-t=diary]{order:7}#tabs [data-t=wish]{order:8}#tabs [data-t=photo]{order:9}#tabs [data-t=life]{order:10}
+  #tabs [data-t=cal]{order:1}#tabs [data-t=today]{order:2}#tabs [data-t=week]{order:3}#tabs [data-t=diary]{order:4}#tabs [data-t=habit]{order:5}
+  #tabs [data-t=proj]{order:6}#tabs [data-t=book]{order:7}#tabs [data-t=wish]{order:8}#tabs [data-t=photo]{order:9}#tabs [data-t=life]{order:10}
   /* 설정은 오른쪽 위 작은 톱니 */
   #tabs .gearb{position:fixed;top:30px;right:20px;width:22px;height:22px!important;gap:0;z-index:8}
   #tabs .gearb span{display:none}
@@ -1953,7 +1953,7 @@ function stkPlace(on, kid) {
   const w = Math.min(.9, (ar >= 1 ? base : base * ar) / cw);
   let y;
   if (box && on.startsWith('w:')) y = box.offsetHeight / 2 / cw;
-  else if (box) { const r = box.getBoundingClientRect(), top = Math.max(r.top, 0), bot = Math.min(r.bottom, innerHeight - (isMobile() ? ($('#tabs')?.offsetHeight || 0) : 0)); y = ((top + bot) / 2 - r.top) / cw; }
+  else if (box) { const r = box.getBoundingClientRect(), top = Math.max(r.top, 0), bot = Math.min(r.bottom, innerHeight - (isMobile() ? ($('#tabs')?.offsetHeight || 0) : 0)); y = ((top + bot) / 2 - r.top) / (r.width || cw); }
   else y = .4;
   const j = (D.stickers.filter(s => s.on === on).length % 5) * .03;
   const s = { id: uid(), k: kid, on, x: (on.startsWith('w:') ? .62 : .5) + j, y: y + j * .6, w, r: Math.round((Math.random() - .5) * 10), z: stkGroup(on).reduce((a, b) => Math.max(a, b.z + 1), 0), createdAt: Date.now() };
@@ -1964,7 +1964,7 @@ document.addEventListener('pointerdown', e => {
   const t = e.target, el = t.closest && t.closest('.stk');
   if (!el) { if (stkSel && !(t.closest && t.closest('#stkbar'))) stkSelect(null); return; }
   const s = by(D.stickers, el.dataset.stkId), box = stkBox(el); if (!s || !box) return;
-  const sel = stkSel === s.id, cw = box.clientWidth, r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const sel = stkSel === s.id, cw = box.getBoundingClientRect().width || box.clientWidth, r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   if (stkG && stkG.id === s.id && stkG.mode !== 'rot' && e.pointerType === 'touch' && sel) {
     // 두 번째 손가락: 크기·각도
     stkG.pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); clearTimeout(stkG.lp);
