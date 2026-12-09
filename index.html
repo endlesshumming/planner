@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v44">
+<meta name="build" content="v45">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-OqAp8T2V5W7ehAT0lLERXMCykj4SGQ7wLAFEfjzpWmo=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-K9zJ6RgqE1159c2y13Q1afHJMejcfLyLTrDHYubNFpI=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1183,11 +1183,17 @@ header h1{display:none}
 .wpi.done>span{background:#F7F79E}
 .wpi .wpact{display:none}
 .wpi.lp{z-index:3}
-.wpi.lp>span{opacity:.2}
-.wpi.lp .wpact{display:flex!important;position:absolute;top:50%;transform:translateY(-50%);align-items:center;height:18px!important;min-height:0!important;padding:0 9px!important;margin:0!important;border:0!important;border-radius:9px!important;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:11px;font-weight:500;color:#fff!important;transition:transform .12s;animation:wpin .18s ease-out}
-.wpe{left:4px;background:#3a3a3c!important}.wpd{right:4px;background:#F86868!important}
-.wpi.go-e .wpe,.wpi.go-d .wpd{transform:translateY(-50%) scale(1.18)}
-.wpi.go-e .wpd,.wpi.go-d .wpe{opacity:.35}
+.wpi.lp>span{position:relative;background:#fff;border-radius:3px;transform:scale(1.08);transform-origin:9px 50%;box-shadow:0 4px 14px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.1);animation:wplift .22s cubic-bezier(.34,1.56,.64,1)}
+.wpi.done.lp>span{background:#F7F79E}
+.wpg.lpon .wpi:not(.lp)>span{opacity:.3;transition:opacity .2s}
+@keyframes wplift{0%{transform:scale(1);box-shadow:none}100%{transform:scale(1.08)}}
+#wpbar{position:fixed;z-index:61;height:24px;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 2px;box-sizing:border-box;pointer-events:none}
+#wpbar .wpact{pointer-events:auto;display:flex!important;align-items:center;height:22px!important;min-height:0!important;padding:0 11px!important;margin:0!important;border:0!important;border-radius:11px!important;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:11px;font-weight:600;color:#fff!important;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .12s,opacity .12s;animation:wpup .42s cubic-bezier(.3,1.9,.5,1) both}
+#wpbar .wpd{animation-delay:.04s}
+#wpbar .wpe{background:#3a3a3c!important}#wpbar .wpd{background:#F86868!important}
+#wpbar.go-e .wpe,#wpbar.go-d .wpd{transform:scale(1.2)}
+#wpbar.go-e .wpd,#wpbar.go-d .wpe{opacity:.35}
+@keyframes wpup{0%{opacity:0;transform:translateY(22px) scale(.3)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes wpin{from{opacity:0;transform:translateY(-50%) scale(.6)}}
 .wpmore{padding:0 9px;height:19.3px;line-height:19.3px;text-align:right;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:10px;color:#8e8e93}
 /* 주간 버튼 말풍선 */
@@ -1498,6 +1504,7 @@ let T = 'home', cm = today().slice(0, 7), sel = today(), wcenter = null, wsel = 
 let tokScope = '', mcm = today().slice(0, 7), hcm = today().slice(0, 7), pcm = today().slice(0, 7), rcm = today().slice(0, 7), bview = 'shelf', byear = '전체', rcCovers = true, bdraft = null, bres = [], phBig = false, pvId = null, hwk = null, lastCat = '', tok = null, tokExp = 0, lastDay = today(), UNDO = null, focusKey = null, pick = null;
 const dismissed = k => D.set.dismissed.includes(k);
 function render() {
+  document.getElementById('wpbar')?.remove();
   if (T === 'home' && webL()) T = 'cal';
   const y = scrollY, keep = {};
   document.querySelectorAll('#v [data-keep]').forEach(e => { keep[e.dataset.keep] = e.scrollTop; });
@@ -2947,19 +2954,41 @@ document.addEventListener('pointerup', () => {
 });
 // v42: 주간 일정표 손짓
 let wpG = null, wpQuiet = 0;
-const wpClear = keep => document.querySelectorAll('.wpi.lp').forEach(x => { if (x !== keep) x.classList.remove('lp', 'go-e', 'go-d'); });
+const wpClear = keep => {
+  document.querySelectorAll('.wpi.lp').forEach(x => { if (x !== keep) x.classList.remove('lp'); });
+  if (!keep || !keep.classList.contains('lp')) { document.getElementById('wpbar')?.remove(); document.querySelector('.wpg')?.classList.remove('lpon'); }
+};
+// '똑' 진동: 안드로이드는 vibrate, 아이폰(iOS 18 이상)은 스위치 체크박스를 눌러 나는 햅틱을 빌려요
+let wpHapL = null;
+function haptic() {
+  try { if (navigator.vibrate && navigator.vibrate(12)) return; } catch { }
+  try {
+    if (!wpHapL) { wpHapL = document.createElement('label'); wpHapL.setAttribute('aria-hidden', 'true'); wpHapL.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none'; wpHapL.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(wpHapL); }
+    wpHapL.click();
+  } catch { }
+}
+// 꾹: 일정이 살짝 떠오르고, 그 위로 수정·삭제 버튼이 튀어나와요 (칸 밖으로도 보이게 화면 위에 띄워요)
+function wpLp(it) {
+  it.classList.add('lp'); document.querySelector('.wpg')?.classList.add('lpon'); haptic();
+  document.getElementById('wpbar')?.remove();
+  const z = WZ || 1, r = it.getBoundingClientRect(), id = esc(it.dataset.id), b = document.createElement('div'); b.id = 'wpbar';
+  b.innerHTML = `<button class="wpact wpe" data-a="open" data-id="${id}">수정</button><button class="wpact wpd" data-a="del" data-id="${id}">삭제</button>`;
+  b.style.left = (r.left / z) + 'px'; b.style.width = (r.width / z) + 'px'; b.style.top = (r.top / z - 30) + 'px';
+  document.body.appendChild(b);
+}
+function wpGo(dx) { const b = document.getElementById('wpbar'); if (!b) return; b.classList.toggle('go-e', dx < -30); b.classList.toggle('go-d', dx > 30); }
 document.addEventListener('pointerdown', e => {
   if (e.target.closest && e.target.closest('.wpact')) return;
   const it = e.target.closest && e.target.closest('.wpi'); wpClear(it); if (!it || e.pointerType !== 'mouse' || e.button) return;
   const g = wpG = { it, id: it.dataset.id, x0: e.clientX, y0: e.clientY, lp: it.classList.contains('lp'), moved: false, pid: e.pointerId };
-  if (!g.lp) g.t = setTimeout(() => { if (wpG !== g || g.moved) return; g.lp = true; wpQuiet = Date.now(); it.classList.add('lp'); try { it.setPointerCapture(g.pid); } catch { } try { navigator.vibrate && navigator.vibrate(15); } catch { } }, 1500);
+  if (!g.lp) g.t = setTimeout(() => { if (wpG !== g || g.moved) return; g.lp = true; wpQuiet = Date.now(); wpLp(it); try { it.setPointerCapture(g.pid); } catch { } }, 1500);
   else try { it.setPointerCapture(g.pid); } catch { }
 });
 document.addEventListener('pointermove', e => {
   const g = wpG; if (!g || e.pointerId !== g.pid) return;
   const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
   if (!g.lp) { if (Math.hypot(dx, dy) > 8) { g.moved = true; clearTimeout(g.t); } return; }
-  g.it.classList.toggle('go-e', dx < -30); g.it.classList.toggle('go-d', dx > 30); wpQuiet = Date.now(); e.preventDefault();
+  wpGo(dx); wpQuiet = Date.now(); e.preventDefault();
 }, { passive: false });
 function wpEnd(e) {
   const g = wpG; if (!g || e.pointerId !== g.pid) return; wpG = null; clearTimeout(g.t);
@@ -2967,9 +2996,9 @@ function wpEnd(e) {
   const dx = e.clientX - g.x0;
   if (g.lp) {
     wpQuiet = Date.now();
-    if (dx < -30) { g.it.classList.remove('lp', 'go-e', 'go-d'); A.open({ id: g.id }); }
-    else if (dx > 30) { g.it.classList.remove('lp', 'go-e', 'go-d'); A.del({ id: g.id }); }
-    else g.it.classList.remove('go-e', 'go-d');
+    if (dx < -30) { wpClear(null); A.open({ id: g.id }); }
+    else if (dx > 30) { wpClear(null); A.del({ id: g.id }); }
+    else wpGo(0);
     return;
   }
   if (!g.moved) { wpQuiet = Date.now(); A.tog({ id: g.id }); }
@@ -2983,27 +3012,28 @@ document.addEventListener('touchstart', e => {
   const it = t.closest && t.closest('.wpi'); if (!it) return;
   e.preventDefault(); wpClear(it);
   const p = e.touches[0], g = wtG = { it, id: it.dataset.id, x0: p.clientX, y0: p.clientY, lp: it.classList.contains('lp'), moved: false };
-  if (!g.lp) g.t = setTimeout(() => { if (wtG !== g || g.moved) return; g.lp = true; wpQuiet = Date.now(); it.classList.add('lp'); try { navigator.vibrate && navigator.vibrate(15); } catch { } }, 1500);
+  if (!g.lp) g.t = setTimeout(() => { if (wtG !== g || g.moved) return; g.lp = true; wpQuiet = Date.now(); wpLp(it); }, 1500);
 }, { passive: false });
 document.addEventListener('touchmove', e => {
   const g = wtG; if (!g) return; const p = e.touches[0], dx = p.clientX - g.x0, dy = p.clientY - g.y0;
   if (!g.lp) { if (Math.hypot(dx, dy) > 10) { g.moved = true; clearTimeout(g.t); } return; }
-  e.preventDefault(); wpQuiet = Date.now(); g.it.classList.toggle('go-e', dx < -30); g.it.classList.toggle('go-d', dx > 30);
+  e.preventDefault(); wpQuiet = Date.now(); wpGo(dx);
 }, { passive: false });
 document.addEventListener('touchend', e => {
   const g = wtG; if (!g) return; wtG = null; clearTimeout(g.t); e.preventDefault();
   const p = e.changedTouches[0], dx = p.clientX - g.x0;
   if (g.lp) {
     wpQuiet = Date.now();
-    if (dx < -30) { g.it.classList.remove('lp', 'go-e', 'go-d'); A.open({ id: g.id }); }
-    else if (dx > 30) { g.it.classList.remove('lp', 'go-e', 'go-d'); A.del({ id: g.id }); }
-    else g.it.classList.remove('go-e', 'go-d');
+    if (dx < -30) { wpClear(null); A.open({ id: g.id }); }
+    else if (dx > 30) { wpClear(null); A.del({ id: g.id }); }
+    else wpGo(0);
     return;
   }
   if (!g.moved) { wpQuiet = Date.now(); A.tog({ id: g.id }); }
 }, { passive: false });
-document.addEventListener('touchcancel', () => { const g = wtG; if (!g) return; wtG = null; clearTimeout(g.t); if (g.lp) g.it.classList.remove('go-e', 'go-d'); });
+document.addEventListener('touchcancel', () => { const g = wtG; if (!g) return; wtG = null; clearTimeout(g.t); if (g.lp) wpGo(0); });
 // 일정 글자를 누른 click은 칸의 '일정 더하기'로 가지 않게
+window.addEventListener('click', e => { if (e.target.closest && e.target.closest('#wpbar')) setTimeout(() => wpClear(null), 0); }, true);
 window.addEventListener('click', e => { const t = e.target; if (t.closest && t.closest('.wpi') && !t.closest('.wpact')) { e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.wpi')) e.preventDefault(); });
 // 주간 버튼 → 뾰롱 말풍선 (일정 / 기록)
