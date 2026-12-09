@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v47">
+<meta name="build" content="v48">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-0h+vPkNtfoshksQGR5iKS8hQGuU8qgjD139ay3Fht+w=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-JQ+V+5/zyLJXsZga0RT61Lcm9dl9r2rqH9Ag782lBuA=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2728,23 +2728,21 @@ function openItem(id, pre = {}) {
   m.innerHTML = `<form method="dialog" class="itemf"${gev ? ' data-g="1"' : ''}><div class="row"><input name="title" class="ttl" required value="${esc(x.title)}" placeholder="제목" aria-label="제목"${ro ? ' readonly' : ''}><label class="ck"><input type="checkbox" name="done"${x.done ? ' checked' : ''}>완료</label></div>
 <div class="g3"><label>날짜<input type="date" name="date" value="${esc(x.date)}"${dis}></label><div class="lbl">시작${TP('name="time"', x.time, { lab: '시작', dis: ro })}</div><div class="lbl">끝${TP('name="end"', x.end, { lab: '끝', dis: ro })}</div></div>
 <label>분류</label><div class="cats">${catChips(x.cat, dis)}</div>
-<div class="g2"><label>프로젝트${projSelect(x.projectId).replace('<select', `<select${dis}`)}</label><label>중요도<select name="pri"${dis}>${[['', '없음'], ['A', 'A · 꼭'], ['B', 'B · 해야 함'], ['C', 'C · 하면 좋음']].map(([a, b]) => `<option value="${a}"${(x.pri || '') === a ? ' selected' : ''}>${b}</option>`).join('')}</select></label></div>
 <label>알림<select name="remind">${remindOpts(!!x.time, rem)}</select></label>
-<label>메모<textarea name="memo" rows="6" placeholder="장소, 준비물, 링크, 떠오른 생각 …">${esc(x.memo)}</textarea></label>
-${gev ? `<p class="mu gnote">${x.gro ? '구글 캘린더 일정이에요. 다른 사람이 만든 일정이라 구글에는 반영되지 않고, 플래너에서만 바뀌어요.' : '구글 캘린더 일정이에요. 제목 · 날짜 · 시간 · 분류 색 · 알림을 고치면 구글 캘린더에도 반영돼요. 메모와 완료는 플래너에만 남아요.'}</p>` : ''}
+${gev ? `<p class="mu gnote">${x.gro ? '구글 캘린더 일정이에요. 다른 사람이 만든 일정이라 구글에는 반영되지 않고, 플래너에서만 바뀌어요.' : '구글 캘린더 일정이에요. 제목 · 날짜 · 시간 · 분류 색 · 알림을 고치면 구글 캘린더에도 반영돼요. 완료는 플래너에만 남아요.'}</p>` : ''}
 <div class="row end">${nw ? '' : `<button type="button" class="dg" data-a="${gev ? 'dzDel' : 'del'}" data-id="${esc(x.id)}">${TRASH} 삭제</button>`}<span class="grow"></span><button value="no" formnovalidate>닫기</button><button value="ok" class="pri">저장</button></div></form>`;
   m.onclose = () => {
     if (m.returnValue !== 'ok') return;
     const f = m.querySelector('form'), fd = new FormData(f), g0 = x.g ? gSnap(x) : null;
     if (!ro) {
       x.title = String(fd.get('title') || '').trim(); x.date = fd.get('date') || ''; x.time = fd.get('time') || ''; x.end = fd.get('end') || '';
-      x.cat = fd.get('cat') || ''; x.pri = fd.get('pri') || '';
-      const pid = fd.get('projectId') || ''; if (pid !== x.projectId) { x.projectId = pid; x.order = pid ? nextOrder(pid) : 0; }
+      x.cat = fd.get('cat') || ''; if (fd.has('pri')) x.pri = fd.get('pri') || '';
+      if (fd.has('projectId')) { const pid = fd.get('projectId') || ''; if (pid !== x.projectId) { x.projectId = pid; x.order = pid ? nextOrder(pid) : 0; } }
       if (x.end && !x.time) x.end = '';
     }
     x.remind = fd.get('remind') || 'none';
     if (!x.time && !['none', 'eve'].includes(x.remind)) x.remind = 'eve';
-    x.memo = fd.get('memo') || '';
+    if (fd.has('memo')) x.memo = fd.get('memo') || '';
     const dn = f.elements.namedItem('done').checked; if (x.done !== dn) setDone(x, dn);
     x.updatedAt = Date.now();
     if (nw) { x.createdAt = Date.now(); D.items.push(x); }
