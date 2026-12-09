@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v48">
+<meta name="build" content="v49">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-JQ+V+5/zyLJXsZga0RT61Lcm9dl9r2rqH9Ag782lBuA=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-jFldHzXW8hhQ8+pQB8+ZTOSALwPQXrSwuw1rBAmoKJ0=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1209,6 +1209,21 @@ header h1{display:none}
 #wkpop .wkpi svg{width:20px;height:20px}
 #wkpop .wkpi span{font-size:9px;font-weight:700}
 @media(min-width:900px){#wkpop .wkpi svg{position:absolute;left:50%;top:-2px;margin-left:-10px}#wkpop .wkpi span{position:absolute;left:0;right:0;bottom:12.3px;font-size:8px;text-align:center}}
+/* v49: 일정 고치기 창 — 새 일정 창과 같은 줄·글자 디자인 */
+.dzm .dzdate{font-weight:400!important;font-size:16px;-webkit-appearance:none;appearance:none;min-height:30px;text-align:left;color:var(--ink)}
+.dzm .dzdate::-webkit-date-and-time-value{text-align:left}
+.dzm .dzselw{position:relative;display:inline-flex;align-items:center}
+.dzm .dzsel{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0 16px 0 0!important;margin:0;font-family:inherit;font-size:16px;font-weight:400;color:var(--ink);-webkit-appearance:none;appearance:none;cursor:pointer;width:auto;min-height:30px}
+.dzm .dzselw::after{content:"";position:absolute;right:2px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.2px solid var(--g2);border-bottom:1.2px solid var(--g2);transform:rotate(45deg);pointer-events:none}
+.dzm .dzck{display:inline-flex!important;align-items:center;gap:8px;margin:0!important;padding:0!important;font-size:15px;color:var(--g1);cursor:pointer}
+.dzm .dzck input{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin:0;border:1.2px solid #c7c7cc;border-radius:2px;background:#fff;position:relative;cursor:pointer}
+.dzm .dzck input:checked{background:var(--tl);border-color:var(--tl)}
+.dzm .dzck input:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:10px;border-right:1.8px solid #fff;border-bottom:1.8px solid #fff;transform:rotate(45deg)}
+.dzm .dzta{font-weight:400;font-size:15px;line-height:1.5;padding:6px 0;resize:none;min-height:70px;font-family:inherit}
+.dzm .dzocc{font-size:14px;color:var(--g1)}
+.dzm .dzdel{color:#e5484d}
+.dzm .dzqf .dzu+.dzu{margin-left:14px}
+.dzm .gnote{margin:10px 0 0;font-size:12px}
 </style>
 </head>
 <body>
@@ -2725,12 +2740,17 @@ function openItem(id, pre = {}) {
   if (!x) return;
   const ro = false, dis = '', m = $('#m'), gev = !!(x.g || x.ad);
   const rem = x.remind || (x.time ? D.set.defRemind : 'none');
-  m.innerHTML = `<form method="dialog" class="itemf"${gev ? ' data-g="1"' : ''}><div class="row"><input name="title" class="ttl" required value="${esc(x.title)}" placeholder="제목" aria-label="제목"${ro ? ' readonly' : ''}><label class="ck"><input type="checkbox" name="done"${x.done ? ' checked' : ''}>완료</label></div>
-<div class="g3"><label>날짜<input type="date" name="date" value="${esc(x.date)}"${dis}></label><div class="lbl">시작${TP('name="time"', x.time, { lab: '시작', dis: ro })}</div><div class="lbl">끝${TP('name="end"', x.end, { lab: '끝', dis: ro })}</div></div>
-<label>분류</label><div class="cats">${catChips(x.cat, dis)}</div>
-<label>알림<select name="remind">${remindOpts(!!x.time, rem)}</select></label>
-${gev ? `<p class="mu gnote">${x.gro ? '구글 캘린더 일정이에요. 다른 사람이 만든 일정이라 구글에는 반영되지 않고, 플래너에서만 바뀌어요.' : '구글 캘린더 일정이에요. 제목 · 날짜 · 시간 · 분류 색 · 알림을 고치면 구글 캘린더에도 반영돼요. 완료는 플래너에만 남아요.'}</p>` : ''}
-<div class="row end">${nw ? '' : `<button type="button" class="dg" data-a="${gev ? 'dzDel' : 'del'}" data-id="${esc(x.id)}">${TRASH} 삭제</button>`}<span class="grow"></span><button value="no" formnovalidate>닫기</button><button value="ok" class="pri">저장</button></div></form>`;
+  const cv = x.cat || '';
+  m.innerHTML = `<form method="dialog" class="dzq itemf"${gev ? ' data-g="1"' : ''}><div class="dzqh"><span class="dzqd">${esc(kd(x.date || today()))}</span><b>${nw ? '새 일정' : '일정'}</b></div><div class="dzs">`
+    + dzRow('할 일', `<input name="title" class="dzin" required value="${esc(x.title)}" placeholder="할 일 이름" aria-label="할 일 이름" autocomplete="off">`)
+    + dzRow('날짜', `<input type="date" name="date" class="dzin dzdate" value="${esc(x.date)}" aria-label="날짜">`)
+    + dzRow('시간', `<span class="dzqt">${TP('name="time"', x.time, { lab: '시작', cls: 'dztp' })}<span class="dzdash">-</span>${TP('name="end"', x.end, { lab: '끝', cls: 'dztp' })}</span>`)
+    + dzRow('분류', `<div class="dzcats">${D.cats.map(c => `<label class="dzcat" style="--f:${catFill(c)}"><input type="radio" name="cat" value="${esc(c.id)}"${c.id === cv ? ' checked' : ''}><span>${esc(c.name)}</span></label>`).join('')}<label class="dzcat" style="--f:#f2f2f4"><input type="radio" name="cat" value=""${cv ? '' : ' checked'}><span>없음</span></label></div>`, 'tall')
+    + dzRow('알림', `<span class="dzselw"><select name="remind" class="dzsel" aria-label="알림">${remindOpts(!!x.time, rem)}</select></span>`)
+    + dzRow('완료', `<label class="dzck"><input type="checkbox" name="done"${x.done ? ' checked' : ''}><span>${x.done ? '했어요' : '아직'}</span></label>`)
+    + `</div>${gev ? `<p class="mu gnote">${x.gro ? '구글 캘린더 일정이에요. 다른 사람이 만든 일정이라 구글에는 반영되지 않고, 플래너에서만 바뀌어요.' : '구글 캘린더 일정이에요. 제목 · 날짜 · 시간 · 분류 색 · 알림을 고치면 구글 캘린더에도 반영돼요. 완료는 플래너에만 남아요.'}</p>` : ''}`
+    + `<div class="dzqf">${nw ? '' : `<button type="button" class="dzu dzdel" data-a="${gev ? 'dzDel' : 'del'}" data-id="${esc(x.id)}">삭제</button>`}<span class="grow"></span><button value="no" class="dzlink" formnovalidate>취소</button><button value="ok" class="dzsave">저장</button></div></form>`;
+  m.querySelector('.dzck input').addEventListener('change', e => { e.target.nextElementSibling.textContent = e.target.checked ? '했어요' : '아직'; });
   m.onclose = () => {
     if (m.returnValue !== 'ok') return;
     const f = m.querySelector('form'), fd = new FormData(f), g0 = x.g ? gSnap(x) : null;
@@ -2750,16 +2770,18 @@ ${gev ? `<p class="mu gnote">${x.gro ? '구글 캘린더 일정이에요. 다른
     if (g0 && (gChanged(x, g0) || (x.projectId || '') !== g0.projectId || (x.pri || '') !== g0.pri)) gAdopt(x, g0);
     save(); autoSync(x);
   };
-  m.returnValue = ''; m.showModal();
+  dzShow(m);
   if (nw) m.querySelector('input[name=title]').focus();
 }
 function openOcc(id) {
   const o = getItem(id); if (!o) return;
   const r = by(D.rules, o.rule), m = $('#m');
-  m.innerHTML = `<form method="dialog"><div class="row"><span class="cbar" style="--c:${colorOf(o)};width:12px;height:12px"></span><div class="grow"><h3 style="margin:0">${esc(o.title)}</h3><small>고정 일정 · ${esc(ruleSum(r))}</small></div><label class="ck"><input type="checkbox" name="done"${o.done ? ' checked' : ''}>완료</label></div>
-<p class="mu">${esc(kd(o.date))} ${o.time ? esc(timeTxt(o)) : ''}</p>
-<label>이 날 메모<textarea name="memo" rows="5" placeholder="오늘만의 메모">${esc(D.ruleLog[r.id]?.[o.date]?.memo ?? '')}</textarea></label>
-<div class="row end"><button type="button" data-a="del" data-id="${esc(o.id)}">이 날만 빼기</button><button type="button" data-a="editRule" data-id="${esc(r.id)}">고정 일정 고치기</button><span class="grow"></span><button value="no" formnovalidate>닫기</button><button value="ok" class="pri">저장</button></div></form>`;
+  m.innerHTML = `<form method="dialog" class="dzq"><div class="dzqh"><span class="dzqd">${esc(kd(o.date))}</span><b>${esc(o.title)}</b></div><div class="dzs">`
+    + dzRow('고정', `<span class="dzocc">${esc(ruleSum(r))}${o.time ? ' · ' + esc(timeTxt(o)) : ''}</span>`)
+    + dzRow('메모', `<textarea name="memo" class="dzin dzta" rows="3" placeholder="오늘만의 메모">${esc(D.ruleLog[r.id]?.[o.date]?.memo ?? '')}</textarea>`, 'tall')
+    + dzRow('완료', `<label class="dzck"><input type="checkbox" name="done"${o.done ? ' checked' : ''}><span>${o.done ? '했어요' : '아직'}</span></label>`)
+    + `</div><div class="dzqf"><button type="button" class="dzu dzdel" data-a="del" data-id="${esc(o.id)}">이 날만 빼기</button><button type="button" class="dzu" data-a="editRule" data-id="${esc(r.id)}">고정 일정 고치기</button><span class="grow"></span><button value="no" class="dzlink" formnovalidate>취소</button><button value="ok" class="dzsave">저장</button></div></form>`;
+  m.querySelector('.dzck input').addEventListener('change', e => { e.target.nextElementSibling.textContent = e.target.checked ? '했어요' : '아직'; });
   m.onclose = () => {
     if (m.returnValue !== 'ok') return;
     const f = m.querySelector('form'), lg = ruleLogOf(r.id, o.date), memo = f.elements.namedItem('memo').value;
@@ -2767,7 +2789,7 @@ function openOcc(id) {
     if (f.elements.namedItem('done').checked) lg.done = true; else delete lg.done;
     cleanLog(r.id, o.date); save();
   };
-  m.returnValue = ''; m.showModal();
+  dzShow(m);
 }
 function openRule(id, pre = {}) {
   const nw = !id, r = nw ? { id: uid(), title: '', onCal: true, days: [1, 2, 3, 4, 5], time: '09:00', end: '10:00', anchor: '', dur: 10, cat: '', memo: '', start: today(), until: '', active: true, remind: D.set.defRemind, ...pre } : by(D.rules, id);
