@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v41">
+<meta name="build" content="v42">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-/GvD/CiyZS1QvmIdnfg4iBwu8SXPHAR+pN3jZa70Mm0=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-buwoPamqonIRFGHYSPyjmV7/Sh/852p9Z7a+86PIVz4=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -976,12 +976,12 @@ dialog.dzm .dzv:focus-within{border-bottom-color:var(--tl)}
   .dz-today .dzlist{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:3px 0 12px;scrollbar-width:none}
 }
 /* ---------- 주간 ---------- */
-.dzh-week{--pt:22px;position:sticky;top:var(--hdrh,0px);z-index:5;margin-top:calc(-1 * var(--pt));padding-top:var(--pt);height:calc(var(--hh) + var(--pt));box-sizing:border-box;background:linear-gradient(var(--gl),var(--gl)) no-repeat 27px 100%/calc(100% - 27px) 1px,#fff}
+.dzh-week{--pt:22px;position:sticky;top:var(--hdrh,0px);z-index:5;margin-top:calc(-1 * var(--pt));padding-top:var(--pt);height:calc(var(--hh) + var(--pt));box-sizing:border-box;background:linear-gradient(var(--gl),var(--gl)) no-repeat 0 100%/100% 1px,#fff}
 .dzwk11{font-family:"Helvetica Neue","HelveticaNeue-Light","Helvetica Neue Light",HN,Helvetica,Arial,sans-serif!important;font-weight:300!important;font-style:normal;font-size:60px;line-height:1;letter-spacing:-.02em;color:#000;margin:-15px 0 0 2px}
 .dzminiw{cursor:default}
 .dzminiw button{font:inherit;color:inherit;letter-spacing:inherit;padding:0!important;margin:0;background:none;border:0;border-radius:0!important;line-height:inherit;text-align:center;cursor:pointer;min-height:0!important;min-width:0!important;height:auto}
 .dzminiw .hl{background:linear-gradient(#d9f9f6,#d9f9f6) center/100% 14px no-repeat!important}
-.dzwr{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);min-height:68px;box-sizing:border-box;padding:7px 0;align-items:center;background:linear-gradient(var(--gl),var(--gl)) no-repeat 27px 100%/calc(100% - 27px) 1px}
+.dzwr{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);min-height:68px;box-sizing:border-box;padding:7px 0;align-items:center;background:linear-gradient(var(--gl),var(--gl)) no-repeat 0 100%/100% 1px}
 .dzwd{align-self:center;display:flex!important;flex-direction:column;align-items:flex-start;padding:0 0 0 4px!important;margin:0!important;min-height:0!important;background:none!important;font-family:HN,"Helvetica Neue LT Std","Helvetica Neue",Helvetica,SDG,"Apple SD Gothic Neo",sans-serif!important;font-size:12.5px!important;line-height:15px!important;color:#000;letter-spacing:0;cursor:pointer;text-align:left!important}
 .dzwd b{font-weight:400;line-height:15px}
 .dzwd span{font-weight:400;line-height:15px}
@@ -1064,7 +1064,8 @@ dialog.dzm .dzv:focus-within{border-bottom-color:var(--tl)}
 .dystkb{flex:none;font-size:12.5px!important}
 .dypaper{position:relative;z-index:0;container-type:inline-size;overflow-x:clip;background-color:var(--pf);min-height:max(360px,calc(100dvh - 300px));margin:0 -2px}
 .dy-line{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--pl) 27px 28px)}
-.dy-grid{background-image:linear-gradient(to bottom,var(--pl) 1px,transparent 1px),linear-gradient(to right,var(--pl) 1px,transparent 1px);background-size:14px 14px}
+.dy-grid{background-image:none}
+.dy-grid::before{content:"";position:absolute;left:0;right:0;top:27px;bottom:6px;z-index:-1;pointer-events:none;border:1px solid var(--pl);background-image:linear-gradient(to bottom,var(--pl) 1px,transparent 1px),linear-gradient(to right,var(--pl) 1px,transparent 1px);background-size:13.5px 13.5px;background-position:-1px -1px}
 .dytext{display:block;width:100%;min-height:inherit;box-sizing:border-box;border:0!important;border-radius:0!important;background:transparent!important;resize:none!important;outline:none;overflow:hidden;padding:28px 18px 56px!important;margin:0;font-family:Orbit,"Helvetica Neue",SDG,"Apple SD Gothic Neo",sans-serif!important;font-size:16px!important;line-height:28px!important;color:#2c2c2e;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}
 .dytext::placeholder{color:#b8b8be}
 @media(min-width:681px){.dypaper{min-height:70vh}}
@@ -1166,6 +1167,39 @@ header h1{display:none}
   .dz-cal .dzchip{height:calc(var(--r) * .6);line-height:calc(var(--r) * .6);padding:0 5.7px;box-sizing:border-box;mix-blend-mode:normal;opacity:1}
   .dz-cal .dzmore{position:absolute;right:10.5%;top:calc(var(--r) * (var(--L, 4) - 2) + var(--r) / 2 - 1px);transform:translateY(-50%);margin:0}
 }
+/* v42: 주간 일정표 */
+.dz-wp .dzh-week{background:#fff}
+.wpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1fr);height:588px;border:1px solid #e3e3e3;margin:0 1px;box-sizing:border-box;background:#fff}
+.wpc{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;border-right:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3}
+.wpc:nth-child(3n){border-right:0}.wpc:nth-child(n+4){border-bottom:0}
+.wph{flex:none;display:flex!important;align-items:center;justify-content:center;gap:0;width:100%;height:24px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;border-bottom:1px solid #e3e3e3!important;background:none!important;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:13px;font-weight:400;color:#000;white-space:pre;cursor:pointer}
+.wph b{font-family:HN,"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400}
+.wph.sun{color:#F86868}
+.wpse .wph.sun{border-top:1px solid #e3e3e3!important}
+.wpb{flex:1;min-height:0;overflow:hidden;padding-top:10px;cursor:pointer}
+.wpi{position:relative;height:19.3px;display:flex;align-items:center;padding:0 9px;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:12px;color:#000;white-space:nowrap;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y;cursor:pointer}
+.wpi>span{display:inline-block;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;line-height:14px;padding-right:8px}
+.wpi.done>span{background:#F7F79E}
+.wpi .wpact{display:none}
+.wpi.lp{z-index:3}
+.wpi.lp>span{opacity:.2}
+.wpi.lp .wpact{display:flex!important;position:absolute;top:50%;transform:translateY(-50%);align-items:center;height:18px!important;min-height:0!important;padding:0 9px!important;margin:0!important;border:0!important;border-radius:9px!important;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:11px;font-weight:500;color:#fff!important;transition:transform .12s;animation:wpin .18s ease-out}
+.wpe{left:4px;background:#3a3a3c!important}.wpd{right:4px;background:#F86868!important}
+.wpi.go-e .wpe,.wpi.go-d .wpd{transform:translateY(-50%) scale(1.18)}
+.wpi.go-e .wpd,.wpi.go-d .wpe{opacity:.35}
+@keyframes wpin{from{opacity:0;transform:translateY(-50%) scale(.6)}}
+.wpmore{padding:0 9px;height:19.3px;line-height:19.3px;text-align:right;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:10px;color:#8e8e93}
+/* 주간 버튼 말풍선 */
+#wkpop{position:fixed;z-index:60;display:flex;flex-direction:column;align-items:stretch;padding-top:8px;background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.08);transform-origin:50% 100%;animation:wkpop .32s cubic-bezier(.34,1.56,.64,1)}
+#wkpop.out{animation:wkpopo .16s ease-in forwards}
+@keyframes wkpop{0%{opacity:0;transform:scale(.35,.2)}60%{opacity:1}100%{transform:scale(1)}}
+@keyframes wkpopo{to{opacity:0;transform:scale(.5,.3)}}
+#wkpop button{display:flex!important;align-items:center;justify-content:center;height:41px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:10px;font-weight:400;color:#1d1d1d;cursor:pointer}
+#wkpop button.on{font-weight:700}
+#wkpop .wkpi{position:relative;height:var(--bh,44px)!important;flex-direction:column;gap:3px;color:#000}
+#wkpop .wkpi svg{width:20px;height:20px}
+#wkpop .wkpi span{font-size:9px;font-weight:700}
+@media(min-width:900px){#wkpop .wkpi svg{position:absolute;left:50%;top:-2px;margin-left:-10px}#wkpop .wkpi span{position:absolute;left:0;right:0;bottom:12.3px;font-size:8px;text-align:center}}
 </style>
 </head>
 <body>
@@ -1174,7 +1208,7 @@ header h1{display:none}
 <header>
   <h1>Planner</h1>
   <nav id="tabs" aria-label="화면 바꾸기">
-    <button class="mt" data-a="tab" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg><span>홈</span></button><button class="mt" data-a="tab" data-t="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>달력</span></button><button class="mt" data-a="tab" data-t="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></svg><span>오늘</span></button><button class="mt" data-a="tab" data-t="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M9.2 9.5v11M14.8 9.5v11"/></svg><span>주간</span></button><button class="mt" data-a="tab" data-t="diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 3.5v17M11.5 8.5h4.5M11.5 12h4.5"/></svg><span>일기</span></button><button class="" data-a="tab" data-t="habit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.3"/></svg><span>습관</span></button><button class="" data-a="tab" data-t="proj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span>프로젝트</span></button><button class="" data-a="tab" data-t="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h3.5v15H5zM8.5 4.5H12v15H8.5zM13.2 5.3l3.3-.9 3.6 13.9-3.3.9z"/><path d="M3.5 19.5h17"/></svg><span>독서기록</span></button><button class="" data-a="tab" data-t="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4"/></svg><span>사진</span></button><button class="" data-a="tab" data-t="wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2l2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 16l-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z"/></svg><span>위시리스트</span></button><button class="" data-a="tab" data-t="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4M5.5 4.5h11.5l-2.2 4 2.2 4H5.5"/></svg><span>인생 목표</span></button><button class="gearb" data-a="tab" data-t="set" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>설정</span></button><button class="moreb" data-a="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>더보기</span></button>
+    <button class="mt" data-a="tab" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg><span>홈</span></button><button class="mt" data-a="tab" data-t="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>달력</span></button><button class="mt" data-a="tab" data-t="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></svg><span>오늘</span></button><button class="mt" data-a="wkPop" data-t="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M9.2 9.5v11M14.8 9.5v11"/></svg><span>주간</span></button><button class="mt" data-a="tab" data-t="diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 3.5v17M11.5 8.5h4.5M11.5 12h4.5"/></svg><span>일기</span></button><button class="" data-a="tab" data-t="habit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.3"/></svg><span>습관</span></button><button class="" data-a="tab" data-t="proj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span>프로젝트</span></button><button class="" data-a="tab" data-t="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h3.5v15H5zM8.5 4.5H12v15H8.5zM13.2 5.3l3.3-.9 3.6 13.9-3.3.9z"/><path d="M3.5 19.5h17"/></svg><span>독서기록</span></button><button class="" data-a="tab" data-t="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4"/></svg><span>사진</span></button><button class="" data-a="tab" data-t="wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2l2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 16l-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z"/></svg><span>위시리스트</span></button><button class="" data-a="tab" data-t="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4M5.5 4.5h11.5l-2.2 4 2.2 4H5.5"/></svg><span>인생 목표</span></button><button class="gearb" data-a="tab" data-t="set" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>설정</span></button><button class="moreb" data-a="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>더보기</span></button>
   </nav>
   <button id="syncb" class="syncb login" data-a="driveSync" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.7 4.7 0 0 0 7 18.5z"/></svg><span></span></button>
 </header>
@@ -1788,11 +1822,33 @@ function dzMiniWeek(t, w) {
   for (let d = 1; d <= n; d++) { const s = `${t.slice(0, 7)}-${p2(d)}`; c += `<button class="${s >= w && s <= we ? 'hl' : ''}${s === T0 ? ' b' : ''}" data-a="wkJump" data-d="${s}" aria-label="${esc(kd(s))} 주 보기">${d}</button>`; }
   return `<div class="dzmini dzminiw">${c}</div>`;
 }
-const wkHead = w => { const th = addD(w, 3); return `<div class="dzhl"><div class="dzwk11">${+th.slice(5, 7)}</div><button class="dzu dzstkb" data-a="stkWk">스티커</button></div><div class="dzmc">${dzMiniWeek(th, w)}</div>`; };
+const wkHead = (w, plan) => { const th = addD(w, 3); return `<div class="dzhl"><div class="dzwk11">${+th.slice(5, 7)}</div>${plan ? '' : '<button class="dzu dzstkb" data-a="stkWk">스티커</button>'}</div><div class="dzmc">${dzMiniWeek(th, w)}</div>`; };
+// v42: 주간 보기 — 'rec' 세 줄 일기, 'plan' 한 주 일정표
+let WKM = (() => { try { return localStorage.getItem('wkMode') === 'plan' ? 'plan' : 'rec'; } catch { return 'rec'; } })();
+const wpItem = i => `<div class="wpi${i.done ? ' done' : ''}" data-id="${esc(i.id)}"><span>${esc(i.title)}</span><button class="wpact wpe" data-a="open" data-id="${esc(i.id)}">수정</button><button class="wpact wpd" data-a="del" data-id="${esc(i.id)}">삭제</button></div>`;
+const wpDay = d => `<button class="wph${wd(d) === 0 ? ' sun' : ''}" data-a="dayGo" data-d="${d}" aria-label="${esc(kd(d))} 오늘 화면 열기"><b>${+d.slice(8)}</b> ${DOW[wd(d)]}</button><div class="wpb" data-a="newItem" data-d="${d}" aria-label="${esc(kd(d))} 일정 더하기">${wkItems(d).map(wpItem).join('')}</div>`;
+function vWeekPlan() {
+  const w = wkFocusW, ds = [0, 1, 2, 3, 4, 5, 6].map(k => addD(w, k));
+  return `<div class="dz dz-week dz-wp"><div class="dzh dzh-week">${wkHead(w, true)}</div><div class="wpg">`
+    + ds.slice(0, 5).map(d => `<div class="wpc">${wpDay(d)}</div>`).join('')
+    + `<div class="wpc wpse">${wpDay(ds[5])}${wpDay(ds[6])}</div></div></div>`;
+}
+function wpFit() {
+  const g = document.querySelector('.wpg'); if (!g) return; const z = WZ || 1;
+  const vh = webL() ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh')) || innerHeight) : innerHeight;
+  const top = g.getBoundingClientRect().top / z, tb = isMobile() ? ($('#tabs')?.offsetHeight || 0) : 35;
+  g.style.height = Math.max(420, Math.floor(vh - top - tb - 21)) + 'px';
+  g.querySelectorAll('.wpb').forEach(b => {
+    const its = [...b.querySelectorAll('.wpi')], cap = Math.floor((b.clientHeight - 10) / 19.3); b.querySelector('.wpmore')?.remove();
+    its.forEach((x, k) => { x.style.display = ''; });
+    if (its.length > cap && cap > 0) { its.forEach((x, k) => { if (k >= cap - 1) x.style.display = 'none'; }); b.insertAdjacentHTML('beforeend', `<div class="wpmore">+${its.length - cap + 1}개</div>`); }
+  });
+}
 // 그 주로 옮겨요 (목록 범위 밖이면 그 주 앞뒤 6주로 다시 만들어요)
 function wkGo(w) { wkFocusW = w; wcenter = addD(w, 3); wkPend = w; if (!wkFrom || w < addD(wkFrom, 14) || w > addD(wkTo, -20)) { wkFrom = addD(w, -42); wkTo = addD(w, 48); } }
 function vWeek() {
   if (!wkFocusW) wkGo(mon(wcenter || today()));
+  if (WKM === 'plan') return vWeekPlan();
   return `<div class="dz dz-week"><div class="dzh dzh-week">${wkHead(wkFocusW)}</div><div class="dzwlist">${wkRows(wkFrom, wkTo)}</div></div>`;
 }
 // 그 주 월요일이 위에서 두 번째 줄에 오게 (앞 주 일요일이 맨 위)
@@ -1820,6 +1876,7 @@ function calLines(root) {
 }
 const calFit = root => { calLines(root); dzFit(root, '.dzchip', lim3); };
 function wkAfter() {
+  if (WKM === 'plan') { wkPend = null; wpFit(); return; }
   wkFit($('#v')); if (wkPend) { const w = wkPend; wkPend = null; requestAnimationFrame(() => { wkScrollTo(w); wkOnScroll(); }); } }
 function wkOnScroll() {
   const list = document.querySelector('.dzwlist'), h = document.querySelector('.dzh-week'); if (!list || !h) return;
@@ -2887,13 +2944,50 @@ document.addEventListener('pointerup', () => {
   if (d.moved) { const [a, b] = slotsRange(d.a, d.b); finishPick(d.grid, a, b); }
   else tapPick(d.grid, d.a);
 });
+// v42: 주간 일정표 손짓
+let wpG = null, wpQuiet = 0;
+const wpClear = keep => document.querySelectorAll('.wpi.lp').forEach(x => { if (x !== keep) x.classList.remove('lp', 'go-e', 'go-d'); });
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest && e.target.closest('.wpact')) return;
+  const it = e.target.closest && e.target.closest('.wpi'); wpClear(it); if (!it || (e.button && e.pointerType === 'mouse')) return;
+  const g = wpG = { it, id: it.dataset.id, x0: e.clientX, y0: e.clientY, lp: it.classList.contains('lp'), moved: false, pid: e.pointerId };
+  if (!g.lp) g.t = setTimeout(() => { if (wpG !== g || g.moved) return; g.lp = true; wpQuiet = Date.now(); it.classList.add('lp'); try { it.setPointerCapture(g.pid); } catch { } try { navigator.vibrate && navigator.vibrate(15); } catch { } }, 2000);
+  else try { it.setPointerCapture(g.pid); } catch { }
+});
+document.addEventListener('pointermove', e => {
+  const g = wpG; if (!g || e.pointerId !== g.pid) return;
+  const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+  if (!g.lp) { if (Math.hypot(dx, dy) > 8) { g.moved = true; clearTimeout(g.t); } return; }
+  g.it.classList.toggle('go-e', dx < -30); g.it.classList.toggle('go-d', dx > 30); wpQuiet = Date.now(); e.preventDefault();
+}, { passive: false });
+function wpEnd(e) {
+  const g = wpG; if (!g || e.pointerId !== g.pid) return; wpG = null; clearTimeout(g.t);
+  if (e.type === 'pointercancel') return;
+  const dx = e.clientX - g.x0;
+  if (g.lp) {
+    wpQuiet = Date.now();
+    if (dx < -30) { g.it.classList.remove('lp', 'go-e', 'go-d'); A.open({ id: g.id }); }
+    else if (dx > 30) { g.it.classList.remove('lp', 'go-e', 'go-d'); A.del({ id: g.id }); }
+    else g.it.classList.remove('go-e', 'go-d');
+    return;
+  }
+  if (!g.moved) { wpQuiet = Date.now(); A.tog({ id: g.id }); }
+}
+document.addEventListener('pointerup', wpEnd); document.addEventListener('pointercancel', wpEnd);
+// 일정 글자를 누른 click은 칸의 '일정 더하기'로 가지 않게
+window.addEventListener('click', e => { const t = e.target; if (t.closest && t.closest('.wpi') && !t.closest('.wpact')) { e.stopPropagation(); e.preventDefault(); } }, true);
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.wpi')) e.preventDefault(); });
+// 주간 버튼 → 뾰롱 말풍선 (일정 / 기록)
+function wkPopClose() { const p = document.getElementById('wkpop'); if (!p) return; p.classList.add('out'); setTimeout(() => p.remove(), 160); }
+document.addEventListener('pointerdown', e => { const p = document.getElementById('wkpop'); if (p && !p.contains(e.target) && !(e.target.closest && e.target.closest('[data-a=wkPop]'))) wkPopClose(); }, true);
 // 아이폰: 버튼이 아닌 칸은 click이 안 오거나 늦게 올 수 있어서, 터치를 직접 보고 알아봐요
 let tTap = null, tTapAt = 0, swp = null;
-document.addEventListener('touchstart', e => { const z = e.touches.length === 1 && e.target.closest && !e.target.closest('.stk, #stkbar, textarea:focus') && e.target.closest('.dz-cal, .dz-today, .dz-diary'); swp = z ? { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now(), cal: z.classList.contains('dz-cal'), dy: z.classList.contains('dz-diary') } : null; }, { passive: true });
+document.addEventListener('touchstart', e => { const z = e.touches.length === 1 && e.target.closest && !e.target.closest('.stk, #stkbar, textarea:focus') && e.target.closest('.dz-cal, .dz-today, .dz-diary, .dz-wp'); swp = z ? { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now(), cal: z.classList.contains('dz-cal'), dy: z.classList.contains('dz-diary'), wp: z.classList.contains('dz-wp') } : null; }, { passive: true });
 document.addEventListener('touchend', e => {
   const k = swp; swp = null; if (!k || Date.now() - k.at > 700 || document.querySelector('dialog[open]')) return;
   const t = e.changedTouches[0], dx = t.clientX - k.x, dy = t.clientY - k.y;
   if (Math.abs(dx) < 60 || Math.abs(dy) > 40) return;
+  if (k.wp) { if (wpG || Date.now() - wpQuiet < 600 || document.querySelector('.wpi.lp')) return; A.wkJump({ d: addD(wkFocusW, dx < 0 ? 7 : -7) }); return; }
   if (k.cal) A.cm({ n: dx < 0 ? 1 : -1 }); else if (k.dy) A.dyGo({ n: dx < 0 ? 1 : -1 }); else A.tdGo({ n: dx < 0 ? 1 : -1 });
 }, { passive: true });
 document.addEventListener('touchstart', e => {
@@ -3476,6 +3570,16 @@ const A = {
   openWeek: d => { wkGo(mon(d.w)); wsel = d.w; T = 'week'; render(); scrollTo(0, 0); },
   wkMore: d => { if (wkOpen.has(d.d)) wkOpen.delete(d.d); else wkOpen.add(d.d); render(); },
   wkJump: d => { wkGo(mon(d.d)); render(); },
+  wkPop: (d, b) => {
+    if (document.getElementById('wkpop')) { wkPopClose(); return; }
+    const z = WZ || 1, r = b.getBoundingClientRect(), p = document.createElement('div'); p.id = 'wkpop';
+    p.innerHTML = `<button data-a="wkMode" data-m="plan"${WKM === 'plan' ? ' class="on"' : ''}>일정</button><button data-a="wkMode" data-m="rec"${WKM === 'rec' ? ' class="on"' : ''}>기록</button><button class="wkpi" data-a="wkMode" data-m="${WKM}" aria-label="주간">${b.innerHTML}</button>`;
+    const w = Math.max(54, Math.min(64, r.width / z));
+    p.style.left = ((r.left + r.width / 2) / z - w / 2) + 'px'; p.style.width = w + 'px';
+    p.style.bottom = (innerHeight / z - r.bottom / z) + 'px'; p.style.setProperty('--bh', r.height / z + 'px');
+    document.body.appendChild(p);
+  },
+  wkMode: d => { WKM = d.m === 'plan' ? 'plan' : 'rec'; try { localStorage.setItem('wkMode', WKM); } catch { } wkPopClose(); A.tab({ t: 'week' }); },
   // 일기 · 주간 세 줄 · 스티커 (v32)
   dySet: d => { const e = dyEntry(d.d); if (d.bg) e.bg = D.set.dyBg = d.bg; if (d.col) e.col = D.set.dyCol = d.col; save(); },
   dyJump: d => { dyv = d.d; stkSel = null; render(); },
