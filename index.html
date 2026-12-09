@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v45">
+<meta name="build" content="v46">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-K9zJ6RgqE1159c2y13Q1afHJMejcfLyLTrDHYubNFpI=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-veEsdBVj35rzwTsU2PLWzBZd8sr63qxransk9FhR55Q=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2981,7 +2981,7 @@ document.addEventListener('pointerdown', e => {
   if (e.target.closest && e.target.closest('.wpact')) return;
   const it = e.target.closest && e.target.closest('.wpi'); wpClear(it); if (!it || e.pointerType !== 'mouse' || e.button) return;
   const g = wpG = { it, id: it.dataset.id, x0: e.clientX, y0: e.clientY, lp: it.classList.contains('lp'), moved: false, pid: e.pointerId };
-  if (!g.lp) g.t = setTimeout(() => { if (wpG !== g || g.moved) return; g.lp = true; wpQuiet = Date.now(); wpLp(it); try { it.setPointerCapture(g.pid); } catch { } }, 1500);
+  if (!g.lp) g.t = setTimeout(() => { if (wpG !== g || g.moved) return; g.lp = true; wpQuiet = Date.now(); wpLp(it); try { it.setPointerCapture(g.pid); } catch { } }, 750);
   else try { it.setPointerCapture(g.pid); } catch { }
 });
 document.addEventListener('pointermove', e => {
@@ -3012,7 +3012,7 @@ document.addEventListener('touchstart', e => {
   const it = t.closest && t.closest('.wpi'); if (!it) return;
   e.preventDefault(); wpClear(it);
   const p = e.touches[0], g = wtG = { it, id: it.dataset.id, x0: p.clientX, y0: p.clientY, lp: it.classList.contains('lp'), moved: false };
-  if (!g.lp) g.t = setTimeout(() => { if (wtG !== g || g.moved) return; g.lp = true; wpQuiet = Date.now(); wpLp(it); }, 1500);
+  if (!g.lp) g.t = setTimeout(() => { if (wtG !== g || g.moved) return; g.lp = true; wpQuiet = Date.now(); wpLp(it); }, 750);
 }, { passive: false });
 document.addEventListener('touchmove', e => {
   const g = wtG; if (!g) return; const p = e.touches[0], dx = p.clientX - g.x0, dy = p.clientY - g.y0;
