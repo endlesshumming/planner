@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v42">
+<meta name="build" content="v43">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-buwoPamqonIRFGHYSPyjmV7/Sh/852p9Z7a+86PIVz4=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-e+NZPLWWcwWpxzF48delRxLA5LQOJUMknDUeer/g2Dk=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1177,6 +1177,7 @@ header h1{display:none}
 .wph.sun{color:#F86868}
 .wpse .wph.sun{border-top:1px solid #e3e3e3!important}
 .wpb{flex:1;min-height:0;overflow:hidden;padding-top:10px;cursor:pointer}
+.wpi,.wpi *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .wpi{position:relative;height:19.3px;display:flex;align-items:center;padding:0 9px;font-family:SDG,"Apple SD Gothic Neo",sans-serif;font-size:12px;color:#000;white-space:nowrap;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y;cursor:pointer}
 .wpi>span{display:inline-block;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;line-height:14px;padding-right:8px}
 .wpi.done>span{background:#F7F79E}
@@ -2949,7 +2950,7 @@ let wpG = null, wpQuiet = 0;
 const wpClear = keep => document.querySelectorAll('.wpi.lp').forEach(x => { if (x !== keep) x.classList.remove('lp', 'go-e', 'go-d'); });
 document.addEventListener('pointerdown', e => {
   if (e.target.closest && e.target.closest('.wpact')) return;
-  const it = e.target.closest && e.target.closest('.wpi'); wpClear(it); if (!it || (e.button && e.pointerType === 'mouse')) return;
+  const it = e.target.closest && e.target.closest('.wpi'); wpClear(it); if (!it || e.pointerType !== 'mouse' || e.button) return;
   const g = wpG = { it, id: it.dataset.id, x0: e.clientX, y0: e.clientY, lp: it.classList.contains('lp'), moved: false, pid: e.pointerId };
   if (!g.lp) g.t = setTimeout(() => { if (wpG !== g || g.moved) return; g.lp = true; wpQuiet = Date.now(); it.classList.add('lp'); try { it.setPointerCapture(g.pid); } catch { } try { navigator.vibrate && navigator.vibrate(15); } catch { } }, 2000);
   else try { it.setPointerCapture(g.pid); } catch { }
@@ -2974,6 +2975,34 @@ function wpEnd(e) {
   if (!g.moved) { wpQuiet = Date.now(); A.tog({ id: g.id }); }
 }
 document.addEventListener('pointerup', wpEnd); document.addEventListener('pointercancel', wpEnd);
+// 손가락: 일정 위에서 시작한 터치는 아이폰 기본 동작(길게 누르기 메뉴·글자 고르기)을 막고 직접 봐요
+let wtG = null;
+document.addEventListener('touchstart', e => {
+  const t = e.target; if (e.touches.length !== 1) { if (wtG) { clearTimeout(wtG.t); wtG = null; } return; }
+  if (t.closest && t.closest('.wpact')) return;
+  const it = t.closest && t.closest('.wpi'); if (!it) return;
+  e.preventDefault(); wpClear(it);
+  const p = e.touches[0], g = wtG = { it, id: it.dataset.id, x0: p.clientX, y0: p.clientY, lp: it.classList.contains('lp'), moved: false };
+  if (!g.lp) g.t = setTimeout(() => { if (wtG !== g || g.moved) return; g.lp = true; wpQuiet = Date.now(); it.classList.add('lp'); try { navigator.vibrate && navigator.vibrate(15); } catch { } }, 2000);
+}, { passive: false });
+document.addEventListener('touchmove', e => {
+  const g = wtG; if (!g) return; const p = e.touches[0], dx = p.clientX - g.x0, dy = p.clientY - g.y0;
+  if (!g.lp) { if (Math.hypot(dx, dy) > 10) { g.moved = true; clearTimeout(g.t); } return; }
+  e.preventDefault(); wpQuiet = Date.now(); g.it.classList.toggle('go-e', dx < -30); g.it.classList.toggle('go-d', dx > 30);
+}, { passive: false });
+document.addEventListener('touchend', e => {
+  const g = wtG; if (!g) return; wtG = null; clearTimeout(g.t); e.preventDefault();
+  const p = e.changedTouches[0], dx = p.clientX - g.x0;
+  if (g.lp) {
+    wpQuiet = Date.now();
+    if (dx < -30) { g.it.classList.remove('lp', 'go-e', 'go-d'); A.open({ id: g.id }); }
+    else if (dx > 30) { g.it.classList.remove('lp', 'go-e', 'go-d'); A.del({ id: g.id }); }
+    else g.it.classList.remove('go-e', 'go-d');
+    return;
+  }
+  if (!g.moved) { wpQuiet = Date.now(); A.tog({ id: g.id }); }
+}, { passive: false });
+document.addEventListener('touchcancel', () => { const g = wtG; if (!g) return; wtG = null; clearTimeout(g.t); if (g.lp) g.it.classList.remove('go-e', 'go-d'); });
 // 일정 글자를 누른 click은 칸의 '일정 더하기'로 가지 않게
 window.addEventListener('click', e => { const t = e.target; if (t.closest && t.closest('.wpi') && !t.closest('.wpact')) { e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.wpi')) e.preventDefault(); });
@@ -2987,7 +3016,7 @@ document.addEventListener('touchend', e => {
   const k = swp; swp = null; if (!k || Date.now() - k.at > 700 || document.querySelector('dialog[open]')) return;
   const t = e.changedTouches[0], dx = t.clientX - k.x, dy = t.clientY - k.y;
   if (Math.abs(dx) < 60 || Math.abs(dy) > 40) return;
-  if (k.wp) { if (wpG || Date.now() - wpQuiet < 600 || document.querySelector('.wpi.lp')) return; A.wkJump({ d: addD(wkFocusW, dx < 0 ? 7 : -7) }); return; }
+  if (k.wp) { if (wpG || wtG || Date.now() - wpQuiet < 600 || document.querySelector('.wpi.lp')) return; A.wkJump({ d: addD(wkFocusW, dx < 0 ? 7 : -7) }); return; }
   if (k.cal) A.cm({ n: dx < 0 ? 1 : -1 }); else if (k.dy) A.dyGo({ n: dx < 0 ? 1 : -1 }); else A.tdGo({ n: dx < 0 ? 1 : -1 });
 }, { passive: true });
 document.addEventListener('touchstart', e => {
