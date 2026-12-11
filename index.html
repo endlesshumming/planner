@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v49">
+<meta name="build" content="v50">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-jFldHzXW8hhQ8+pQB8+ZTOSALwPQXrSwuw1rBAmoKJ0=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-rDlFAS61EPZF9vEAdS+Lviho3J3z1cM4TD+iykRZiQM=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1224,6 +1224,81 @@ header h1{display:none}
 .dzm .dzdel{color:#e5484d}
 .dzm .dzqf .dzu+.dzu{margin-left:14px}
 .dzm .gnote{margin:10px 0 0;font-size:12px}
+/* ===== v50 더보기 화면 디자인 (달력·주간·일기와 같은 규칙) ===== */
+body.mx #v{--mxl:#e3e3e3;--tl:#64d3ca;--ol:#66704c}
+body[data-t=proj] #v .mxh+.card>.row>h3{visibility:hidden}
+body.mx #v .mxh{display:flex;align-items:baseline;gap:12px;padding:6px 2px 18px}
+body.mx #v .mxh h2,body.mx #v .bkhead h2,body.mx #v .mgoal{font-family:"HN","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:100;font-size:46px;letter-spacing:-.02em;line-height:1;color:#000;margin:0}
+body.mx #v .mxh span{font-size:13.5px;font-weight:600;color:var(--ol)}
+/* 카드 → 줄로 나눈 종이 */
+body.mx #v .card{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:18px 2px 20px!important;margin:0!important;border-top:1px solid var(--mxl)!important}
+body.mx #v .mxh+.card,body.mx #v>.card:first-child{border-top:1px solid #000!important}
+body.mx #v .card h3,body.mx #v .card h4{font-size:13.5px;font-weight:600;color:var(--ol);letter-spacing:0;margin:0 0 12px;line-height:1.4}
+body.mx #v .card h2{font-family:"HN","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;letter-spacing:-.01em}
+body.mx #v p.mu,body.mx #v small.mu,body.mx #v .mu{color:#8e8e93;font-size:12px;line-height:1.65}
+/* 버튼: 테두리 없는 글자 + 밑줄, 저장·추가는 청록 평면 */
+body.mx #v button.mini:not(.pri),body.mx #v .row>button:not(.pri):not(.ic):not(.grow),body.mx #v .set-row>button:not(.pri):not(.ic),body.mx #v .card>button:not(.pri):not(.ic):not(.htitle),body.mx #v .phd button:not(.ic):not(.pri),body.mx #v .hpg-head button.mini:not(.pri){background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:2px 0!important;margin:0 4px;font-size:12.5px;font-weight:400;color:#6e6e73;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+body.mx #v button.pri,body.mx #v .pri.mini{background:var(--tl)!important;border:0!important;border-radius:3px!important;box-shadow:none!important;color:#fff!important;font-weight:600;font-size:13px;padding:5px 14px!important;text-decoration:none}
+body.mx #v button.ic{border:0!important;background:none!important;box-shadow:none!important}
+/* 걸러 보기: 일기 종이 고르기처럼 글자 탭 */
+body.mx #v .filters,body.mx #v .seg{background:none!important;box-shadow:none;border-radius:0;padding:0;gap:14px;display:flex;flex-wrap:wrap}
+body.mx #v .filters button,body.mx #v .seg button{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:2px 0!important;font-size:13px;font-weight:400;color:#a1a1a6}
+body.mx #v .filters button.on,body.mx #v .seg button.on{color:#000;font-weight:700}
+/* 표시: 파스텔 평면 네모 */
+body.mx #v .st{border-radius:0;padding:1px 6px;font-size:11px;font-weight:500}
+body.mx #v .bar{height:2px;border-radius:0;background:#ededed}
+body.mx #v .bar i{background:var(--tl)}
+/* 입력: 밑줄만 */
+body.mx #v input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not(.wtx),body.mx #v select:not(.tp-h):not(.tp-m),body.mx #v textarea{border:0!important;border-bottom:1px solid var(--mxl)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:6px 0!important;font-size:15px;outline:none}
+body.mx #v input:focus,body.mx #v textarea:focus,body.mx #v select:focus{border-bottom-color:var(--tl)!important}
+body.mx #v .tp select{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:2px 1px!important;font-size:16px;font-weight:300;-webkit-appearance:none;appearance:none}
+body.mx #v .tp{border-bottom:1px solid var(--mxl)}
+body.mx #v label{color:var(--ol);font-size:12.5px;font-weight:600}
+body.mx #v label.ck{color:#3a3a3c;font-weight:400;font-size:13.5px}
+body.mx #v input[type=checkbox]{-webkit-appearance:none;appearance:none;width:17px;height:17px;margin:0 7px 0 0;border:1.2px solid #c7c7cc;border-radius:2px;background:#fff;position:relative;vertical-align:-3px;flex:none;cursor:pointer}
+body.mx #v input[type=checkbox]:checked{background:var(--tl);border-color:var(--tl)}
+body.mx #v input[type=checkbox]:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:4.5px;height:9px;border-right:1.7px solid #fff;border-bottom:1.7px solid #fff;transform:rotate(45deg)}
+body.mx #v details>summary{color:#6e6e73;font-size:13px}
+/* ---- 프로젝트 ---- */
+body.mx #v .pgrid{gap:0;grid-template-columns:1fr}
+body.mx #v .pc{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid var(--mxl)!important;padding:14px 2px!important;gap:6px}
+body.mx #v .pc .pt{font-size:16px;font-weight:600;color:#000}
+body.mx #v .pc .meta,body.mx #v .meta{font-size:12px;color:#8e8e93}
+body.mx #v .pc .bar{width:100%}
+body.mx #v .refs .empty,body.mx #v .empty{color:#a1a1a6;font-size:12.5px}
+/* ---- 인생 목표 ---- */
+body.mx #v .pl{border-bottom:1px solid var(--mxl);padding:10px 2px}
+body.mx #v .lc{border:0!important;border-radius:0!important;background:none!important;border-bottom:1px solid var(--mxl)!important;padding:12px 2px!important}
+/* ---- 설정 ---- */
+body.mx #v .set-row{border-bottom:1px solid var(--mxl);padding:10px 0}
+body.mx #v .set-row:last-child{border-bottom:0}
+/* ---- 습관 ---- */
+body.mx #v .hpage{padding:4px 2px 20px!important}
+body.mx #v .mgoal{position:static;writing-mode:horizontal-tb;margin:0 0 16px;display:flex;align-items:baseline;gap:10px;padding:6px 0 18px;border-bottom:1px solid #000}
+body.mx #v .mgoal small{font-family:"HN","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;color:var(--ol);letter-spacing:.02em;margin:0}
+body.mx #v .hpg-head{margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--mxl)}
+body.mx #v .hpg-head h2{font-family:"HN","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:22px}
+body.mx #v .htitle{width:100%;margin:0 0 6px;background:none!important;border-radius:0;border-bottom:1px solid #000!important;text-align:left;padding:4px 0;font-size:13.5px;min-height:26px}
+body.mx #v .htitle.blank{border-bottom-color:var(--mxl)!important}
+body.mx #v .htitle.blank::before{content:"+ 습관";color:#c7c7cc;font-weight:400}
+body.mx #v .hcal{background:none;padding:2px 0 4px}
+body.mx #v .hhd{font-family:"HN","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;color:#000}
+body.mx #v .hhd span:nth-child(7){color:#F86868}
+body.mx #v .hcnt{color:#8e8e93}
+/* ---- 사진 ---- */
+body.mx #v .pbook{border:0!important;border-radius:0!important;box-shadow:none!important}
+body.mx #v .phd{border-bottom:1px solid #000;padding-bottom:14px;margin-bottom:14px}
+body.mx #v .pmon{background:none;color:#000;font-family:"HN","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:100;font-size:46px;letter-spacing:-.01em;padding:0;border-radius:0;line-height:1}
+body.mx #v .psub{font-family:"HN","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ol);font-weight:400}
+body.mx #v .pwh.sun,body.mx #v .phc.sun b{color:#F86868}
+/* ---- 독서기록 ---- */
+body.mx #v .bkhead{border-bottom:1px solid #000;padding:6px 0 16px;margin-bottom:22px}
+body.mx #v .syear{font-family:"HN","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:100;font-size:34px}
+/* ---- 위시리스트 ---- */
+body.mx #v .wishp{border:0!important;border-radius:0!important;box-shadow:none!important}
+body.mx #v .wtitle .w1{font-family:"HN","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:100}
+body.mx #v .wtitle .w2{font-family:"HN","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300}
+body.mx #v .whd{border-bottom:1px solid #000;padding-bottom:14px}
 </style>
 </head>
 <body>
@@ -1527,6 +1602,9 @@ function render() {
   document.querySelectorAll('#v [data-keep]').forEach(e => { keep[e.dataset.keep] = e.scrollTop; });
   document.querySelectorAll('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.t === T); b.setAttribute('aria-current', b.dataset.t === T ? 'page' : 'false'); });
   $('#v').innerHTML = ({ home: vHome, cal: vCal, today: vToday, week: vWeek, diary: vDiary, habit: vHabit, proj: vProj, book: vBooks, photo: vPhotos, wish: vWish, life: vLife, set: vSet })[T]();
+  { const mx = MORE_TABS.some(x => x[0] === T); document.body.classList.toggle('mx', mx); document.body.dataset.t = T;
+    const H = { proj: ['Projects', '프로젝트'], life: ['Life goals', '인생 목표'], set: ['Settings', '설정'] }[T];
+    if (H && !(T === 'proj' && curP)) $('#v').insertAdjacentHTML('afterbegin', `<div class="mxh"><h2>${H[0]}</h2><span>${H[1]}</span></div>`); }
   hydrate($('#v'));
   document.querySelectorAll('#v [data-keep]').forEach(e => { if (e.dataset.keep in keep) e.scrollTop = keep[e.dataset.keep]; });
   setBars();
