@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v52">
+<meta name="build" content="v53">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-mOQLWop05pTcIb63dw1FIOmSROQCHIFh11UKmjMm3mE=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-lMeZTFrs8FWqfb4fk1Bs09EaFMeT0zbHm3R90eP39m0=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1550,19 +1550,22 @@ function occOn(d) {
   });
 }
 const PRI = { A: 0, B: 1, C: 2, '': 3 };
-const sortItems = (a, b) => (a.time ? 1 : 0) - (b.time ? 1 : 0) || (a.time || '').localeCompare(b.time || '') || PRI[a.pri || ''] - PRI[b.pri || ''] || (a.createdAt || 0) - (b.createdAt || 0);
-const dayItems = d => [...D.items.filter(i => i.date === d), ...occOn(d)].sort(sortItems);
+const isNight = i => !!(i && i.time) && toMin(i.time) < DAY_START * 60; // 새벽 0~4시 = 전날 밤
+const sortItems = (a, b) => (a.time ? 1 : 0) - (b.time ? 1 : 0) || (itemStart(a) || 0) - (itemStart(b) || 0) || PRI[a.pri || ''] - PRI[b.pri || ''] || (a.createdAt || 0) - (b.createdAt || 0);
+const rawDay = d => [...D.items.filter(i => i.date === d), ...occOn(d)];
+const dayItems = d => [...rawDay(d).filter(i => !isNight(i)), ...rawDay(addD(d, 1)).filter(isNight)].sort(sortItems);
+const logDate = i => i.date && isNight(i) ? addD(i.date, -1) : i.date; // 화면에서 보이는 날
 function getItem(id) {
   if (String(id).startsWith('r:')) { const [, rid, d] = id.split(':'); return occOn(d).find(o => o.rule === rid) || null; }
   return by(D.items, id);
 }
-const itemStart = i => i.time ? toMin(i.time) : null;
-const itemEnd = i => { if (!i.time) return null; const a = toMin(i.time); let b = i.end ? toMin(i.end) : a + 30; if (b <= a) b += 1440; return b; };
+const itemStart = i => i.time ? toMin(i.time) + (isNight(i) ? 1440 : 0) : null;
+const itemEnd = i => { if (!i.time) return null; const a = itemStart(i); let b = i.end ? toMin(i.end) : a + 30; if (b <= a) b += 1440; return b; };
 // 하루 시간축(분): 기상 ~ 취침(자정 넘으면 1440 이상). 다음 날 새벽 일정은 +1440으로 이어 붙여요.
 function frameItems(d) {
   const w = wakeMin(d), s = sleepMin(d);
   const own = dayItems(d).filter(i => i.time).map(i => ({ i, a: itemStart(i), b: itemEnd(i) }));
-  const night = s > 1440 ? dayItems(addD(d, 1)).filter(i => i.time && itemStart(i) < s - 1440 && itemStart(i) < wakeMin(addD(d, 1))).map(i => ({ i, a: itemStart(i) + 1440, b: itemEnd(i) + 1440 })) : [];
+  const night = false ? dayItems(addD(d, 1)).filter(i => i.time && itemStart(i) < s - 1440 && itemStart(i) < wakeMin(addD(d, 1))).map(i => ({ i, a: itemStart(i) + 1440, b: itemEnd(i) + 1440 })) : [];
   return { w, s, list: [...own, ...night].sort((x, y) => x.a - y.a || x.b - y.b) };
 }
 const overdue = () => D.items.filter(i => !i.done && !i.g && !i.ad && i.date && i.date < today()).sort((a, b) => a.date.localeCompare(b.date));
@@ -1573,7 +1576,7 @@ function setDone(x, v) {
 }
 function ruleLogOf(rid, d) { const a = D.ruleLog[rid] || (D.ruleLog[rid] = {}); return a[d] || (a[d] = {}); }
 function cleanLog(rid, d) { const a = D.ruleLog[rid]; if (a && a[d] && !Object.keys(a[d]).length) delete a[d]; }
-function moveTo(x, d) { if (!x || x.fixed || x.date === d) return; if (x.date) { x.hist.push(x.date); x.rolled = (x.rolled || 0) + 1; } x.date = d; x.updatedAt = Date.now(); }
+function moveTo(x, d) { if (x && isNight(x)) d = addD(d, 1); if (!x || x.fixed || x.date === d) return; if (x.date) { x.hist.push(x.date); x.rolled = (x.rolled || 0) + 1; } x.date = d; x.updatedAt = Date.now(); }
 const hDone = (d, h) => !!(D.habitLog[d] && D.habitLog[d][h.id]);
 function hWeek(h, m) { let n = 0; for (let i = 0; i < 7; i++) if (hDone(addD(m, i), h)) n++; return n; }
 function toggleHabit(hid, d) {
@@ -1653,7 +1656,7 @@ function planBanner() {
 }
 // 10분 칸 시간표: blocks = [{a, b, cls, c, label, id}] (분, 하루 시간축)
 function timeGrid(from, to, blocks, o = {}) {
-  const h0 = Math.floor(from / 60), h1 = Math.ceil(to / 60), nm = o.date === today() ? nowMin() : -1;
+  const h0 = Math.floor(from / 60), h1 = Math.ceil(to / 60), nm = o.date === today() ? (nowMin() < DAY_START * 60 ? nowMin() + 1440 : nowMin()) : -1;
   let html = '';
   if (o.hl) { let cl = [], end = -1; for (const x of [...blocks].sort((p, q) => p.a - q.a || q.b - p.b)) { if (x.a >= end) { cl = []; end = -1; } const used = cl.filter(y => y.b > x.a).map(y => y.ln); let k = 0; while (used.includes(k)) k++; x.ln = k; cl.push(x); end = Math.max(end, x.b); } }
   for (let h = h0; h < h1; h++) {
@@ -1912,7 +1915,7 @@ const wkOpen = new Set();
 // 할 일 이름은 5글자까지 (띄어쓰기는 세지 않아요)
 const first5 = s => { let n = 0, o = ''; for (const ch of String(s || '').trim()) { if (n >= 5) break; o += ch; if (ch.trim()) n++; } return o.trim(); };
 const lim5 = s => isMobile() ? first5(s) : String(s || '').trim();
-const wkItems = d => dayItems(d).filter(i => !isHabitItem(i)).sort((a, b) => (a.time ? 0 : 1) - (b.time ? 0 : 1) || (a.time || '').localeCompare(b.time || ''));
+const wkItems = d => dayItems(d).filter(i => !isHabitItem(i)).sort((a, b) => (a.time ? 0 : 1) - (b.time ? 0 : 1) || (itemStart(a) || 0) - (itemStart(b) || 0));
 // 하루 = 세 줄 일기 (일정은 '오늘'에서). 글을 누르면 팝업에서 쓰고, 스티커는 그날 줄에 붙어요
 function wkRow(d) {
   const T0 = today(), tx = D.wdiary[d] || '';
@@ -2012,7 +2015,7 @@ function openQuick(pre = {}) {
     if (m.returnValue !== 'ok') return;
     const fd = new FormData(m.querySelector('form')), title = String(fd.get('title') || '').trim(); if (!title) return;
     const time = String(fd.get('time') || ''), end = time ? String(fd.get('end') || '') : '', cat = String(fd.get('cat') || '');
-    lastCat = cat; const x = newItem({ title, date: d, time, end, cat }); save(); autoSync(x);
+    lastCat = cat; const x = newItem({ title, date: time && toMin(time) < DAY_START * 60 ? addD(d, 1) : d, time, end, cat }); save(); autoSync(x);
   };
   dzShow(m); setTimeout(() => { const i = m.querySelector('input[name=title]'); if (i && !pre.title) i.focus({ preventScroll: true }); }, 60);
 }
@@ -2821,10 +2824,10 @@ function openItem(id, pre = {}) {
   if (!x) return;
   const ro = false, dis = '', m = $('#m'), gev = !!(x.g || x.ad);
   const rem = x.remind || (x.time ? D.set.defRemind : 'none');
-  const cv = x.cat || '';
-  m.innerHTML = `<form method="dialog" class="dzq itemf"${gev ? ' data-g="1"' : ''}><div class="dzqh"><span class="dzqd">${esc(kd(x.date || today()))}</span><b>${nw ? '새 일정' : '일정'}</b></div><div class="dzs">`
+  const cv = x.cat || '', lv = nw ? x.date : logDate(x);
+  m.innerHTML = `<form method="dialog" class="dzq itemf"${gev ? ' data-g="1"' : ''}><div class="dzqh"><span class="dzqd">${esc(kd(lv || today()))}</span><b>${nw ? '새 일정' : '일정'}</b></div><div class="dzs">`
     + dzRow('할 일', `<input name="title" class="dzin" required value="${esc(x.title)}" placeholder="할 일 이름" aria-label="할 일 이름" autocomplete="off">`)
-    + dzRow('날짜', `<input type="date" name="date" class="dzin dzdate" value="${esc(x.date)}" aria-label="날짜">`)
+    + dzRow('날짜', `<input type="date" name="date" class="dzin dzdate" value="${esc(lv)}" aria-label="날짜">`)
     + dzRow('시간', `<span class="dzqt">${TP('name="time"', x.time, { lab: '시작', cls: 'dztp' })}<span class="dzdash">-</span>${TP('name="end"', x.end, { lab: '끝', cls: 'dztp' })}</span>`)
     + dzRow('분류', `<div class="dzcats">${D.cats.map(c => `<label class="dzcat" style="--f:${catFill(c)}"><input type="radio" name="cat" value="${esc(c.id)}"${c.id === cv ? ' checked' : ''}><span>${esc(c.name)}</span></label>`).join('')}<label class="dzcat" style="--f:#f2f2f4"><input type="radio" name="cat" value=""${cv ? '' : ' checked'}><span>없음</span></label></div>`, 'tall')
     + dzRow('알림', `<span class="dzselw"><select name="remind" class="dzsel" aria-label="알림">${remindOpts(!!x.time, rem)}</select></span>`)
@@ -2836,7 +2839,7 @@ function openItem(id, pre = {}) {
     if (m.returnValue !== 'ok') return;
     const f = m.querySelector('form'), fd = new FormData(f), g0 = x.g ? gSnap(x) : null;
     if (!ro) {
-      x.title = String(fd.get('title') || '').trim(); x.date = fd.get('date') || ''; x.time = fd.get('time') || ''; x.end = fd.get('end') || '';
+      x.title = String(fd.get('title') || '').trim(); x.date = fd.get('date') || ''; x.time = fd.get('time') || ''; x.end = fd.get('end') || ''; if (x.date && isNight(x)) x.date = addD(x.date, 1);
       x.cat = fd.get('cat') || ''; if (fd.has('pri')) x.pri = fd.get('pri') || '';
       if (fd.has('projectId')) { const pid = fd.get('projectId') || ''; if (pid !== x.projectId) { x.projectId = pid; x.order = pid ? nextOrder(pid) : 0; } }
       if (x.end && !x.time) x.end = '';
