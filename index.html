@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v50">
+<meta name="build" content="v51">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-rDlFAS61EPZF9vEAdS+Lviho3J3z1cM4TD+iykRZiQM=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-tgR1XbbAXamCUH+tmUfkdxW0OR3C3NFofU3bvHVpNdU=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1323,7 +1323,9 @@ const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ESC[c]);
 const uid = () => Math.random().toString(36).slice(2, 10);
 const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-const today = () => iso(new Date());
+const DAY_START = 4; // 새벽 4시 전까지는 전날로 쳐요
+const calToday = () => iso(new Date());
+const today = () => { const n = new Date(); if (n.getHours() < DAY_START) n.setDate(n.getDate() - 1); return iso(n); };
 const addD = (s, n) => { const d = new Date(s + 'T00:00'); d.setDate(d.getDate() + n); return iso(d); };
 const wd = s => new Date(s + 'T00:00').getDay();
 const mon = s => addD(s, -((wd(s) + 6) % 7));
@@ -3854,10 +3856,10 @@ const A = {
   more: openMore,
   moreGo: d => { $('#m').close(); T = d.t; if (T === 'proj') curP = null; render(); scrollTo(0, 0); },
   mediaExp: () => mediaExport().catch(e => toast('내보내지 못했어요: ' + e.message, 'bad')),
-  wakeTog: d => { const x = D.days[d.d] || (D.days[d.d] = {}); if (x.wake) delete x.wake; else x.wake = d.d === today() && nowMin() >= 240 && nowMin() < 840 ? nowHM() : wakeOf(d.d); save(); },
-  sleepTog: d => { const x = D.days[d.d] || (D.days[d.d] = {}), n = nowMin(), late = (d.d === today() && n >= 1200) || (d.d === addD(today(), -1) && n < 300); if (x.sleep) delete x.sleep; else x.sleep = late ? nowHM() : sleepOf(d.d); save(); },
-  wakeNow: () => { const n = nowMin(); if (n < 180 || n >= 960) return toast('기상은 새벽 3시~오후 4시 사이에 기록돼요. 다른 시각은 오늘 탭에서 고쳐 주세요', 'bad'); const t = today(); (D.days[t] ||= {}).wake = nowHM(); save(); toast(`기상 ${nowHM()} 기록했어요. 좋은 하루!`); },
-  sleepNow: () => { const n = nowMin(), d = n < 300 ? addD(today(), -1) : today(); if (n >= 300 && n < 1080) return toast('취침은 저녁 6시~새벽 5시 사이에 기록돼요. 다른 시각은 오늘 탭에서 고쳐 주세요', 'bad'); (D.days[d] ||= {}).sleep = nowHM(); const o = openWork(); save(); toast(`취침 ${nowHM()} 기록했어요. 잘 자요${o ? ' · 작업실 퇴근을 아직 안 눌렀어요' : ''}`); },
+  wakeTog: d => { const x = D.days[d.d] || (D.days[d.d] = {}); if (x.wake) delete x.wake; else x.wake = d.d === calToday() && nowMin() >= 240 && nowMin() < 840 ? nowHM() : wakeOf(d.d); save(); },
+  sleepTog: d => { const x = D.days[d.d] || (D.days[d.d] = {}), n = nowMin(), late = (d.d === calToday() && n >= 1200) || (d.d === addD(calToday(), -1) && n < 300); if (x.sleep) delete x.sleep; else x.sleep = late ? nowHM() : sleepOf(d.d); save(); },
+  wakeNow: () => { const n = nowMin(); if (n < 180 || n >= 960) return toast('기상은 새벽 3시~오후 4시 사이에 기록돼요. 다른 시각은 오늘 탭에서 고쳐 주세요', 'bad'); const t = calToday(); (D.days[t] ||= {}).wake = nowHM(); save(); toast(`기상 ${nowHM()} 기록했어요. 좋은 하루!`); },
+  sleepNow: () => { const n = nowMin(), d = n < 300 ? addD(calToday(), -1) : calToday(); if (n >= 300 && n < 1080) return toast('취침은 저녁 6시~새벽 5시 사이에 기록돼요. 다른 시각은 오늘 탭에서 고쳐 주세요', 'bad'); (D.days[d] ||= {}).sleep = nowHM(); const o = openWork(); save(); toast(`취침 ${nowHM()} 기록했어요. 잘 자요${o ? ' · 작업실 퇴근을 아직 안 눌렀어요' : ''}`); },
   checkIn: () => { if (openWork()) return toast('이미 출근해 있어요'); D.work.push({ id: uid(), date: today(), in: nowHM(), out: '' }); save(); toast(`출근 ${nowHM()} · 오늘도 좋은 작업!`); },
   checkOut: () => { const w = openWork(); if (!w) return; w.out = nowHM(); const f = openFocus(); if (f) f.end = nowHM(); save(); toast(`퇴근 ${w.out} · 오늘 작업실 ${dur(workMins(w.date))}`); },
   focus: () => { const f = openFocus(); if (f) { f.end = nowHM(); save(); toast(`집중 ${dur(spanMin(f.start, f.end))} 기록했어요`); } else { D.focus.push({ id: uid(), date: today(), start: nowHM(), end: '' }); save(); toast('집중 시작! 다시 누르면 멈춰요'); } },
