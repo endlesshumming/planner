@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="v53">
+<meta name="build" content="v54">
 <!--
   보안 정책(CSP): 아래 'sha256-…' 값은 이 파일 아래쪽 스크립트 블록 내용과 정확히 일치해야 합니다.
   스크립트를 고치면 페이지가 멈출 수 있어요. 그럴 땐 브라우저 개발자 도구 콘솔에 표시되는
   새 해시('sha256-…')로 바꾸거나, 이 meta 한 줄을 지우면 됩니다.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-lMeZTFrs8FWqfb4fk1Bs09EaFMeT0zbHm3R90eP39m0=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3ro0781EitRmvI5Zyzhwru9ioKDve3IuPf65yuvqDGg=' 'sha256-cyY+OMCBle2Q7e56/TuK0F49Zfgrh5wkQbId9lqL6Uk=' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/ https://dapi.kakao.com https://openlibrary.org; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
 <title>플래너</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1518,7 +1518,9 @@ function save() { persist(); render(); }
 
 /* ================= 3. 계산: 일정, 고정 일정, 기상·취침 ================= */
 const catOf = id => by(D.cats, id);
-const palOf = i => PAL[i.g || (i.ad && !i.cat) ? GTOP[i.gcolor] || 'gray' : i.cat && catOf(i.cat) ? catOf(i.cat).col : 'gray'] || PAL.gray;
+const nearPalC = new Map();
+const nearPal = hex => { if (!/^#[0-9a-f]{6}$/i.test(hex || '')) return 'gray'; if (nearPalC.has(hex)) return nearPalC.get(hex); const v = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)), a = v(hex); let best = 'gray', bd = 1e9; for (const [k, p] of Object.entries(PAL)) { const b = v(p[2]), d = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2; if (d < bd) { bd = d; best = k; } } nearPalC.set(hex, best); return best; };
+const palOf = i => PAL[i.g || (i.ad && !i.cat) ? GTOP[i.gcolor] || (i.cat && catOf(i.cat) ? catOf(i.cat).col : i.gbg ? nearPal(i.gbg) : 'gray') : i.cat && catOf(i.cat) ? catOf(i.cat).col : 'gray'] || PAL.gray;
 const colorOf = i => palOf(i)[2];
 const fillOf = i => palOf(i)[1];
 const catDot = c => (PAL[c.col] || PAL.gray)[2];
@@ -2981,7 +2983,7 @@ function delItem(id) {
   const k = D.items.findIndex(i => i.id === id); if (k < 0) return;
   const x = D.items[k]; D.items.splice(k, 1);
   if (x.g) gAdopt(x, gSnap(x));
-  if (x.gid && !x.g) D.gDel.push(x.gid);
+  if (x.gid && !x.g) D.gDel.push(x.gcal ? x.gcal + '\n' + x.gid : x.gid);
   UNDO = { kind: 'item', x, k };
   if ($('#m').open) { $('#m').returnValue = 'no'; $('#m').close(); }
   save(); toast(`'${x.title}' 삭제했어요`, '', '되돌리기');
@@ -3232,7 +3234,7 @@ function liveTick() { // 1초마다 숫자만 바꿔요 (화면 전체를 다시
 const lit = src => new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => no(new Error('스크립트를 불러오지 못했어요')); document.head.appendChild(e); });
 const tokLive = () => !!tok && Date.now() < tokExp;
 const calLive = () => tokLive() && !!D.set.calAuto;
-const GSCOPE = 'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/drive.appdata';
+const GSCOPE = 'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/drive.appdata';
 // 받은 열쇠(토큰)는 만료 전까지 이 기기에 기억해 두어, 다시 열어도 바로 이어서 동기화해요
 function onTok(r) { tok = r.access_token || null; tokScope = r.scope || ''; tokExp = Date.now() + ((r.expires_in || 3600) - 60) * 1000; saveTok(); }
 function saveTok() { try { if (tok) localStorage.setItem('planner.tok', JSON.stringify({ t: tok, s: tokScope, e: tokExp, c: (D.set.cid || '').trim() })); else localStorage.removeItem('planner.tok'); } catch (_) { } }
@@ -3244,17 +3246,26 @@ async function gAuth() {
   if (!window.google?.accounts) await lit('https://accounts.google.com/gsi/client');
   return new Promise(res => google.accounts.oauth2.initTokenClient({ client_id: id, scope: GSCOPE, prompt: '', ...(SY.email ? { login_hint: SY.email } : {}), callback: r => { onTok(r); res(!!tok); }, error_callback: () => res(false) }).requestAccessToken());
 }
-async function G(path, o = {}) {
-  if (!tokLive()) { tok = null; if (!await gAuth()) throw new Error('구글에 연결되지 않았어요'); }
-  const r = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/' + path, { ...o, headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' } });
-  if (r.status === 401) { dropTok(); throw new Error('구글 연결이 만료됐어요. 다시 연결해 주세요'); }
-  if (r.status === 204) return {};
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error(j.error?.message || '구글 오류 ' + r.status); e.status = r.status; throw e; }
-  return j;
+async function G(path, o = {}, cal = 'primary') {
+  // 열쇠가 만료됐으면 여기서 구글 창을 띄우지 않아요(버튼을 누른 순간이 아니면 막혀서 '실패'만 떠요). 화면을 한 번 누르면 다시 이어요.
+  if (!tokLive()) { tok = null; const e = new Error('구글 연결이 끊겼어요. 화면을 한 번 누르면 다시 이어요'); e.auth = true; throw e; }
+  const url = 'https://www.googleapis.com/calendar/v3/' + (path.startsWith('users/') ? path : 'calendars/' + encodeURIComponent(cal) + '/' + path);
+  for (let k = 0; ; k++) {
+    const r = await fetch(url, { ...o, headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' } });
+    if (r.status === 401) { dropTok(); const e = new Error('구글 연결이 만료됐어요. 화면을 한 번 누르면 다시 이어요'); e.auth = true; throw e; }
+    if (r.status === 204) return {};
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const why = j.error?.errors?.[0]?.reason || '';
+      if (k < 3 && (r.status === 429 || r.status >= 500 || (r.status === 403 && /rate|usage|quota/i.test(why)))) { await new Promise(z => setTimeout(z, 900 * 2 ** k)); continue; }
+      const e = new Error(j.error?.message || '구글 오류 ' + r.status); e.status = r.status; e.reason = why; throw e;
+    }
+    return j;
+  }
 }
+const gEnsure = async () => tokLive() || await gAuth();
 const calOK = x => { const c = catOf(x.cat); return !(c && c.noCal); };
-const syncable = i => !i.g && !i.fixed && !!i.date && (i.ad ? !i.gro && !!i.gid : calOK(i));
+const syncable = i => !i.g && !i.fixed && !!i.date && !i.gcal && (i.ad ? !i.gro && !!i.gid : calOK(i));
 const ruleSendable = r => r.active && r.days.length > 0 && calOK(r);
 // 보내지 않기로 한 일정이 구글에 남아 있으면 지울 목록에 넣어요
 function gPrune() {
@@ -3279,7 +3290,7 @@ function timeBody(date, time, end) {
 // 불러온 구글 일정을 플래너가 맡을 때: 고치기 전 모습을 기억해 두고, 바뀐 것만 구글에 보내요
 const gSnap = x => ({ title: x.title, date: x.date, time: x.time, end: x.end, cat: x.cat || '', remind: x.remind || 'none', projectId: x.projectId || '', pri: x.pri || '' });
 const gChanged = (x, o) => x.title !== o.title || x.date !== o.date || x.time !== o.time || x.end !== o.end || (x.cat || '') !== o.cat || (x.remind || 'none') !== o.remind;
-function gAdopt(x, o) { delete x.g; x.ad = 1; x.go = { title: o.title, date: o.date, time: o.time, end: o.end, cat: o.cat, remind: o.remind }; x.updatedAt = Date.now(); x.syncedAt = 0; }
+function gAdopt(x, o) { delete x.g; x.ad = 1; if (x.gcal) x.gro = 1; x.go = { title: o.title, date: o.date, time: o.time, end: o.end, cat: o.cat, remind: o.remind }; x.updatedAt = Date.now(); x.syncedAt = 0; }
 function gRefresh(a, e) {
   const s = e.start.dateTime || e.start.date, en = e.end?.dateTime || '';
   Object.assign(a, { title: e.summary || '(제목 없음)', date: s.slice(0, 10), time: e.start.dateTime ? s.slice(11, 16) : '', end: en ? en.slice(11, 16) : '', gcolor: +e.colorId || 0, gdays: e.start.date && e.end?.date ? diffD(e.start.date, e.end.date) : 0, getag: e.etag });
@@ -3332,8 +3343,13 @@ async function syncObj0(x, body) {
 const syncItem = i => syncObj(i, gBody(i));
 async function flushDeletes() {
   while (D.gDel.length) {
-    try { await G('events/' + encodeURIComponent(D.gDel[0]), { method: 'DELETE' }); }
-    catch (e) { if (e.status !== 404 && e.status !== 410) throw e; }
+    const g = String(D.gDel[0]), [cal, id] = g.includes('\n') ? g.split('\n') : ['primary', g];
+    try { await G('events/' + encodeURIComponent(id), { method: 'DELETE' }, cal); }
+    catch (e) {
+      if (e.auth) throw e;
+      if (e.status === 403 || e.status === 400) { (D.set.gHide ||= []).push(id); D.set.gHide = D.set.gHide.slice(-500); }   // 지울 수 없는 일정은 플래너에서만 숨겨요
+      else if (e.status !== 404 && e.status !== 410) throw e;
+    }
     D.gDel.shift(); persist();
   }
 }
@@ -3342,8 +3358,10 @@ function syncAll() { return calBusy ||= syncAll0().finally(() => { calBusy = nul
 async function syncAll0() {
   gPrune(); await flushDeletes(); let n = 0;
   if (!D.gClean11) { const k = await gClean(); if (k) toast(`구글 캘린더에서 겹친 일정 ${k}개를 정리했어요`); }
-  for (const i of D.items) if (syncable(i) && isDirty(i)) { await syncItem(i); n++; persist(); }
-  for (const r of D.rules) if (ruleSendable(r) && isDirty(r)) { await syncObj(r, ruleBody(r)); n++; persist(); }
+  const fails = [];
+  for (const i of D.items) if (syncable(i) && isDirty(i)) { try { await syncItem(i); n++; delete i.gerr; } catch (e) { if (e.auth) throw e; i.gerr = e.message; fails.push([i.title, e]); } persist(); }
+  for (const r of D.rules) if (ruleSendable(r) && isDirty(r)) { try { await syncObj(r, ruleBody(r)); n++; delete r.gerr; } catch (e) { if (e.auth) throw e; r.gerr = e.message; fails.push([r.title, e]); } persist(); }
+  if (fails.length) throw new Error(`'${fails[0][0]}'${fails.length > 1 ? ` 외 ${fails.length - 1}건` : ''}을(를) 보내지 못했어요 — ${fails[0][1].message}`);
   return n;
 }
 // 구글 캘린더 정리: 플래너가 만들었는데 지금 플래너에 없는 일정(여러 기기에서 두 번 만들어진 것)을 지워요
@@ -3376,26 +3394,61 @@ async function gClean() {
   D.gClean11 = true; persist();
   return del.size;
 }
-const syncErr = e => { persist(); render(); toast('구글 동기화 실패: ' + e.message, 'bad'); };
+let lastSyncErr = '', lastSyncErrAt = 0;
+const syncErr = e => {
+  persist(); render();
+  if (e && e.auth) { if (SY.on) syncUI('login', e.message); return; }   // 연결이 끊긴 건 실패가 아니라 '다시 연결' 대기예요
+  const m = String((e && e.message) || e); if (m === lastSyncErr && Date.now() - lastSyncErrAt < 6 * 3600e3) return;
+  lastSyncErr = m; lastSyncErrAt = Date.now(); toast('구글 동기화 실패: ' + m, 'bad');
+};
 const autoSync = i => { if (!i || !calLive()) return; if (syncable(i)) syncItem(i).then(persist).catch(syncErr); else if (i.gid && !i.g) { gPrune(); flushDeletes().then(persist).catch(syncErr); } };
-async function pull() {
-  const from = new Date(Date.now() - 30 * 864e5).toISOString(), to = new Date(Date.now() + 120 * 864e5).toISOString();
-  const r = await G(`events?singleEvents=true&orderBy=startTime&maxResults=500&timeMin=${encodeURIComponent(from)}&timeMax=${encodeURIComponent(to)}`);
-  const mine = new Set([...D.items.filter(i => !i.g).map(i => i.gid), ...D.rules.map(x => x.gid), D.set.weeklyGid, ...D.gDel].filter(Boolean));
+// 구글 캘린더에서 켜 둔 캘린더(기본 + 공모 같은 다른 캘린더)의 일정을 모두 불러와요
+let pullBusy = false;
+async function pull(manual = true) {
+  const from = new Date(Date.now() - 60 * 864e5).toISOString(), to = new Date(Date.now() + 400 * 864e5).toISOString(), tz = encodeURIComponent(tzName());
+  let cals = [{ id: 'primary', primary: true }];
+  try {
+    const L = await G('users/me/calendarList?minAccessRole=reader&maxResults=250&fields=' + encodeURIComponent('items(id,summary,summaryOverride,backgroundColor,selected,hidden,primary,accessRole)'));
+    const got = (L.items || []).filter(c => c.primary || (c.selected !== false && !c.hidden && !/#contacts@/.test(c.id)));
+    if (got.length) cals = got.map(c => ({ id: c.primary ? 'primary' : c.id, primary: !!c.primary, name: c.summaryOverride || c.summary || '', bg: c.backgroundColor || '' }));
+  } catch (e) { if (e.auth) throw e; if (manual) toast("공모처럼 다른 캘린더 일정도 불러오려면 설정에서 '구글 연결'을 한 번 다시 눌러 허락해 주세요", 'bad'); }
+  const evs = []; let complete = true;
+  for (const c of cals) {
+    let pt = '';
+    for (let k = 0; k < 20; k++) {
+      const r = await G(`events?singleEvents=true&orderBy=startTime&maxResults=2500&timeZone=${tz}&timeMin=${encodeURIComponent(from)}&timeMax=${encodeURIComponent(to)}${pt ? '&pageToken=' + encodeURIComponent(pt) : ''}`, {}, c.id);
+      for (const e of r.items || []) evs.push([c, e]);
+      pt = r.nextPageToken; if (!pt) break;
+    }
+    if (pt) complete = false;
+  }
+  const mine = new Set([...D.items.filter(i => !i.g).map(i => i.gid), ...D.rules.map(x => x.gid), D.set.weeklyGid, ...D.gDel.map(g => String(g).split('\n').pop())].filter(Boolean));
+  const hide = new Set(D.set.gHide || []);
   const old = new Map(D.items.filter(i => i.g).map(i => [i.gid, i]));
   D.items = D.items.filter(i => !i.g);
-  const adm = new Map(D.items.filter(i => i.ad && i.gid).map(i => [i.gid, i])), seen = new Set();
-  for (const e of r.items || []) {
+  const adm = new Map(D.items.filter(i => i.ad && i.gid).map(i => [i.gid, i])), seen = new Set(), dup = new Set();
+  for (const [c, e] of evs) {
+    if (dup.has(e.id)) continue; dup.add(e.id);
     const a = adm.get(e.id);
     if (a) { seen.add(e.id); if (e.status !== 'cancelled' && e.etag && e.etag !== a.getag && !isDirty(a)) gRefresh(a, e); continue; }
-    if (mine.has(e.id) || mine.has(e.recurringEventId) || e.status === 'cancelled' || isMine(e) || /^(📌|✓)/u.test(String(e.summary || '').trim())) continue;
+    if (hide.has(e.id) || mine.has(e.id) || mine.has(e.recurringEventId) || e.status === 'cancelled' || isMine(e) || /^(📌|✓)/u.test(String(e.summary || '').trim())) continue;
     const s = e.start.dateTime || e.start.date, en = e.end?.dateTime || '', prev = old.get(e.id) || {};
-    D.items.push({ id: prev.id || uid(), g: 1, gid: e.id, getag: e.etag || '', title: e.summary || '(제목 없음)', date: s.slice(0, 10), time: e.start.dateTime ? s.slice(11, 16) : '', end: en ? en.slice(11, 16) : '', gcolor: +e.colorId || 0, gdays: e.start.date && e.end?.date ? diffD(e.start.date, e.end.date) : 0, cat: (D.cats.find(c => String(c.g) === String(e.colorId)) || {}).id || '', memo: prev.memo || '', done: !!prev.done, projectId: '', order: 0, pri: '', remind: 'none', rolled: 0, hist: [] });
+    const cat = (D.cats.find(x => String(x.g) === String(e.colorId)) || (!c.primary && c.name ? D.cats.find(x => x.name === c.name.trim()) : null) || {}).id || '';
+    D.items.push({ id: prev.id || uid(), g: 1, gid: e.id, getag: e.etag || '', ...(c.primary ? {} : { gcal: c.id, gbg: c.bg, gcalName: c.name }), title: e.summary || '(제목 없음)', date: s.slice(0, 10), time: e.start.dateTime ? s.slice(11, 16) : '', end: en ? en.slice(11, 16) : '', gcolor: +e.colorId || 0, gdays: e.start.date && e.end?.date ? diffD(e.start.date, e.end.date) : 0, cat, memo: prev.memo || '', done: !!prev.done, projectId: '', order: 0, pri: '', remind: 'none', rolled: 0, hist: [] });
   }
   // 맡은 일정이 구글에서 지워졌으면 (모두 받아 왔을 때만 판단해요)
-  if (!r.nextPageToken) { const a0 = from.slice(0, 10), b0 = to.slice(0, 10); D.items = D.items.filter(i => !(i.ad && i.gid && !seen.has(i.gid) && i.date > a0 && i.date < b0 && !isDirty(i) && !D.gDel.includes(i.gid))); }
-  D = normalize(D); save(); toast(`구글 일정 ${D.items.filter(i => i.g || i.ad).length}개를 불러왔어요`);
+  if (complete) { const a0 = from.slice(0, 10), b0 = to.slice(0, 10); D.items = D.items.filter(i => !(i.ad && i.gid && !seen.has(i.gid) && i.date > a0 && i.date < b0 && !isDirty(i) && !D.gDel.some(g => String(g).split('\n').pop() === i.gid))); }
+  D.set.gPullAt = Date.now();
+  D = normalize(D); save();
+  if (manual) toast(`구글 일정 ${D.items.filter(i => i.g || i.ad).length}개를 불러왔어요 (캘린더 ${cals.length}개)`);
 }
+function autoPull(force = false) {
+  if (pullBusy || !tokLive() || !(D.set.calAuto || D.items.some(i => i.g || i.ad)) || (!force && Date.now() - (D.set.gPullAt || 0) < 30 * 60e3)) return;
+  pullBusy = true; pull(false).catch(e => { if (!e.auth) console.warn('구글 불러오기', e); }).finally(() => { pullBusy = false; });
+}
+setInterval(() => { if (!document.hidden) autoPull(); }, 5 * 60e3);
+setTimeout(() => autoPull(), 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => autoPull(), 2000); });
 async function weeklyToggle() {
   const S = D.set;
   if (S.weeklyGid) { try { await G('events/' + encodeURIComponent(S.weeklyGid), { method: 'DELETE' }); } catch (e) { if (e.status !== 404 && e.status !== 410) throw e; } S.weeklyGid = ''; save(); toast('일요일 계획 반복 일정을 지웠어요'); return; }
@@ -3418,7 +3471,7 @@ function quickAuth() {
   const id = (D.set.cid || '').trim();
   if (!id || !window.google?.accounts?.oauth2 || !/^https:$/.test(location.protocol)) return false;
   reauthAt = Date.now(); syncUI('busy', '다시 연결하는 중');
-  google.accounts.oauth2.initTokenClient({ client_id: id, scope: GSCOPE, prompt: '', ...(SY.email ? { login_hint: SY.email } : {}), callback: r => { onTok(r); if (tok) { driveSync(false); if (calLive()) syncAll().then(persist).catch(syncErr); } else syncUI('login'); }, error_callback: () => syncUI('login', '눌러서 구글에 연결하면 동기화돼요') }).requestAccessToken();
+  google.accounts.oauth2.initTokenClient({ client_id: id, scope: GSCOPE, prompt: '', ...(SY.email ? { login_hint: SY.email } : {}), callback: r => { onTok(r); if (tok) { driveSync(false); setTimeout(() => autoPull(), 1500); if (calLive()) syncAll().then(persist).catch(syncErr); } else syncUI('login'); }, error_callback: () => syncUI('login', '눌러서 구글에 연결하면 동기화돼요') }).requestAccessToken();
   return true;
 }
 document.addEventListener('click', e => {
@@ -3726,7 +3779,7 @@ const A = {
   del: d => delItem(d.id),
   undo: () => {
     if (!UNDO) return;
-    if (UNDO.kind === 'item') { const x = UNDO.x, q = D.gDel.indexOf(x.gid); if (q >= 0) D.gDel.splice(q, 1); else if (x.gid) { x.gid = ''; x.syncedAt = 0; if (x.ad) { x.ad = 0; delete x.go; delete x.gro; } } D.items.splice(Math.min(UNDO.k, D.items.length), 0, x); autoSync(x); }
+    if (UNDO.kind === 'item') { const x = UNDO.x, q = D.gDel.findIndex(g => g === x.gid || String(g).endsWith('\n' + x.gid)); if (q >= 0) D.gDel.splice(q, 1); else if (x.gid) { x.gid = ''; x.syncedAt = 0; if (x.ad) { x.ad = 0; delete x.go; delete x.gro; } } D.items.splice(Math.min(UNDO.k, D.items.length), 0, x); autoSync(x); }
     if (UNDO.kind === 'skip') { const lg = ruleLogOf(UNDO.rule, UNDO.d); delete lg.skip; cleanLog(UNDO.rule, UNDO.d); }
     if (UNDO.kind === 'ref') { const p = projOf(UNDO.pid); if (p) p.refs.splice(UNDO.k, 0, UNDO.r); }
     if (UNDO.kind === 'stk') D.stickers.splice(Math.min(UNDO.k, D.stickers.length), 0, UNDO.x);
@@ -3894,11 +3947,11 @@ const A = {
   dpreset: d => { const f = $('#m form'); const want = d.v === 'all' ? [0, 1, 2, 3, 4, 5, 6] : d.v === 'wk' ? [1, 2, 3, 4, 5] : [0, 6]; f.querySelectorAll('input[name=days]').forEach(c => { c.checked = want.includes(+c.value); }); },
   notif: () => { if (!('Notification' in window)) return toast('이 브라우저는 알림을 지원하지 않아요', 'bad'); Notification.requestPermission().then(r => { render(); toast(r === 'granted' ? '알림을 켰어요' : '브라우저 설정에서 알림이 막혀 있어요', r === 'granted' ? '' : 'bad'); }); },
   testNotif: () => { if (!('Notification' in window) || Notification.permission !== 'granted') return toast('먼저 알림을 켜 주세요', 'bad'); notify('목표 플래너 알림 테스트', '이렇게 알림이 와요.'); },
-  gconn: async () => { tok = null; try { const ok = await gAuth(); toast(ok ? '구글 캘린더에 연결됐어요' : '연결하지 못했어요'); if (ok && calLive()) syncAll().then(() => { persist(); render(); }).catch(syncErr); } catch (e) { toast(e.message, 'bad'); } render(); },
-  gTidy: async () => { try { await flushDeletes(); const k = await gClean(); render(); toast(k ? `겹친 일정 ${k}개를 지웠어요` : '겹친 일정이 없어요'); } catch (e) { syncErr(e); } },
-  gsync: async () => { D.set.calAuto = true; persist(); try { const n = await syncAll(); render(); toast(`구글에 ${n}건 보냈어요`); } catch (e) { syncErr(e); } },
-  gpull: () => pull().catch(syncErr),
-  gWeekly: () => weeklyToggle().catch(syncErr),
+  gconn: async () => { tok = null; try { const ok = await gAuth(); toast(ok ? '구글 캘린더에 연결됐어요' : '연결하지 못했어요'); if (ok) setTimeout(() => autoPull(true), 500); if (ok && calLive()) syncAll().then(() => { persist(); render(); }).catch(syncErr); } catch (e) { toast(e.message, 'bad'); } render(); },
+  gTidy: async () => { try { if (!await gEnsure()) return toast('구글에 연결하지 못했어요', 'bad'); await flushDeletes(); const k = await gClean(); render(); toast(k ? `겹친 일정 ${k}개를 지웠어요` : '겹친 일정이 없어요'); } catch (e) { syncErr(e); } },
+  gsync: async () => { D.set.calAuto = true; persist(); try { if (!await gEnsure()) return toast('구글에 연결하지 못했어요', 'bad'); const n = await syncAll(); render(); toast(`구글에 ${n}건 보냈어요`); } catch (e) { syncErr(e); } },
+  gpull: async () => { try { if (!await gEnsure()) return toast('구글에 연결하지 못했어요', 'bad'); await pull(true); render(); } catch (e) { syncErr(e); } },
+  gWeekly: async () => { try { if (!await gEnsure()) return toast('구글에 연결하지 못했어요', 'bad'); await weeklyToggle(); } catch (e) { syncErr(e); } },
   ics,
   catAdd: () => { const used = new Set(D.cats.map(c => c.col)), col = Object.keys(PAL).find(k => !used.has(k)) || 'gray'; D.cats.push({ id: uid(), name: '새 분류', col, g: PAL[col][3], icon: '📌' }); save(); },
   catDel: async d => { const c = catOf(d.id), n = D.items.filter(i => i.cat === d.id).length; if (n && await ask(`'${c.name}' 분류 삭제`, `이 분류의 일정 ${n}개는 '분류 없음'이 돼요.`, [['ok', '삭제', 'dg'], ['', '취소']]) !== 'ok') return; D.items.forEach(i => { if (i.cat === d.id) { i.cat = ''; i.updatedAt = Date.now(); } }); D.rules.forEach(r => { if (r.cat === d.id) { r.cat = ''; r.updatedAt = Date.now(); } }); D.cats = D.cats.filter(x => x !== c); save(); },
